@@ -140,10 +140,11 @@
       container.append(placeholder); return container;
     }
     const video = element('video');
-    // Double website playback relative to the encoded source video.
-    video.defaultPlaybackRate = 2;
-    video.playbackRate = 2;
-    video.addEventListener('loadedmetadata', () => { video.playbackRate = 2; });
+    // Double only the G1-G7 experiment gallery relative to its encoded videos.
+    const playbackRate = /^G[1-7]$/.test(media.id || '') ? 2 : 1;
+    video.defaultPlaybackRate = playbackRate;
+    video.playbackRate = playbackRate;
+    video.addEventListener('loadedmetadata', () => { video.playbackRate = playbackRate; });
     video.controls = true; video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
     video.preload = preload; video.poster = media.poster || ''; video.src = media.video;
     video.setAttribute('aria-label', label);
