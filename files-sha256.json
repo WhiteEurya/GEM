@@ -16,8 +16,8 @@
     "sha256": "cb3af5f307274ce0e546b80d1c23765cfdb6cc4bee9e028ea88185e878f3663d"
   },
   "media-manifest.json": {
-    "bytes": 5634,
-    "sha256": "006624bc9c6efb2bbffc4d44129a93c8cd36e9bb848f98c0055590b270808a76"
+    "bytes": 5897,
+    "sha256": "6c225c869aae49dc95702472dcbb014afbfe68e101428fb4025c45344a130377"
   },
   "public/favicon.svg": {
     "bytes": 1050,
@@ -188,32 +188,32 @@
     "sha256": "615d8ae6795c76cf7093958567587f031013288ac4daf303dff21ae942521b11"
   },
   "public/videos/G1_2x_720p.mp4": {
-    "bytes": 21990740,
-    "sha256": "a11d7db51def11e6ac993cc40bac3edc482bad50317a9b78051359af96e47cc4"
+    "bytes": 19436689,
+    "sha256": "030728d2791ddc957627279b1edb79887c3c96df517308011d9364b13fc6720b"
   },
   "public/videos/G2_2x_720p.mp4": {
-    "bytes": 9751338,
-    "sha256": "c9c3ce00422804acbd2a21c029b3fa7c18eeb4acb14bff14b8cf4d14cd407a2e"
+    "bytes": 8821196,
+    "sha256": "0d0cdf793e29c856fd1f5abc938418607fa6e8bdedfd27cecc81f4000fa71654"
   },
   "public/videos/G3_2x_720p.mp4": {
-    "bytes": 32908956,
-    "sha256": "78899570dade21e1241dd4efd701ffb00ca3b264d0a92ebfe997c98c76bd71da"
+    "bytes": 28040121,
+    "sha256": "feb52d3051431c3d2f1c45820e11a07bc3436d9f86effc8b00f9e85ea7e5700c"
   },
   "public/videos/G4_2x_720p.mp4": {
-    "bytes": 35535306,
-    "sha256": "408d4e34effeee24b5454565a1e7a3e3302652c13d6d616845cdbc30256fa4f1"
+    "bytes": 28871965,
+    "sha256": "87bd693065c8f7baeecfd4118db495228bffa75b89e8ba0bdd644f310c2234f5"
   },
   "public/videos/G5_2x_720p.mp4": {
-    "bytes": 25029334,
-    "sha256": "2dfc8855794a3cd4b1d17523cab490890c7f49e862cc3d5a934c7c3fac29470a"
+    "bytes": 22094250,
+    "sha256": "6100309a0c7e87caea53e0fc57434ab717d4aeddbfa41e7d6d99f7edf8c732bb"
   },
   "public/videos/G6_2x_720p.mp4": {
-    "bytes": 21504817,
-    "sha256": "c219ef0be898a07bb9225c9968e2cc2591613a481b21e6e440380089a6d14566"
+    "bytes": 18432113,
+    "sha256": "c39bdbf0f8f075f50b7a15c5b8c80332cbd5d26b35f42db8335583d4dc75b9b4"
   },
   "public/videos/G7_2x_720p.mp4": {
-    "bytes": 22369386,
-    "sha256": "285f529964ba0f7f0843dd4f89e6344ce63e6ead301e0f5e5f8661b56111b14e"
+    "bytes": 18741946,
+    "sha256": "33274aa0c7b983bb33ddd8ce600959911b576e9151a3bed79f44810d74a27730"
   },
   "public/videos/GEM_demo.mp4": {
     "bytes": 4873196,

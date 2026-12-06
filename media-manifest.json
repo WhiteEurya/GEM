@@ -7,10 +7,11 @@
       "width": 1280,
       "height": 720,
       "frame_rate": "30/1",
-      "duration_seconds": 388.133333,
+      "duration_seconds": 194.133333,
       "supplied_duration_seconds": 388.116667,
-      "playback_speed": 2,
-      "full_supplied_timeline": true
+      "playback_speed": 4,
+      "full_supplied_timeline": true,
+      "encoded_speed_multiplier": 2
     },
     {
       "id": "G2",
@@ -18,10 +19,11 @@
       "width": 1280,
       "height": 720,
       "frame_rate": "30/1",
-      "duration_seconds": 172.0,
+      "duration_seconds": 86.066667,
       "supplied_duration_seconds": 171.983333,
-      "playback_speed": 2,
-      "full_supplied_timeline": true
+      "playback_speed": 4,
+      "full_supplied_timeline": true,
+      "encoded_speed_multiplier": 2
     },
     {
       "id": "G3",
@@ -29,10 +31,11 @@
       "width": 1280,
       "height": 720,
       "frame_rate": "30/1",
-      "duration_seconds": 581.066667,
+      "duration_seconds": 290.6,
       "supplied_duration_seconds": 581.05,
-      "playback_speed": 2,
-      "full_supplied_timeline": true
+      "playback_speed": 4,
+      "full_supplied_timeline": true,
+      "encoded_speed_multiplier": 2
     },
     {
       "id": "G4",
@@ -40,10 +43,11 @@
       "width": 1280,
       "height": 720,
       "frame_rate": "30/1",
-      "duration_seconds": 627.133333,
+      "duration_seconds": 313.633333,
       "supplied_duration_seconds": 627.133333,
-      "playback_speed": 2,
-      "full_supplied_timeline": true
+      "playback_speed": 4,
+      "full_supplied_timeline": true,
+      "encoded_speed_multiplier": 2
     },
     {
       "id": "G5",
@@ -51,10 +55,11 @@
       "width": 1280,
       "height": 720,
       "frame_rate": "30/1",
-      "duration_seconds": 442.066667,
+      "duration_seconds": 221.1,
       "supplied_duration_seconds": 442.05,
-      "playback_speed": 2,
-      "full_supplied_timeline": true
+      "playback_speed": 4,
+      "full_supplied_timeline": true,
+      "encoded_speed_multiplier": 2
     },
     {
       "id": "G6",
@@ -62,10 +67,11 @@
       "width": 1280,
       "height": 720,
       "frame_rate": "30/1",
-      "duration_seconds": 379.6,
+      "duration_seconds": 189.866667,
       "supplied_duration_seconds": 379.583333,
-      "playback_speed": 2,
-      "full_supplied_timeline": true
+      "playback_speed": 4,
+      "full_supplied_timeline": true,
+      "encoded_speed_multiplier": 2
     },
     {
       "id": "G7",
@@ -73,10 +79,11 @@
       "width": 1280,
       "height": 720,
       "frame_rate": "30/1",
-      "duration_seconds": 394.9,
+      "duration_seconds": 197.533333,
       "supplied_duration_seconds": 394.883333,
-      "playback_speed": 2,
-      "full_supplied_timeline": true
+      "playback_speed": 4,
+      "full_supplied_timeline": true,
+      "encoded_speed_multiplier": 2
     }
   ],
   "hero": {
