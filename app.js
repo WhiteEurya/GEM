@@ -140,6 +140,10 @@
       container.append(placeholder); return container;
     }
     const video = element('video');
+    // Double website playback relative to the encoded source video.
+    video.defaultPlaybackRate = 2;
+    video.playbackRate = 2;
+    video.addEventListener('loadedmetadata', () => { video.playbackRate = 2; });
     video.controls = true; video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
     video.preload = preload; video.poster = media.poster || ''; video.src = media.video;
     video.setAttribute('aria-label', label);
@@ -626,9 +630,9 @@
     document.querySelectorAll('.garment-selector').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.id === selectedId)));
     const oldVideo = $('#garment-media video');
     if (oldVideo) { pauseOffscreen.unobserve(oldVideo); oldVideo.pause(); oldVideo.removeAttribute('src'); oldVideo.load(); }
-    $('#garment-media').replaceChildren(videoPlayer(garment, `${garment.id} ${garment.label}, illustrative execution at ${garment.speed} times speed`, { preload: 'metadata' }));
+    $('#garment-media').replaceChildren(videoPlayer(garment, `${garment.id} ${garment.label}, illustrative execution at ${garment.speed * 2} times speed`, { preload: 'metadata' }));
     const info = $('#garment-info'); info.replaceChildren();
-    info.append(element('p', 'role', `${garment.id} / ${garment.role}`), element('h3', '', garment.label), element('p', 'viewer-meta', `${garment.size} · ${garment.video ? `${garment.speed}× speed` : 'Execution video pending'}`));
+    info.append(element('p', 'role', `${garment.id} / ${garment.role}`), element('h3', '', garment.label), element('p', 'viewer-meta', `${garment.size} · ${garment.video ? `${garment.speed * 2}× speed` : 'Execution video pending'}`));
     for (const key of ['gem', 'base']) {
       const row = element('div', `selected-result ${key}`);
       const text = element('span', '', key === 'gem' ? 'GEM' : 'Base Agent');
