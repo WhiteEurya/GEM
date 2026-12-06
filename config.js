@@ -1,5 +1,4 @@
-// Edit research text, links, results, and media paths here. Paths are relative for GitHub Pages.
-// null resource URLs intentionally render as unavailable. See research/media-provenance.json.
+// Offline edition. Edit text and relative asset paths here.
 window.GEM_CONFIG = {
   "presentation": {
     "animations": true
@@ -17,20 +16,113 @@ window.GEM_CONFIG = {
     "automaticTrials": 10,
     "manualTrials": 5
   },
+  "skillAtlas": {
+    "title": "Skills discovered by GEM",
+    "autoplay": true,
+    "animationDuration": 6000,
+    "items": [
+      {
+        "id": "slide_top_layer_off_fold",
+        "label": "Opposite-side unfolding",
+        "title": "Opposite-side unfolding",
+        "geometry": "opposite-side",
+        "color": "#007e87",
+        "example": "G2 · Opposite-side pull · 8×",
+        "when": "A fold hides cloth underneath or between layers, and no free flap edge can be grasped. This includes outer folds, body-crossing creases, and narrow twisted tubes.",
+        "how": "Grasp a single layer on the opposite side, well away from the fold. Pull away along the fold-edge normal by about 2w.",
+        "effect": "The concealed region emerges: a missing sleeve or half-body reappears, a body crease opens, or a narrow tube widens.",
+        "stop": "If two drags only translate or rotate the garment, move the grasp farther along the normal or try the fold midpoint. After three ineffective drags, reassess the state. Handle a new diagonal fold first; use folded-flap unfolding if a free edge appears.",
+        "rule": "Opposite side · along the normal · about 2w",
+        "alt": "Schematic of an outer fold: chord AB and midpoint M define normal n into the visible layer. Grasp G lies near opposite outline point Q. G travels 2w while the fold rolls about w, revealing the lower layer.",
+        "construction": "Join fold-edge endpoints A and B as chord L, with midpoint M. Point normal n into the garment for an outer fold, toward the bounded region for a crease, or toward the root for a tube. Estimate hidden width w from the mirrored outline, half the missing length, or root width minus tube width. Cast ray Mn to opposite outline Q; place G at roughly two thirds to four fifths of MQ, farther than 1.2w from L and at least a quarter chord length from each endpoint. Pull about 2w through M, at least 70° to L. Split drags longer than a third of the garment width and redraw the chord.",
+        "avoid": "Grasping fold endpoints or both layers can translate the garment; parallel pulls can rotate it. If two pulls only translate the cloth, grasp M and pull outward along −n by w. A visible free flap calls for folded-flap unfolding.",
+        "evidence": "The supplied specification reports that opposite-side pulls exposed hidden half-bodies and sleeves, and pulls across creases opened them. Pulls at fold endpoints, along folds, or very close to them remained ineffective.",
+        "limitations": "Illustrates the opposite-side operation. Hidden width w, single-layer contact, the 2w drag, and friction are not measured; complete unfolding is not claimed.",
+        "source": "G2, November 15, 2026, run 01, round 017 / skill follow-up. A recorded opposite-side action opens part of the concealed structure. The retained 32× video is shown at 8× using repeated frames, without interpolation.",
+        "video": "public/videos/revised-skills/slide_top_layer_off_fold.mp4",
+        "poster": "public/images/revised-skills/slide_top_layer_off_fold.jpg",
+        "gif": "public/videos/revised-skills/slide_top_layer_off_fold.gif"
+      },
+      {
+        "id": "move_back_to_center",
+        "label": "Make space",
+        "title": "Make space",
+        "geometry": "recenter",
+        "color": "#9a6309",
+        "example": "G5 · Workspace recovery · 8×",
+        "when": "The garment reaches the table or image boundary, and the sleeve or hem that still needs unfolding lies on that side.",
+        "how": "Grasp a broad shoulder or hem edge away from the boundary. Move the whole garment toward the table centre, then resume unfolding.",
+        "effect": "The garment lies inside the workspace with at least one sleeve length of free space on every side.",
+        "stop": "Stop repositioning when the garment is entirely inside the image with free space to every edge. Then perform the unfolding action that was originally intended.",
+        "rule": "Move the whole garment · then unfold",
+        "alt": "Schematic: a garment crosses the right table edge. A grasp on the opposite shoulder translates the entire garment left toward the table centre without changing its shape, leaving room for unfolding.",
+        "construction": "Pause unfolding. Grasp along a broad shoulder line or hem on the side away from the table edge. Drag the whole garment straight toward the centre until there is at least one sleeve length of space on every side; then resume the intended unfolding action.",
+        "avoid": "Do not continue pulling toward the table edge: the cloth piles up where there is no room to unfold. Avoid a grasp that folds the opposite half over instead of translating the garment.",
+        "evidence": "The supplied specification reports that outward pulls near the table edge piled cloth up, and garments that drifted to the edge during repeated pulls stopped improving.",
+        "limitations": "A workspace-recovery illustration. The logged trigger was arm workspace feasibility, not a measured cloth/table-edge collision. Clearance of one sleeve length on every side is not demonstrated.",
+        "source": "G5, November 13, 2026, run 01, round 007 / replan 01. The logged unfolding action was rejected by the arm workspace check; the executed pull then repositioned the garment. This clip shows only the repositioning action, not the later unfolding step. The retained 32× video is shown at 8× using repeated frames.",
+        "video": "public/videos/revised-skills/move_back_to_center.mp4",
+        "poster": "public/images/revised-skills/move_back_to_center.jpg",
+        "gif": "public/videos/revised-skills/move_back_to_center.gif"
+      },
+      {
+        "id": "reflect_flap_across_fold",
+        "label": "Folded-flap unfolding",
+        "title": "Folded-flap unfolding",
+        "geometry": "reflection",
+        "color": "#4267b0",
+        "example": "G7 · Top-layer opening · 4×",
+        "when": "A sleeve, shoulder flap, hem corner, or half-body lies on top of the garment, with an internal fold and a visible free edge.",
+        "how": "Grasp the flap’s free edge farthest from the fold. Pull perpendicular across the fold by about 2d, toward its mirror position.",
+        "effect": "The stacked region disappears, the missing protrusion extends beyond the fold, and the fold crease is removed.",
+        "stop": "If the flap is only halfway across, reflect its free-edge point farthest from L once more. If the whole garment slides, move the grasp farther from L onto the flap’s free edge. Stop when no stacked flap remains.",
+        "rule": "Across the fold · approximately 2d",
+        "alt": "Schematic: fold line L, free-edge grasp G, and a perpendicular pull toward mirror point G′ across L, approximately 2d away. The upper flap turns over while the body remains in place.",
+        "construction": "Use the straight chord through the fold endpoints as L. Find the free-edge point farthest from L; its perpendicular distance is d. For a sharp spike, use the middle of the free edge. Inset G by about 0.1d and stay at least d/3 away from L. Pull perpendicular across L by about 2d, never less than d. For L longer than 2d, reflect the free-edge points near its two ends in two pulls.",
+        "avoid": "Do not grasp the crease, drag parallel to it, or pull a single interior layer toward the body. A hidden flap with no free edge needs opposite-side unfolding.",
+        "evidence": "The supplied specification reports sleeve free ends flipping outward across the shoulder hinge, with similar effects for shoulder flaps and flipped top layers. Grasping the hinge or an unrelated interior region left the flap in place or created another fold.",
+        "limitations": "Illustrates top-layer opening. The exact fold chord, reflection distance 2d, and two-pull rule are not measured.",
+        "source": "G7 recording, 02:52–03:12 in the supplied 2× edit, shown here at 4× real time. A visible upper layer opens to the left. This is a visually selected illustration, not a verified invocation of this SKILL.md.",
+        "video": "public/videos/revised-skills/reflect_flap_across_fold.mp4",
+        "poster": "public/images/revised-skills/reflect_flap_across_fold.jpg",
+        "gif": "public/videos/revised-skills/reflect_flap_across_fold.gif"
+      },
+      {
+        "id": "extend_crumpled_sleeve",
+        "label": "Sleeve extension",
+        "title": "Sleeve extension",
+        "geometry": "sleeve",
+        "color": "#487d60",
+        "example": "G3 · Cuff extension · 8×",
+        "when": "The body is basically flat and the other sleeve points outward, but one sleeve is gathered or twisted beside the shoulder with its cuff visible.",
+        "how": "Grasp the cuff, not the sleeve root. Pull outward along the shoulder-line continuation by at most one sleeve length.",
+        "effect": "The cuff lies outside the body outline and points away from the collar. Slight wrinkles or a pointed sleeve are acceptable.",
+        "stop": "Stop as soon as the cuff lies outside the body outline. Leave this sleeve if the whole garment slides or two steps leave its shape unchanged. If it approaches the table edge, make space first.",
+        "rule": "From the cuff · outward along the shoulder",
+        "alt": "Schematic: the body and opposite sleeve stay spread while grasp G at the visible cuff moves outward along the shoulder-line continuation. The gathered sleeve extends beyond the body side.",
+        "construction": "Choose the visible cuff edge farthest from the collar, rather than the sleeve root. Drag outward along the continuation of the shoulder line, away from the collar, by no more than one sleeve length, ending outside the side of the body.",
+        "avoid": "The drag must have no component toward the body centre line or chest; pulling across the collar creates a new flap. If the cuff is hidden under the body, use opposite-side unfolding.",
+        "evidence": "The supplied specification reports crumpled sleeves extending in one cuff pull. Repeated sleeve-root pulls left the twist unchanged while the garment drifted toward the table edge; chestward pulls created a flap.",
+        "limitations": "The sleeve remains slightly wrinkled, which the supplied definition allows. The exact shoulder-line alignment and one-sleeve-length bound are not calibrated.",
+        "source": "G3, November 14, 2026, run 01, round 015. The visible cuff is pulled outward from a gathered sleeve. The action was recorded as Simple; the skill label describes the observed operation. The retained 32× video is shown at 8× using repeated frames.",
+        "video": "public/videos/revised-skills/extend_crumpled_sleeve.mp4",
+        "poster": "public/images/revised-skills/extend_crumpled_sleeve.jpg",
+        "gif": "public/videos/revised-skills/extend_crumpled_sleeve.gif"
+      }
+    ]
+  },
   "paper": {
     "acronym": "GEM",
     "title": "Generalizable Skill Discovery through Action–Effect Mining for Agentic Robot Garment Manipulation",
     "authors": [
       {
-        "name": "Author names to be added",
+        "name": "Anonymous Authors",
         "affiliation": null,
         "url": null
       }
     ],
-    "affiliations": [
-      "Affiliations to be added"
-    ],
-    "authorsPending": true,
+    "affiliations": [],
+    "authorsPending": false,
     "links": {
       "paper": null,
       "arxiv": null,
@@ -38,7 +130,7 @@ window.GEM_CONFIG = {
       "supplementary": null
     },
     "abstract": "Recent advances in vision-language agents have enabled strong zero-shot performance on semantically grounded robot manipulation tasks, such as long-horizon pick-and-place tasks. However, their effectiveness remains limited in more complex tasks like real-world garment unfolding, where severe self-occlusion and complex deformable dynamics lead to inefficient exploration and low success rates. The key to overcoming these challenges lies in equipping agents with a repertoire of effective, generalizable manipulation skills. We present GEM, a framework that discovers and consolidates generalizable skills from an agent’s own zero-shot garment unfolding experience. Our key insight is to identify transitions with discrepancies between the agent’s stated intentions and observed outcomes, then consolidate them into reusable observation-conditioned manipulation skills after assessing their capability to solve previously encountered challenging observations. Real-world garment unfolding experiments demonstrate that GEM largely improves task success rates and expands the range of challenging configurations the agent can resolve. With the skill library frozen after acquisition on a single source T-shirt, GEM achieves a 93.3% unfolding success rate on seven unseen T-shirts, compared with 52.4% for the zero-shot base agent.",
-    "bibtex": "@misc{gem,\n  title = {{GEM}: Generalizable Skill Discovery through\n           Action--Effect Mining for Agentic Robot\n           Garment Manipulation},\n  author = {AUTHORS_TO_BE_ADDED},\n  year = {YEAR_TO_BE_ADDED},\n  note = {Preprint details pending public release}\n}"
+    "bibtex": ""
   },
   "media": {
     "hero": {
@@ -48,65 +140,13 @@ window.GEM_CONFIG = {
     },
     "method": "public/images/method-overview.webp",
     "teaser": "public/images/teaser.webp",
-    "skills": [
-      {
-        "name": "Opposite-Side Unfolding",
-        "tabLabel": "Opposite-side",
-        "video": null,
-        "poster": null,
-        "description": "Use a visible side of the garment to expose a concealed or opposite region.",
-        "speed": 8
-      },
-      {
-        "name": "Make Space",
-        "tabLabel": "Make space",
-        "video": null,
-        "poster": null,
-        "description": "Move the garment inward when the table edge constrains the next manipulation.",
-        "speed": 8
-      },
-      {
-        "name": "Folded-Flap Unfolding",
-        "tabLabel": "Folded flap",
-        "video": null,
-        "poster": null,
-        "description": "Grasp and reposition a visible folded flap to open the fabric layer.",
-        "speed": 8
-      },
-      {
-        "name": "Sleeve Extension",
-        "tabLabel": "Sleeve extension",
-        "video": null,
-        "poster": null,
-        "description": "Pull a retracted sleeve outward using visible garment geometry.",
-        "speed": 8
-      }
-    ],
     "garments": [
-      {
-        "id": "G0",
-        "label": "Source T-shirt",
-        "size": "Small",
-        "image": "public/images/g0-garment.webp",
-        "role": "Source garment",
-        "speed": 32,
-        "results": {
-          "base": {
-            "auto": 9,
-            "manual": 4
-          },
-          "gem": {
-            "auto": 10,
-            "manual": 5
-          }
-        }
-      },
       {
         "id": "G1",
         "label": "Gray T-shirt",
         "size": "Large",
-        "video": "public/videos/G1_2x_web.mp4",
-        "poster": "public/images/G1-execution-poster.jpg",
+        "video": "public/videos/G1_2x_720p.mp4",
+        "poster": "public/images/G1-4K-poster.jpg",
         "image": "public/images/g1-garment.webp",
         "role": "Unseen garment",
         "speed": 2,
@@ -126,8 +166,8 @@ window.GEM_CONFIG = {
         "id": "G2",
         "label": "White graphic T-shirt",
         "size": "Large",
-        "video": "public/videos/G2_2x_web.mp4",
-        "poster": "public/images/G2-execution-poster.jpg",
+        "video": "public/videos/G2_2x_720p.mp4",
+        "poster": "public/images/G2-4K-poster.jpg",
         "image": "public/images/g2-garment.webp",
         "role": "Unseen garment",
         "speed": 2,
@@ -147,8 +187,8 @@ window.GEM_CONFIG = {
         "id": "G3",
         "label": "White cat T-shirt",
         "size": "Medium",
-        "video": "public/videos/G3_2x_web.mp4",
-        "poster": "public/images/G3-execution-poster.jpg",
+        "video": "public/videos/G3_2x_720p.mp4",
+        "poster": "public/images/G3-4K-poster.jpg",
         "image": "public/images/g3-garment.webp",
         "role": "Unseen garment",
         "speed": 2,
@@ -168,8 +208,8 @@ window.GEM_CONFIG = {
         "id": "G4",
         "label": "Pink graphic T-shirt",
         "size": "Large",
-        "video": "public/videos/G4_2x_web.mp4",
-        "poster": "public/images/G4-execution-poster.jpg",
+        "video": "public/videos/G4_2x_720p.mp4",
+        "poster": "public/images/G4-4K-poster.jpg",
         "image": "public/images/g4-garment.webp",
         "role": "Unseen garment",
         "speed": 2,
@@ -189,8 +229,8 @@ window.GEM_CONFIG = {
         "id": "G5",
         "label": "Black T-shirt",
         "size": "Large",
-        "video": "public/videos/G5_2x_web.mp4",
-        "poster": "public/images/G5-execution-poster.jpg",
+        "video": "public/videos/G5_2x_720p.mp4",
+        "poster": "public/images/G5-4K-poster.jpg",
         "image": "public/images/g5-garment.webp",
         "role": "Unseen garment",
         "speed": 2,
@@ -224,8 +264,8 @@ window.GEM_CONFIG = {
           }
         },
         "missingMessage": null,
-        "video": "public/videos/G6_2x_web.mp4",
-        "poster": "public/images/G6-execution-poster.jpg"
+        "video": "public/videos/G6_2x_720p.mp4",
+        "poster": "public/images/G6-4K-poster.jpg"
       },
       {
         "id": "G7",
@@ -245,11 +285,10 @@ window.GEM_CONFIG = {
           }
         },
         "missingMessage": null,
-        "video": "public/videos/G7_2x_web.mp4",
-        "poster": "public/images/G7-execution-poster.jpg"
+        "video": "public/videos/G7_2x_720p.mp4",
+        "poster": "public/images/G7-4K-poster.jpg"
       }
     ],
-    "skillFigure": "public/images/skill-examples.webp",
     "results": "public/images/results.webp",
     "methodAnimated": "public/images/method-animated.svg",
     "exploration": "public/images/method-exploration.webp",
@@ -260,13 +299,11 @@ window.GEM_CONFIG = {
     "heroChartTitle": "Unseen-garment success",
     "heroChartScope": "on seven unseen T-shirts",
     "heroCaption": "GEM project demonstration",
-    "heroDetail": "1 min 54 sec",
+    "heroDetail": "1 min 59 sec",
     "insight": "GEM turns unexpected action effects into reusable manipulation skills, acquired on one T-shirt and transferred to seven unseen garments.",
     "methodTitle": "From unexpected effects to reusable skills",
     "methodIntro": "GEM compares the agent’s stated intention with what physically changed. It retains effects that could resolve recurring failures, then consolidates them into observation-conditioned skills.",
     "methodCaption": "GEM framework (Figure 3). Exploration and skill acquisition use a single source T-shirt. The skill library is frozen before deployment on unseen garments.",
-    "skillsTitle": "Discovered skills",
-    "skillsIntro": "Four skills address concealed regions, workspace constraints, folded layers, and retracted sleeves. Each is instantiated from visible garment structure and spatial relationships.",
     "experimentsTitle": "Real-world experiments",
     "experimentsIntro": "Skills acquired on G0 transfer to seven unseen T-shirts, without further skill acquisition or adaptation.",
     "resultsScope": "Unfolding success on seven unseen garments · 105 trials per method",
@@ -275,7 +312,7 @@ window.GEM_CONFIG = {
     "protocol": "Each garment has 10 Automatic Reset and 5 Manual Reset episodes. Automatic Reset lifts and releases the garment; Manual Reset adds challenging folds and self-occlusion. The action budget is 12 for small garments and 20 for medium and large garments.",
     "successCriterion": "Success requires both sleeves extended and the body broadly spread, without substantial folds or severe self-occlusion. Minor wrinkles are allowed.",
     "resultsCaption": "Figure 8. Each colored cell denotes a successful episode. Automatic Reset results are stacked below Manual Reset results. G0 is the source garment; G1–G7 are unseen.",
-    "footer": "GEM · Agentic robot garment manipulation"
+    "footer": "GEM · Supplementary material"
   },
   "framework": {
     "autoplay": true,
@@ -302,8 +339,7 @@ window.GEM_CONFIG = {
           389,
           627.12
         ],
-        "connectors": [],
-        "detailTarget": "exploration"
+        "connectors": []
       },
       {
         "id": "failures",
@@ -318,8 +354,7 @@ window.GEM_CONFIG = {
         ],
         "connectors": [
           "branches"
-        ],
-        "detailTarget": "mining"
+        ]
       },
       {
         "id": "surprises",
@@ -334,8 +369,7 @@ window.GEM_CONFIG = {
         ],
         "connectors": [
           "branches"
-        ],
-        "detailTarget": "mining"
+        ]
       },
       {
         "id": "verify",
@@ -351,8 +385,7 @@ window.GEM_CONFIG = {
         "connectors": [
           "failure-input",
           "surprise-input"
-        ],
-        "detailTarget": "mining"
+        ]
       },
       {
         "id": "skills",
@@ -367,8 +400,7 @@ window.GEM_CONFIG = {
         ],
         "connectors": [
           "skill-output"
-        ],
-        "detailTarget": "transfer"
+        ]
       }
     ]
   },
@@ -384,6 +416,24 @@ window.GEM_CONFIG = {
       "rate": 52.4
     }
   },
+  "opening": {
+    "enabled": true,
+    "autoplay": true,
+    "duration": 8200,
+    "phases": [
+      "Mining experience",
+      "Uncovering unexpected effects",
+      "Discovering reusable skills",
+      "GEM"
+    ],
+    "controls": {
+      "pause": "Pause",
+      "resume": "Resume",
+      "skip": "Skip intro",
+      "replay": "Replay intro"
+    },
+    "completeStatus": "Opening complete. GEM paper title and project content are now available."
+  },
   "methodDetails": {
     "title": "Inside the method",
     "chapters": [
@@ -397,7 +447,7 @@ window.GEM_CONFIG = {
       },
       {
         "id": "transfer",
-        "label": "Skill transfer"
+        "label": "Skills"
       }
     ],
     "exploration": {
@@ -549,68 +599,8 @@ window.GEM_CONFIG = {
       "effectExample": "For example, (left sleeve, exposure, ↑) means that the left sleeve becomes more visible."
     },
     "transfer": {
-      "title": "Turn an effect into a rule that transfers",
-      "intro": "The coding agent abstracts retained relationships into rules conditioned on visible garment structure. Similar candidates are consolidated while preserving their applicability constraints.",
-      "schemaTitle": "What a skill contains",
-      "fields": [
-        {
-          "symbol": "c",
-          "subscript": "k",
-          "title": "Applicability",
-          "body": "Visible conditions that indicate when the skill can be used."
-        },
-        {
-          "symbol": "σ",
-          "subscript": "k",
-          "title": "Manipulation strategy",
-          "body": "How to choose a grasp, movement direction, and stopping condition from garment geometry."
-        },
-        {
-          "symbol": "φ",
-          "subscript": "k",
-          "title": "Target effect",
-          "body": "The physical change the skill is intended to produce."
-        },
-        {
-          "symbol": "ℰ",
-          "subscript": "k",
-          "title": "Evidence & limitations",
-          "body": "Supporting historical interactions and known limits of applicability."
-        }
-      ],
-      "geometryTitle": "Ground each action in the current observation",
-      "geometryBody": "Fold lines, free edges, and spatial relationships determine the action. The skill stores a reusable manipulation rule rather than fixed coordinates from one garment.",
-      "deploymentBody": "At deployment, the base agent uses the current RGB observation, goal image, and skill descriptions. It checks applicability and instantiates a lift–pull–place action within the existing robot control interface.",
-      "phases": [
-        {
-          "label": "Acquisition on G0"
-        },
-        {
-          "label": "Freeze the library"
-        },
-        {
-          "label": "Deployment on G1–G7"
-        }
-      ],
-      "linkLabel": "Watch the four discovered skills"
+      "title": "Skills discovered by GEM",
+      "intro": ""
     }
-  },
-  "opening": {
-    "enabled": true,
-    "autoplay": true,
-    "duration": 8200,
-    "phases": [
-      "Mining experience",
-      "Uncovering unexpected effects",
-      "Discovering reusable skills",
-      "GEM"
-    ],
-    "controls": {
-      "pause": "Pause",
-      "resume": "Resume",
-      "skip": "Skip intro",
-      "replay": "Replay intro"
-    },
-    "completeStatus": "Opening complete. GEM paper title and project content are now available."
   }
 };

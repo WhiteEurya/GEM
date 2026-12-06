@@ -1,0 +1,258 @@
+{
+  "README.txt": {
+    "bytes": 2231,
+    "sha256": "99c10328128f43e63969bd0277497e1f97b71ddbe29b44f255d485856864bb77"
+  },
+  "app.js": {
+    "bytes": 64393,
+    "sha256": "e62b0946fa8292b712a8b8db1eeaa9cb2464fb6c993c582173ec26062f272744"
+  },
+  "config.js": {
+    "bytes": 30027,
+    "sha256": "5bff034e46aeba3e097960574f5437e979bdf40442490706d1b3bec17b47d532"
+  },
+  "index.html": {
+    "bytes": 2497698,
+    "sha256": "cb3af5f307274ce0e546b80d1c23765cfdb6cc4bee9e028ea88185e878f3663d"
+  },
+  "media-manifest.json": {
+    "bytes": 5634,
+    "sha256": "006624bc9c6efb2bbffc4d44129a93c8cd36e9bb848f98c0055590b270808a76"
+  },
+  "public/favicon.svg": {
+    "bytes": 1050,
+    "sha256": "433fe35990b0ec16e0d9c22233f031e7dea01fe2ee48399bc1a403c3f990060e"
+  },
+  "public/fonts/OFL-Manrope.txt": {
+    "bytes": 4387,
+    "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+  },
+  "public/fonts/OFL-SourceSerif4.txt": {
+    "bytes": 4400,
+    "sha256": "5f94c3fd3a23131a417ab5a0c8452de57e70c3cfb9f604d88241f7065ebf9fd9"
+  },
+  "public/fonts/OFL-Unbounded.txt": {
+    "bytes": 4392,
+    "sha256": "31e5d4e83955e7103c34570dd49b0570ef490800bd65b42923c0dd02445263b3"
+  },
+  "public/fonts/manrope-latin.woff2": {
+    "bytes": 24532,
+    "sha256": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e"
+  },
+  "public/fonts/source-serif-latin.woff2": {
+    "bytes": 122360,
+    "sha256": "f2ea9c12d2fe9bd3a9589b02ad2c0909da88f30938c91adc838c4f4098f9f9e0"
+  },
+  "public/fonts/unbounded-latin.woff2": {
+    "bytes": 50904,
+    "sha256": "22f9b928aa3928a896340422b54d690fbb5875c30eae4c106f029c61f2289fd6"
+  },
+  "public/images/G1-4K-poster.jpg": {
+    "bytes": 124208,
+    "sha256": "ada5e1f9c303cd02ff1809d9f2eb9344e4f43ae1ca9af3400729aa71dd2789be"
+  },
+  "public/images/G2-4K-poster.jpg": {
+    "bytes": 133044,
+    "sha256": "fb4578f8b077a17452a4a5e4543f382bae02991180d86808ec16a2ae3fa38cee"
+  },
+  "public/images/G3-4K-poster.jpg": {
+    "bytes": 140710,
+    "sha256": "8628619c6734f87b8245bd3a4af524785b3aa5c6a13b7ea3addb6088c522ca74"
+  },
+  "public/images/G4-4K-poster.jpg": {
+    "bytes": 160603,
+    "sha256": "0e4fed7ab7458e6a5215668c225b326049f03dbfc08af0d1aff45d08caf0ed45"
+  },
+  "public/images/G5-4K-poster.jpg": {
+    "bytes": 123239,
+    "sha256": "be3498a5de727604e999c1a09b8aceed94505016484f1b2363df22cf5338cf8a"
+  },
+  "public/images/G6-4K-poster.jpg": {
+    "bytes": 136180,
+    "sha256": "11977fad4e6c1b20263ea22038f2ac9cee3365fd4130680b86d278dcf71212ff"
+  },
+  "public/images/G7-4K-poster.jpg": {
+    "bytes": 144645,
+    "sha256": "df7407143a087dd39c039b7023421d29fba021f37ff43c55a8d9aa494fca28d9"
+  },
+  "public/images/GEM_demo.jpg": {
+    "bytes": 53963,
+    "sha256": "29188dd967448e612786b62ad1b3d324be5858c2492e2aa08397cfcf6ddc8b12"
+  },
+  "public/images/exploration-execute.webp": {
+    "bytes": 49976,
+    "sha256": "06a454ebd6aae58e2177edb15f57b2da9790c906dda61601846ece6ac654e52c"
+  },
+  "public/images/exploration-propose.webp": {
+    "bytes": 67610,
+    "sha256": "7ae7c5493c09d52e014e0c0908399e983f02803e2d3613317f364d53020cbade"
+  },
+  "public/images/exploration-record.webp": {
+    "bytes": 40218,
+    "sha256": "57878231489cde5ea6131b00b5ca9c1e626baca7697901199fe6028a125a902e"
+  },
+  "public/images/exploration-sample.webp": {
+    "bytes": 70728,
+    "sha256": "529a5efe39cd5d9f0e1a23d441eaa724f0443bc72062a8ffdf4090d13b343519"
+  },
+  "public/images/g1-garment.webp": {
+    "bytes": 8228,
+    "sha256": "c527aa2e1aa64b52aca72a1a0466d3145f4b8e787191795e0083f531f5f5c122"
+  },
+  "public/images/g2-garment.webp": {
+    "bytes": 9066,
+    "sha256": "29175ea0610b8aa04fe0fb1d144c3e20906ce7b893feb2f0b5c4940bd505219d"
+  },
+  "public/images/g3-garment.webp": {
+    "bytes": 7648,
+    "sha256": "c640623827ba5a2fc4fbf18557959e5191c16267c43b15c3114761ca6ef5d9c2"
+  },
+  "public/images/g4-garment.webp": {
+    "bytes": 17556,
+    "sha256": "eea3fc679d79b2f6a622f9d04f42568ec6637cb2758135bdf979a17e12bd00bb"
+  },
+  "public/images/g5-garment.webp": {
+    "bytes": 6962,
+    "sha256": "8b340f6fc07c3864c3a7dcf3affef206dc8625d85acb5dc76a4da0835287b5ae"
+  },
+  "public/images/g6-garment.webp": {
+    "bytes": 8466,
+    "sha256": "90554ee05c7aebd3cbbde17430cc296a65f5db200493ab9432b0fb283de18278"
+  },
+  "public/images/g7-garment.webp": {
+    "bytes": 13386,
+    "sha256": "0f6cc7ed1c3626ce5154b06ce36830b50f789e630801722360b238d2addd458f"
+  },
+  "public/images/method-animated.svg": {
+    "bytes": 2475006,
+    "sha256": "a5c4ef6cca6b3f07dae137e13a97718afeffd6c95b4adeaa66ed34c21902a151"
+  },
+  "public/images/method-effect-mining.webp": {
+    "bytes": 218120,
+    "sha256": "ca200c6adae451784024c0e2f21aa452d67c3409c8c877b12afd10e6e760de33"
+  },
+  "public/images/method-exploration.webp": {
+    "bytes": 235644,
+    "sha256": "4efb5bd5fd154484c022dffe4958eae169358fd2ef6a75266a0d6eeddda696b1"
+  },
+  "public/images/method-overview.webp": {
+    "bytes": 312790,
+    "sha256": "b1c26607b9bb2ece4d49852a28ae21ba13b9cdd10aa9254e4b48215fac4441e1"
+  },
+  "public/images/results.webp": {
+    "bytes": 77906,
+    "sha256": "71660c3f7799feeb041857c722b327b990c3a4cfda63b3aac3913e190a133dfc"
+  },
+  "public/images/revised-skills/extend_crumpled_sleeve.jpg": {
+    "bytes": 61052,
+    "sha256": "4156468e9cdb00b717598bd78631b99d4e44690fbfd858941925125cb87fe469"
+  },
+  "public/images/revised-skills/move_back_to_center.jpg": {
+    "bytes": 60440,
+    "sha256": "75fe5a0fae8804b0127c767d14c987e53fb93af832f19f05b6436718d3551a5d"
+  },
+  "public/images/revised-skills/reflect_flap_across_fold.jpg": {
+    "bytes": 51386,
+    "sha256": "49c0bc09b4d52bed2e83afd10d0efed2980e6b207e7ed10d6ac17689d6618ccc"
+  },
+  "public/images/revised-skills/slide_top_layer_off_fold.jpg": {
+    "bytes": 65180,
+    "sha256": "df43ef1a909cae1483c5dde76c3297453b2067b590e2632b70927305b4533bde"
+  },
+  "public/images/surprise-random-action.webp": {
+    "bytes": 64266,
+    "sha256": "62e8cd8aa0e914899f77b3c7f59d6f14c26192c613ffcf3387690d3938426d14"
+  },
+  "public/images/surprise-random-check.webp": {
+    "bytes": 37398,
+    "sha256": "f06f4abe9b81c6d1168b77d1ea07721632efd09a0504ed5db7ec5d05c5963106"
+  },
+  "public/images/surprise-random.webp": {
+    "bytes": 112360,
+    "sha256": "721a4ed124f22ce7f4b78737d2698e1cbdef57e99831e26e33fcacb5ea50e8f2"
+  },
+  "public/images/surprise-useful-action.webp": {
+    "bytes": 68114,
+    "sha256": "4af3ab14e8857b467e0ac965761a792c9f5add2052011372375ebae7a896645c"
+  },
+  "public/images/surprise-useful-check.webp": {
+    "bytes": 29292,
+    "sha256": "fa58066a8a431b6621f03143c3d6fece9ec3736081e52c8a041655ae460598b5"
+  },
+  "public/images/surprise-useful.webp": {
+    "bytes": 107120,
+    "sha256": "e225091fc40a27723a2e9826764f33bbeda6529c2fa272e7f83ffcb362e9cf34"
+  },
+  "public/images/teaser.webp": {
+    "bytes": 266994,
+    "sha256": "615d8ae6795c76cf7093958567587f031013288ac4daf303dff21ae942521b11"
+  },
+  "public/videos/G1_2x_720p.mp4": {
+    "bytes": 21990740,
+    "sha256": "a11d7db51def11e6ac993cc40bac3edc482bad50317a9b78051359af96e47cc4"
+  },
+  "public/videos/G2_2x_720p.mp4": {
+    "bytes": 9751338,
+    "sha256": "c9c3ce00422804acbd2a21c029b3fa7c18eeb4acb14bff14b8cf4d14cd407a2e"
+  },
+  "public/videos/G3_2x_720p.mp4": {
+    "bytes": 32908956,
+    "sha256": "78899570dade21e1241dd4efd701ffb00ca3b264d0a92ebfe997c98c76bd71da"
+  },
+  "public/videos/G4_2x_720p.mp4": {
+    "bytes": 35535306,
+    "sha256": "408d4e34effeee24b5454565a1e7a3e3302652c13d6d616845cdbc30256fa4f1"
+  },
+  "public/videos/G5_2x_720p.mp4": {
+    "bytes": 25029334,
+    "sha256": "2dfc8855794a3cd4b1d17523cab490890c7f49e862cc3d5a934c7c3fac29470a"
+  },
+  "public/videos/G6_2x_720p.mp4": {
+    "bytes": 21504817,
+    "sha256": "c219ef0be898a07bb9225c9968e2cc2591613a481b21e6e440380089a6d14566"
+  },
+  "public/videos/G7_2x_720p.mp4": {
+    "bytes": 22369386,
+    "sha256": "285f529964ba0f7f0843dd4f89e6344ce63e6ead301e0f5e5f8661b56111b14e"
+  },
+  "public/videos/GEM_demo.mp4": {
+    "bytes": 4873196,
+    "sha256": "320826e9091e29794a65afab2abfe4c052699765b7d30b50ecbadf58c5157f45"
+  },
+  "public/videos/revised-skills/extend_crumpled_sleeve.gif": {
+    "bytes": 559939,
+    "sha256": "f70abb07e6f8d585c638989802a78a060b69ed194f015d25d751bf7e56fdbf55"
+  },
+  "public/videos/revised-skills/extend_crumpled_sleeve.mp4": {
+    "bytes": 209989,
+    "sha256": "879918065fe358fbef8c5f18db58fd481fffe4af8aaa7c956925cfd390d6b76e"
+  },
+  "public/videos/revised-skills/move_back_to_center.gif": {
+    "bytes": 773012,
+    "sha256": "03a61aa724d1a38ebbd6a8b1c368c2505f407a238676b2bbd1e74502c4ccc334"
+  },
+  "public/videos/revised-skills/move_back_to_center.mp4": {
+    "bytes": 237207,
+    "sha256": "c7f7c2222abd8774ca6c2de9aa5215a7f46892b048c608b3d6f3505316ed2551"
+  },
+  "public/videos/revised-skills/reflect_flap_across_fold.gif": {
+    "bytes": 2605852,
+    "sha256": "2f5ef1ba4352776eb742785a0f121f4c55f06cd1907aecf96e82c98a061f57c4"
+  },
+  "public/videos/revised-skills/reflect_flap_across_fold.mp4": {
+    "bytes": 1090464,
+    "sha256": "32f999be0b298ed181a2bcbf9f788ff822f999d1b2ffdd66563aacec26c55800"
+  },
+  "public/videos/revised-skills/slide_top_layer_off_fold.gif": {
+    "bytes": 645551,
+    "sha256": "74c8b5f17c0275ace019fbeb49d8f39489fcb9296a5beed2f5cc98d660c5ad84"
+  },
+  "public/videos/revised-skills/slide_top_layer_off_fold.mp4": {
+    "bytes": 238717,
+    "sha256": "25c3299d7359689229502acfc8caf63a3b3ae6a17e02f236fa0bd331995f5c7f"
+  },
+  "styles.css": {
+    "bytes": 315090,
+    "sha256": "841ba9fe1dafd48f5bc994b4dc6c03fe303aed51b8b6f9bf5e30867525fb5ed1"
+  }
+}

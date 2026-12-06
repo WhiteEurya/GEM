@@ -41,7 +41,8 @@
     svg.classList.add('gem-mark'); svg.dataset.tone = tone;
     for (const part of ['gem-outline', ...Array.from({ length: 8 }, (_, i) => `facet-${i}`), 'cut-lines']) {
       const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-      use.setAttribute('href', `${cfg.identity.gemAsset}#${part}`);
+      const asset = document.getElementById('embedded-gem') ? '' : cfg.identity.gemAsset;
+      use.setAttribute('href', `${asset}#${part}`);
       use.setAttribute('class', part.startsWith('facet-') ? 'gem-facet' : part);
       svg.append(use);
     }
@@ -53,7 +54,6 @@
       [{ opacity: 0, transform: `translate(${offsets[i][0]}px, ${offsets[i][1]}px)` }, { opacity: 1, transform: 'none' }],
       { duration: 620, delay: i * 45 }));
   }
-  const skillTone = index => cfg.identity.skillTones[index % cfg.identity.skillTones.length] || 'jade';
   document.querySelectorAll('[data-gem]').forEach(node => node.append(gemMark()));
   document.querySelector('link[rel="icon"]').href = cfg.identity.gemAsset;
   function readPath(path) { return path.split('.').reduce((value, key) => value?.[key], cfg); }
@@ -233,7 +233,8 @@
     const copy = focused ? stage : cfg.framework.overview;
     $('#framework-detail-title').textContent = copy.title;
     $('#framework-detail-body').textContent = copy.body;
-    $('#framework-deeper').href = `#method-${focused ? stage.detailTarget : 'exploration'}`;
+    const detailTarget = { explore: 'exploration', failures: 'mining', surprises: 'mining', verify: 'mining', skills: 'transfer' }[stage.id];
+    $('#framework-deeper').href = focused ? `#method-${detailTarget}` : '#method-details';
     $('#framework-status').textContent = focused ? `Step ${frameworkStep + 1} of ${frameworkSteps.length}: ${stage.title}.` : 'Complete original framework figure.';
     $('#framework-steps').querySelectorAll('button').forEach((button,index) => {
       button.setAttribute('aria-pressed', String(focused && index === frameworkStep));
@@ -354,9 +355,14 @@
     if (!entries.some(entry => entry.isIntersecting)) return;
     loadFramework.disconnect();
     try {
-      const response = await fetch(cfg.media.methodAnimated);
-      if (!response.ok) throw new Error('Framework asset unavailable');
-      const doc = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+      // Offline archives embed the original SVG so file:// needs no fetch permission.
+      let svgText = document.getElementById('embedded-framework')?.innerHTML;
+      if (!svgText) {
+        const response = await fetch(cfg.media.methodAnimated);
+        if (!response.ok) throw new Error('Framework asset unavailable');
+        svgText = await response.text();
+      }
+      const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
       if (doc.querySelector('parsererror') || doc.documentElement.localName !== 'svg') throw new Error('Invalid framework SVG');
       if (!frameworkSteps.every(stage => doc.querySelector(`[data-panel="${stage.id}"]`))) throw new Error('Missing figure layers');
       frameworkSvg = document.importNode(doc.documentElement, true);
@@ -424,7 +430,7 @@
     status: $('#opening-status'), progress: $('#opening-progress'), heroGem: $('.hero-gem'),
     title: $('.paper-title'), letters: [...document.querySelectorAll('.logo-letter')]
   };
-  const revealNodes = [...document.querySelectorAll('.site-header,.hero-summary,.intro-replay,.hero-evidence,.hero-meta,.hero-demo,.hero>.insight,#abstract,#method,#skills,#experiments,#resources,body>.footer')];
+  const revealNodes = [...document.querySelectorAll('.site-header,.hero-summary,.intro-replay,.hero-evidence,.hero-meta,.hero-demo,.hero>.insight,#abstract,#method,#experiments,#resources,body>.footer')];
   const backgroundNodes = [...document.querySelectorAll('body>.site-header,body>main,body>.footer,body>.skip-link')];
   const controlledNodes = [openingNodes.heroGem, openingNodes.title, ...openingNodes.letters, ...revealNodes];
   const originalStyles = new Map();
@@ -603,48 +609,6 @@
     openingReplay.hidden=!openingEligible();
   });
   openingReplay.hidden=!openingEligible();
-  cfg.media.skills.forEach((skill, index) => {
-    const article = element('article', 'skill-item');
-    article.dataset.skill = String(index);
-    const frame = element('div', 'video-frame');
-    article.append(frame);
-    if (skill.video) {
-      frame.append(videoPlayer(skill, `${skill.name}: real robot execution, ${skill.speed} times speed`));
-      const metadata = element('div', 'clip-meta');
-      metadata.append(element('span', '', `${skill.speed}× speed`));
-      article.append(metadata);
-    } else {
-      frame.classList.add('skill-video-empty');
-      frame.setAttribute('role', 'img');
-      frame.setAttribute('aria-label', `${skill.name}: video to be added`);
-    }
-    const heading = element('h3'); heading.append(gemMark(skillTone(index)), element('span', '', skill.name));
-    article.append(heading, element('p', '', skill.description));
-    $('#skills-grid').append(article);
-  });
-
-  let currentSkill = 'all';
-  const skillOptions = [{ id: 'all', label: 'All skills' }, ...cfg.media.skills.map((skill, index) => ({ id: String(index), label: skill.tabLabel || skill.name }))];
-  skillOptions.forEach(option => {
-    const button = element('button', 'skill-filter', option.label); button.type = 'button'; button.dataset.skill = option.id;
-    button.setAttribute('aria-pressed', String(option.id === 'all')); button.setAttribute('aria-controls', 'skills-grid');
-    if (option.id === 'all') button.append(element('span', 'skill-filter-count', String(cfg.media.skills.length)));
-    else button.prepend(gemMark(skillTone(Number(option.id))));
-    button.addEventListener('click', () => {
-      if (currentSkill === option.id) return;
-      currentSkill = option.id;
-      document.querySelectorAll('.skill-filter').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-      $('#skills-grid').dataset.focused = String(option.id !== 'all');
-      document.querySelectorAll('.skill-item').forEach(article => {
-        article.hidden = option.id !== 'all' && article.dataset.skill !== option.id;
-        if (article.hidden) article.querySelector('video')?.pause();
-        else motion(article, [{ opacity: .25, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 270 });
-      });
-      $('#skill-filter-status').textContent = option.id === 'all' ? 'Showing all four skills.' : `Showing ${cfg.media.skills[Number(option.id)].name}.`;
-    });
-    $('#skill-filters').append(button);
-  });
-
   for (const key of ['gem', 'base']) {
     const result = cfg.results[key];
     const metric = element('div', `metric ${key === 'base' ? 'baseline' : ''}`);
@@ -804,21 +768,190 @@
     $('#mining-image').alt = compactFramework.matches ? selected.actionAlt : selected.alt;
   });
   selectMining(0, false);
-  details.transfer.fields.forEach(field => {
-    const item = element('div', 'skill-definition-field');
-    const term = element('dt'); term.append(notationSymbol(field), element('span', '', field.title));
-    item.append(term, element('dd', '', field.body)); $('#skill-definition-fields').append(item);
+
+  // These diagrams explain the supplied skill rules. They are schematic,
+  // not tracked robot coordinates or simulated experimental outcomes.
+  const atlas = cfg.skillAtlas;
+  const atlasPanel = $('#skill-atlas');
+  const atlasCanvas = $('#atlas-diagram');
+  let atlasIndex = 0, atlasProgress = 0, atlasFrame = 0, atlasPlaying = false;
+  let atlasVisible = false, atlasAutoPlayed = false;
+  const atlasClamp = value => Math.max(0, Math.min(1, value));
+  const atlasSmooth = value => { const t = atlasClamp(value); return t * t * (3 - 2 * t); };
+  function skillDiagram(kind) {
+    const defs = `<defs><marker id="atlas-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="currentColor" stroke-width="1.6"/></marker></defs>`;
+    const point = (x, y, label, dx = 12, dy = -12) => `<circle class="diagram-point" cx="${x}" cy="${y}" r="5"/><text x="${x+dx}" y="${y+dy}">${label}</text>`;
+    let parts;
+    if (kind === 'reflection') {
+      const flap = 'M200 90L290 115L290 180L200 210Z';
+      parts = `<path class="diagram-cloth" d="M200 90L233 75Q259 103 285 75L341 92L394 130L374 173L340 155L340 265L200 265Z"/>
+        <path class="diagram-ghost" d="${flap}" transform="translate(400 0) scale(-1 1)"/>
+        <path class="diagram-flap" data-part="flap" d="${flap}"/>
+        <path class="diagram-fold" d="M200 70V240"/><text x="186" y="55">L</text>
+        <path class="diagram-guide" d="M200 150H214V136H200"/>
+        <path class="diagram-drag" d="M281 150H119"/>
+        ${point(281,150,'G',12,-12)}<text x="98" y="134">G′</text>
+        <circle class="diagram-moving" data-part="grasp" cx="281" cy="150" r="7"/>
+        <path class="diagram-guide" d="M200 228H290M200 223V233M290 223V233"/><text x="240" y="249">d</text>`;
+    } else if (kind === 'opposite-side') {
+      // A layer cross-section in plan view: the lower layer stays put while
+      // the upper layer moves 2w and its fold edge rolls w along the normal.
+      parts = `<path class="diagram-flap" d="M180 95H270V245H180Z"/>
+        <path class="diagram-ghost" d="M180 85H360V255H180Z"/>
+        <path class="diagram-cloth" data-part="top-layer" d="M180 85H360V255H180Z"/>
+        <path class="diagram-fold" d="M180 65V270"/>
+        <path class="diagram-fold" data-part="rolling-fold" d="M180 85V255"/>
+        ${point(180,85,'A',-25,-12)}${point(180,255,'B',-25,14)}
+        ${point(180,165,'M',-31,7)}${point(360,165,'Q',4,25)}
+        <path class="diagram-guide" d="M180 165H360M180 151H194V165"/>
+        <path class="diagram-drag" d="M315 165H395"/>
+        ${point(315,165,'G',-8,-17)}<text x="411" y="170">n</text>
+        <circle class="diagram-moving" data-part="grasp" cx="315" cy="165" r="7"/>
+        <path class="diagram-guide" d="M315 286H395M315 281V291M395 281V291"/><text x="342" y="309">2w</text>
+        <path class="diagram-guide" d="M180 286H220M180 281V291M220 281V291"/><text x="191" y="309">w</text>
+        <text class="diagram-note" x="270" y="62">Upper layer</text>
+        <g data-part="reveal-label" opacity="0"><path class="diagram-guide" d="M197 204H118"/><text class="diagram-note" x="45" y="196">Revealed layer</text></g>`;
+    } else if (kind === 'recenter') {
+      const garment = 'M340 100L365 88Q385 110 405 88L430 100L472 130L452 160L428 145L428 238L342 238L342 145L318 160L298 130Z';
+      parts = `<rect class="diagram-workspace" x="45" y="35" width="410" height="253"/>
+        <path class="diagram-fold" d="M455 35V288"/><text class="diagram-note" x="383" y="23">Table edge</text>
+        <path class="diagram-ghost" d="${garment}" transform="translate(-135 0)"/>
+        <path class="diagram-guide" d="M242 178H258M250 170V186"/>
+        <g data-part="garment"><path class="diagram-cloth" d="${garment}"/>
+          <circle class="diagram-moving" cx="350" cy="104" r="7"/><text x="353" y="90">G</text></g>
+        <path class="diagram-drag" d="M350 104H215"/>
+        <text class="diagram-note" x="212" y="273">Table centre</text>
+        <g data-part="clearance" opacity="0"><path class="diagram-guide" d="M337 192H455M337 186V198M455 186V198"/><text class="diagram-note" x="355" y="216">Free space</text></g>`;
+    } else if (kind === 'sleeve') {
+      parts = `<path class="diagram-cloth" d="M190 116L225 100Q250 122 275 100L315 116V260H190V151L152 164L134 131Z"/>
+        <path class="diagram-ghost" d="M315 116L370 134L425 146L411 168L400 178L354 165L315 151Z"/>
+        <path class="diagram-flap" data-part="sleeve" d="M315 116L335 111L346 115L336 137L349 151L330 158L315 151Z"/>
+        <path class="diagram-guide" data-part="wrinkles" d="M326 118L334 130L325 144M341 138L332 149"/>
+        <path class="diagram-fold" d="M275 100L445 168"/>
+        <text class="diagram-note" x="322" y="77">Shoulder line</text>
+        <path class="diagram-guide" d="M315 180V279"/><text class="diagram-note" x="328" y="260">Body side</text>
+        <path class="diagram-drag" d="M341 126L418 157"/>
+        ${point(341,126,'G',-5,-18)}<circle class="diagram-moving" data-part="grasp" cx="341" cy="126" r="7"/>
+        <text class="diagram-note" x="383" y="206">Cuff outward</text>`;
+    } else {
+      throw new Error(`Unknown skill diagram: ${kind}`);
+    }
+    return `<svg viewBox="0 0 500 320" role="img" aria-labelledby="atlas-diagram-title"><title id="atlas-diagram-title"></title>${defs}${parts}</svg>`;
+  }
+  function drawSkillProgress(progress) {
+    atlasProgress = atlasClamp(progress);
+    $('#atlas-progress').value = String(Math.round(atlasProgress * 100));
+    const get = part => atlasCanvas.querySelector(`[data-part="${part}"]`);
+    const t = atlasSmooth((atlasProgress - .12) / .7);
+    const kind = atlas.items[atlasIndex].geometry;
+    if (kind === 'reflection') {
+      get('flap').setAttribute('transform', `translate(200 0) scale(${1-2*t} 1) translate(-200 0)`);
+      get('grasp').setAttribute('cx', 281 - 162*t);
+    } else if (kind === 'opposite-side') {
+      const fold = 180 + 40*t, farSide = 360 + 80*t;
+      get('top-layer').setAttribute('d', `M${fold} 85H${farSide}V255H${fold}Z`);
+      get('rolling-fold').setAttribute('d', `M${fold} 85V255`);
+      get('grasp').setAttribute('cx', 315 + 80*t);
+      get('reveal-label').setAttribute('opacity', atlasClamp((t-.25)*2));
+    } else if (kind === 'recenter') {
+      get('garment').setAttribute('transform', `translate(${-135*t} 0)`);
+      get('clearance').setAttribute('opacity', atlasClamp((t-.5)*2));
+    } else if (kind === 'sleeve') {
+      get('sleeve').setAttribute('d', `M315 116L${335+35*t} ${111+23*t}L${346+79*t} ${115+31*t}L${336+75*t} ${137+31*t}L${349+51*t} ${151+27*t}L${330+24*t} ${158+7*t}L315 151Z`);
+      get('grasp').setAttribute('cx', 341 + 77*t);
+      get('grasp').setAttribute('cy', 126 + 31*t);
+      get('wrinkles').setAttribute('opacity', 1-t);
+    }
+  }
+  function pauseSkillDiagram() {
+    cancelAnimationFrame(atlasFrame); atlasPlaying = false;
+    $('#atlas-animate').textContent = atlasProgress >= .99 ? 'Replay' : atlasProgress > 0 ? 'Resume' : 'Animate';
+  }
+  function playSkillDiagram() {
+    if (!motionAllowed()) return;
+    pauseSkillDiagram();
+    if (atlasProgress >= .99) drawSkillProgress(0);
+    atlasPlaying = true; $('#atlas-animate').textContent = 'Pause';
+    const startProgress = atlasProgress, start = performance.now();
+    function frame(now) {
+      if (!atlasPlaying) return;
+      drawSkillProgress(startProgress + (now-start)/(atlas.animationDuration || 6000));
+      if (atlasProgress >= 1) pauseSkillDiagram(); else atlasFrame = requestAnimationFrame(frame);
+    }
+    atlasFrame = requestAnimationFrame(frame);
+  }
+  function playSkillVideo() {
+    const video = $('#atlas-media video');
+    if (video && atlasVisible && !document.hidden && motionAllowed() && atlas.autoplay !== false && !navigator.connection?.saveData) video.play().catch(() => {});
+  }
+  function selectSkill(index, autoplay = true) {
+    pauseSkillDiagram();
+    const oldVideo = $('#atlas-media video');
+    if (oldVideo) { pauseOffscreen.unobserve(oldVideo); oldVideo.pause(); oldVideo.removeAttribute('src'); oldVideo.load(); }
+    atlasIndex = index; atlasAutoPlayed = false;
+    const skill = atlas.items[index];
+    atlasPanel.style.setProperty('--skill-color', skill.color);
+    atlasPanel.setAttribute('aria-labelledby', `atlas-tab-${skill.id}`);
+    $('#atlas-tabs').querySelectorAll('button').forEach((button, i) => {
+      button.setAttribute('aria-selected', String(index === i));button.tabIndex = i === index ? 0 : -1;
+    });
+    for (const key of ['title','example','rule','when','how','effect','stop','construction','avoid','evidence','limitations','source']) $(`#atlas-${key}`).textContent = skill[key];
+    $('#atlas-filename').textContent = `${skill.id}/SKILL.md`;
+    $('#atlas-details').open = false;
+    const download = $('#atlas-gif'); download.hidden = !skill.gif;
+    if (skill.gif) { download.href = skill.gif; download.download = `${skill.id}.gif`; } else download.removeAttribute('href');
+    if (skill.video) {
+      const player = videoPlayer(skill, `${skill.title}. ${skill.example}.`, { preload: 'metadata' });
+      $('#atlas-media').replaceChildren(player);
+      // Keep automatic playback separate from user-controlled native video playback.
+      const video = $('video', player);
+      video.addEventListener('loadeddata', () => { if (video.isConnected) playSkillVideo(); }, { once: true });
+    } else {
+      const blank = element('div', 'atlas-empty');
+      blank.append(element('span', 'atlas-empty-line'), element('strong', '', 'Execution clip to add'));
+      $('#atlas-media').replaceChildren(blank);
+    }
+    atlasCanvas.innerHTML = skillDiagram(skill.geometry);
+    $('#atlas-diagram-title').textContent = skill.alt;
+    drawSkillProgress(0); pauseSkillDiagram();
+    $('#atlas-animate').disabled = !motionAllowed();
+    if (autoplay && atlasVisible && motionAllowed() && atlas.autoplay !== false) {
+      atlasAutoPlayed = true; playSkillDiagram(); playSkillVideo();
+    }
+  }
+  atlas.items.forEach((skill, index) => {
+    const button = element('button', 'atlas-tab', skill.label); button.type = 'button';
+    button.id = `atlas-tab-${skill.id}`; button.setAttribute('role', 'tab');button.setAttribute('aria-controls', 'skill-atlas');
+    button.addEventListener('click', () => selectSkill(index)); $('#atlas-tabs').append(button);
   });
-  details.transfer.phases.forEach(phase => {
-    const item = element('li'); item.append(element('strong', '', phase.label)); $('#transfer-phases').append(item);
+  $('#atlas-tabs').addEventListener('keydown', event => {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    const buttons = [...$('#atlas-tabs').children], current = buttons.indexOf(document.activeElement);
+    if (current < 0) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length-1 : (current+(event.key === 'ArrowRight' ? 1 : -1)+buttons.length)%buttons.length;
+    selectSkill(next);buttons[next].focus();
   });
+  $('#atlas-animate').addEventListener('click', () => { atlasAutoPlayed = true; atlasPlaying ? pauseSkillDiagram() : playSkillDiagram(); });
+  $('#atlas-progress').addEventListener('input', event => { atlasAutoPlayed = true; pauseSkillDiagram();drawSkillProgress(Number(event.target.value)/100);pauseSkillDiagram(); });
+  new IntersectionObserver(entries => {
+    atlasVisible = entries[0].isIntersecting;
+    if (!atlasVisible) { pauseSkillDiagram(); $('#atlas-media video')?.pause(); return; }
+    if (!atlasAutoPlayed && motionAllowed() && atlas.autoplay !== false) { atlasAutoPlayed = true; playSkillDiagram(); playSkillVideo(); }
+  }, { threshold: .2 }).observe($('.atlas-visuals'));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { pauseSkillDiagram(); $('#atlas-media video')?.pause(); }
+  });
+  reducedMotion.addEventListener('change', () => {
+    pauseSkillDiagram(); $('#atlas-media video')?.pause(); $('#atlas-animate').disabled = !motionAllowed();
+  });
+  selectSkill(0, false);
 
   const figureMetadata = {
     method: { title: 'GEM method overview', caption: cfg.copy.methodCaption },
-    skillFigure: { title: 'Discovered skill examples', caption: 'Figure 10. Before and after views from the paper. Blue arrows indicate manipulation directions.' },
     results: { title: 'Source and unseen garment results', caption: cfg.copy.resultsCaption },
-    exploration: { title: 'Figure 4 · Diversity-oriented exploration', caption: details.exploration.figureCaption },
-    effectMining: { title: 'Figure 5 · Not every surprise is a skill', caption: details.mining.figureCaption }
+    exploration: { title: 'Figure 4 · Diversity-oriented exploration', caption: 'Figure 4. Diversity-oriented exploration.' },
+    effectMining: { title: 'Figure 5 · Not every surprise is a skill', caption: 'Figure 5. Failure-guided selection of surprising effects.' }
   };
   const dialog = $('#figure-dialog');
   document.querySelectorAll('[data-figure]').forEach(button => button.addEventListener('click', () => {
@@ -831,7 +964,7 @@
   $('#close-figure').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => { document.body.style.overflow = ''; });
   dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
-  $('#copy-citation').addEventListener('click', async () => {
+  $('#copy-citation')?.addEventListener('click', async () => {
     let copied = false;
     try { await navigator.clipboard.writeText(cfg.paper.bibtex); copied = true; }
     catch { const selection = window.getSelection(); const range = document.createRange(); range.selectNodeContents($('#bibtex-text')); selection.removeAllRanges(); selection.addRange(range); try { copied = document.execCommand('copy'); } catch {} }
@@ -839,7 +972,7 @@
     $('#copy-citation').textContent = copied ? 'Copied' : 'Text selected';
     setTimeout(() => { $('#copy-citation').textContent = 'Copy template'; }, 2200);
   });
-  const sections = ['method', 'skills', 'experiments', 'resources'].map(id => document.getElementById(id));
+  const sections = ['method', 'method-transfer', 'experiments', 'resources'].map(id => document.getElementById(id));
   const navLinks = [...document.querySelectorAll('.header-inner nav a')];
   let scrollFrame = 0;
   function updateNavigation() {
