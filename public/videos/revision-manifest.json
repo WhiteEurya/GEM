@@ -1,0 +1,77 @@
+[
+  {
+    "file": "public/videos/GEM_overview_1080p.mp4",
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "format": {
+      "duration": "159.234000",
+      "size": "28512679"
+    }
+  },
+  {
+    "file": "public/videos/revised-skills/slide_top_layer_off_fold.mp4",
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 540
+      }
+    ],
+    "format": {
+      "duration": "6.300000",
+      "size": "238717"
+    }
+  },
+  {
+    "file": "public/videos/revised-skills/move_back_to_center.mp4",
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "format": {
+      "duration": "52.000000",
+      "size": "8569453"
+    }
+  },
+  {
+    "file": "public/videos/revised-skills/reflect_flap_across_fold.mp4",
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "format": {
+      "duration": "25.000000",
+      "size": "3765877"
+    }
+  },
+  {
+    "file": "public/videos/revised-skills/extend_crumpled_sleeve.mp4",
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "format": {
+      "duration": "31.000000",
+      "size": "4643547"
+    }
+  }
+]

@@ -483,3 +483,10 @@ html[data-opening=pending] .site-header,html[data-opening=pending] main,html[dat
 
 /* The offline review edition keeps anonymous authors and omits public-release resources. */
 #resources,#hero-resources .resource-button:not(.resource-primary){display:none!important}
+
+.author-notes{font-size:13px;color:#596970;margin-top:8px}.results-bar-chart{margin:36px 0}.results-bar-chart figcaption{font-size:14px;color:#596970}
+
+.author-notes{font-size:13px;color:#596970;margin-top:8px}.results-bar-chart{margin:36px 0}.results-bar-chart figcaption{font-size:14px;color:#596970}
+
+.skill-observations{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.skill-observations figure{margin:0}.skill-observations img{width:100%;display:block;border-radius:8px}.skill-observations figcaption{font-size:13px;color:#596970;padding:5px 0}#atlas-media .player{height:auto!important}
+#atlas-media{height:auto;aspect-ratio:auto;overflow:visible;background:transparent}#atlas-media video{display:block;aspect-ratio:16/9;height:auto;border-radius:4px}.atlas-visuals{align-items:start}

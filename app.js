@@ -70,6 +70,8 @@
     if (author.affiliation) $('#authors').append(element('sup', '', author.affiliation));
   });
   $('#affiliations').textContent = cfg.paper.affiliations.join(' · ');
+  $('#affiliations').after(element('p', 'author-notes', '* Equal contribution · † Corresponding author'));
+
 
   const resourceLabels = { paper: 'Paper', arxiv: 'arXiv', code: 'Code', supplementary: 'Supplementary' };
   function resource(key, hero = false) {
@@ -180,6 +182,42 @@
   let frameworkVisible = false;
   let frameworkAutoplayPending = cfg.framework.autoplay !== false;
   let frameworkAutoResume = false;
+  let frameworkFrame = null;
+  let frameworkCue = -1;
+  let frameworkScrollProgress = 0;
+  let frameworkScrollVisible = false;
+  const scrollDriven = () => framework.dataset.scrollDriven === 'true';
+  const frameworkNarration = [
+    ['Begin with several possible actions, not only the top-ranked choice.', 'Record what the agent expects before executing the action.', 'Keep the observed outcome, including effects of unsuccessful actions.'],
+    ['Look for garment configurations that repeatedly resist progress.', 'Compare the recurring occlusions: folds, overlaps, and narrow bodies.', 'Use these difficulties to ask which recorded effects could help.'],
+    ['First read the original intention and the recorded pull.', 'Follow the sampled execution frames as the robot carries the cloth.', 'Back to the fixed view: a sleeve-like region on the image-left becomes exposed.'],
+    ['Ask whether the unexpected effect addresses a known difficulty.', 'Retain useful unfolding; discard rotation without a relevant benefit.', 'Keep the action and supporting evidence together for skill extraction.'],
+    ['Describe when the skill applies using visible garment structure.', 'Watch opposite-side unfolding: the action is grounded in the current fold.', 'Store the rule and its limits. Freeze the library before deployment.']
+  ];
+  function updateFrameworkTour() {
+    cancelAnimationFrame(frameworkFrame);
+    const elapsed = stepDuration - frameworkRemaining + (frameworkPlaying ? performance.now() - frameworkStarted : 0);
+    const progress = scrollDriven() ? frameworkScrollProgress : frameworkComplete ? 1 : Math.max(0, Math.min(1, elapsed / stepDuration));
+    const cue = Math.min(2, Math.floor(progress * 3));
+    const focused = frameworkMode === 'focus';
+    const label = $('#framework-tour-label');
+    label.textContent = scrollDriven() ? `Scroll to explore · ${frameworkStep+1} / ${frameworkSteps.length} · ${frameworkSteps[frameworkStep].label}` : frameworkComplete ? 'Tour complete · explore any region or replay' : focused ? `${frameworkPlaying ? 'Playing' : 'Paused'} · ${frameworkStep+1} / ${frameworkSteps.length} · ${frameworkSteps[frameworkStep].label}` : 'Guided walkthrough · about 1 minute';
+    $('#framework-tour-progress').style.transform = `scaleX(${focused ? (frameworkStep+progress)/frameworkSteps.length : 0})`;
+    const cueText = focused ? frameworkNarration[frameworkStep][cue] : 'Follow an interaction from exploration to a reusable skill.';
+    if ($('#framework-tour-cue').textContent !== cueText) {
+      $('#framework-tour-cue').textContent = cueText;
+      if (motionAllowed()) motion($('#framework-tour-cue'), [{opacity:.2,transform:'translateY(5px)'},{opacity:1,transform:'none'}], {duration:450});
+    }
+    if (focused && (frameworkPlaying || scrollDriven())) {
+      window.advanceFrameworkEvidence?.(frameworkSteps[frameworkStep].id, progress, cue !== frameworkCue);
+      frameworkCue = cue;
+    }
+    if (frameworkPlaying) frameworkFrame = requestAnimationFrame(updateFrameworkTour);
+  }
+  // Pausing for evidence interaction keeps the user in control of the tour.
+  $('#framework-evidence').addEventListener('pointerdown', () => { cancelFrameworkAutoplay(); pauseFramework(); });
+  $('#framework-evidence').addEventListener('keydown', () => { cancelFrameworkAutoplay(); pauseFramework(); });
+  $('#framework-restart').addEventListener('click', () => { showFrameworkOverview(); playFramework(); });
 
   function cancelFrameworkAutoplay() {
     frameworkAutoplayPending = false; frameworkAutoResume = false;
@@ -205,14 +243,14 @@
   function positionFrameworkView() {
     const stage = frameworkSteps[frameworkStep];
     const focused = frameworkMode === 'focus';
-    if (frameworkSvg) frameworkSvg.setAttribute('viewBox', (compactFramework.matches && focused ? stage.viewBox : cfg.framework.viewBox).join(' '));
+    if (frameworkSvg) frameworkSvg.setAttribute('viewBox', cfg.framework.viewBox.join(' '));
     const [x,y,w,h] = stage.viewBox;
     $('#framework-viewport').style.setProperty('--panel-aspect', String(h/w));
     const [, ,fullWidth, fullHeight] = cfg.framework.viewBox;
     const focus = $('#framework-map-focus');
     Object.assign(focus.style, { left: `${x/fullWidth*100}%`, top: `${y/fullHeight*100}%`, width: `${w/fullWidth*100}%`, height: `${h/fullHeight*100}%` });
-    $('#framework-map').hidden = !compactFramework.matches || !focused || !frameworkSvg;
-    $('#framework-hotspots').hidden = compactFramework.matches && focused;
+    $('#framework-map').hidden = true;
+    $('#framework-hotspots').hidden = false;
   }
   function updateFrameworkControls() {
     framework.dataset.playing = String(frameworkPlaying);
@@ -220,12 +258,15 @@
     framework.dataset.step = String(frameworkStep);
     const play = $('#framework-play');
     play.hidden = !motionAllowed() || frameworkFailed;
+    $('#framework-restart').hidden = !motionAllowed() || frameworkFailed;
     play.disabled = !frameworkSvg;
-    $('span', play).textContent = !frameworkSvg ? 'Loading animation…' : frameworkPlaying ? 'Pause' : frameworkComplete ? 'Replay animation' : frameworkHasTimeline ? 'Resume' : 'Play animation';
+    $('span', play).textContent = !frameworkSvg ? 'Loading tour…' : frameworkPlaying ? 'Pause tour' : frameworkComplete ? 'Replay tour' : frameworkMode === 'focus' ? 'Continue tour' : 'Play guided tour';
     $('path', play).setAttribute('d', frameworkPlaying ? 'M4 3h3v10H4ZM9 3h3v10H9Z' : 'm5 3 7 5-7 5Z');
     $('#framework-prev').disabled = frameworkMode === 'overview' || frameworkStep === 0;
     $('#framework-next').disabled = frameworkMode === 'focus' && frameworkStep === frameworkSteps.length - 1;
     $('#framework-overview').setAttribute('aria-pressed', String(frameworkMode === 'overview'));
+    window.setFrameworkEvidencePlaying?.(frameworkPlaying || (scrollDriven() && frameworkScrollVisible && !document.hidden && motionAllowed()));
+    updateFrameworkTour();
   }
   function renderFrameworkStep() {
     const focused = frameworkMode === 'focus';
@@ -233,15 +274,18 @@
     const copy = focused ? stage : cfg.framework.overview;
     $('#framework-detail-title').textContent = copy.title;
     $('#framework-detail-body').textContent = copy.body;
+    window.renderFrameworkEvidence(focused ? stage.id : null);
     const detailTarget = { explore: 'exploration', failures: 'mining', surprises: 'mining', verify: 'mining', skills: 'transfer' }[stage.id];
     $('#framework-deeper').href = focused ? `#method-${detailTarget}` : '#method-details';
     $('#framework-status').textContent = focused ? `Step ${frameworkStep + 1} of ${frameworkSteps.length}: ${stage.title}.` : 'Complete original framework figure.';
     $('#framework-steps').querySelectorAll('button').forEach((button,index) => {
       button.setAttribute('aria-pressed', String(focused && index === frameworkStep));
+      button.setAttribute('aria-expanded', String(focused && index === frameworkStep));
       $('.framework-step-progress span', button).style.transform = `scaleX(${focused && index < frameworkStep ? 1 : 0})`;
     });
     $('#framework-hotspots').querySelectorAll('button').forEach((button,index) => {
       button.setAttribute('aria-pressed', String(focused && index === frameworkStep));
+      button.setAttribute('aria-expanded', String(focused && index === frameworkStep));
     });
     frameworkSvg?.querySelectorAll('[data-panel]').forEach(panel => panel.dataset.current = String(panel.dataset.panel === stage.id));
     frameworkSvg?.querySelectorAll('[data-connector]').forEach(connector => connector.dataset.current = String(stage.connectors.includes(connector.dataset.connector)));
@@ -273,7 +317,7 @@
         frameworkAnimation(path, [{ strokeDasharray: `${length}`, strokeDashoffset: `${length}` }, { strokeDasharray: `${length}`, strokeDashoffset: '0' }], { duration: 800 * speed, easing: 'linear' });
       });
     });
-    const fill = $(`[data-step="${frameworkStep}"] .framework-step-progress span`, $('#framework-steps'));
+    const fill = $(`button[data-step="${frameworkStep}"] .framework-step-progress span`, $('#framework-steps'));
     frameworkAnimation(fill, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: stepDuration, easing: 'linear' });
     frameworkHasTimeline = true;
   }
@@ -289,18 +333,18 @@
       resetFrameworkTimeline();
       if (frameworkStep === frameworkSteps.length - 1) {
         frameworkAutoResume = false;
-        frameworkPlaying = false; frameworkComplete = true; frameworkMode = 'overview';
+        frameworkPlaying = false; frameworkComplete = true;
         renderFrameworkStep();
-        $('#framework-status').textContent = 'Animation complete. Showing the original framework in full.';
+        $('#framework-status').textContent = 'Guided tour complete. Explore any region or replay the tour.';
         return;
       }
-      frameworkStep++; frameworkRemaining = stepDuration;
+      frameworkStep++; frameworkRemaining = stepDuration; frameworkStarted = performance.now(); frameworkCue = -1;
       renderFrameworkStep(); animateFrameworkArtwork(); scheduleFrameworkStep();
     }, frameworkRemaining);
   }
   function selectFrameworkStep(index) {
     pauseFramework(); resetFrameworkTimeline();
-    frameworkStep = index; frameworkRemaining = stepDuration; frameworkComplete = false; frameworkMode = 'focus';
+    frameworkStep = index; frameworkCue = -1; frameworkRemaining = stepDuration; frameworkComplete = false; frameworkMode = 'focus';
     renderFrameworkStep();
   }
   function showFrameworkOverview() {
@@ -317,15 +361,15 @@
     button.addEventListener('click', () => selectFrameworkStep(index)); item.append(button); $('#framework-steps').append(item);
     const hotspot = element('button', 'framework-hotspot'); hotspot.type = 'button';
     hotspot.dataset.panel = stage.id; hotspot.setAttribute('aria-label', `View stage ${index+1}: ${stage.title}`);
-    hotspot.setAttribute('aria-controls','framework-detail');
+    hotspot.setAttribute('aria-controls','framework-detail framework-evidence');
     const [x,y,w,h] = stage.viewBox; const [,,fullWidth,fullHeight] = cfg.framework.viewBox;
     Object.assign(hotspot.style, { left:`${x/fullWidth*100}%`, top:`${y/fullHeight*100}%`, width:`${w/fullWidth*100}%`, height:`${h/fullHeight*100}%` });
     hotspot.addEventListener('click', () => selectFrameworkStep(index)); $('#framework-hotspots').append(hotspot);
   });
   function playFramework() {
-    if (frameworkPlaying || !frameworkSvg || !motionAllowed() || document.hidden) return;
-    if (frameworkMode === 'overview') { frameworkStep = 0; frameworkRemaining = stepDuration; frameworkComplete = false; frameworkMode = 'focus'; renderFrameworkStep(); }
-    frameworkPlaying = true;
+    if (scrollDriven() || frameworkPlaying || !frameworkSvg || !motionAllowed() || document.hidden) return;
+    if (frameworkMode === 'overview' || frameworkComplete) { frameworkStep = 0; frameworkRemaining = stepDuration; frameworkComplete = false; frameworkMode = 'focus'; renderFrameworkStep(); }
+    frameworkPlaying = true; frameworkStarted = performance.now(); frameworkAutoResume = true;
     if (!frameworkHasTimeline) animateFrameworkArtwork();
     else frameworkAnimations.forEach(animation => { if (animation.playState === 'paused') animation.play(); });
     updateFrameworkControls(); scheduleFrameworkStep();
@@ -337,7 +381,7 @@
     playFramework();
   }
   $('#framework-play').addEventListener('click', () => {
-    if (frameworkPlaying) pauseFramework();
+    if (frameworkPlaying) { frameworkAutoResume = false; pauseFramework(); }
     else playFramework();
   });
   $('#framework-prev').addEventListener('click', () => selectFrameworkStep(Math.max(0, frameworkStep-1)));
@@ -354,6 +398,11 @@
   const loadFramework = new IntersectionObserver(async entries => {
     if (!entries.some(entry => entry.isIntersecting)) return;
     loadFramework.disconnect();
+    if (framework.classList.contains('framework-reading-mode')) {
+      framework.dataset.ready = 'false';
+      renderFrameworkStep();
+      return;
+    }
     try {
       // Offline archives embed the original SVG so file:// needs no fetch permission.
       let svgText = document.getElementById('embedded-framework')?.innerHTML;
@@ -378,10 +427,10 @@
   loadFramework.observe(framework);
   new IntersectionObserver(entries => {
     const entry = entries[entries.length - 1];
-    frameworkVisible = entry.isIntersecting && entry.intersectionRatio >= .25;
+    frameworkVisible = entry.isIntersecting && entry.intersectionRect.height >= 100;
     if (!entry.isIntersecting) pauseFramework();
     else maybeAutoplayFramework();
-  }, { threshold: [0, .25], rootMargin: '-80px 0px 0px 0px' }).observe($('#framework-viewport'));
+  }, { threshold: [0, .1, .25], rootMargin: '-80px 0px 0px 0px' }).observe(framework);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) pauseFramework();
     else maybeAutoplayFramework();
@@ -392,6 +441,27 @@
     if (!motionAllowed()) { cancelFrameworkAutoplay(); pauseFramework(); resetFrameworkTimeline(); frameworkRemaining = stepDuration; }
     renderFrameworkStep();
   });
+  window.GEM_TOUR = {
+    scrub(index, progress, visible) {
+      cancelFrameworkAutoplay();
+      if (frameworkPlaying) pauseFramework();
+      frameworkScrollProgress = Math.max(0, Math.min(1, progress));
+      frameworkScrollVisible = visible;
+      frameworkRemaining = stepDuration * (1-frameworkScrollProgress);
+      if (frameworkStep !== index || frameworkMode !== 'focus') {
+        resetFrameworkTimeline(); frameworkCue = -1;
+        frameworkStep = index; frameworkMode = 'focus'; frameworkComplete = false;
+        renderFrameworkStep();
+      } else updateFrameworkControls();
+      $('#framework-steps').querySelectorAll('button').forEach((button,i) => {
+        $('.framework-step-progress span',button).style.transform = `scaleX(${i<index?1:i===index?frameworkScrollProgress:0})`;
+      });
+    },
+    pause() { cancelFrameworkAutoplay(); pauseFramework(); },
+    play: playFramework,
+    start() { if(frameworkMode === 'overview') selectFrameworkStep(0); frameworkAutoplayPending = motionAllowed(); frameworkVisible = true; playFramework(); },
+    select: selectFrameworkStep
+  };
   renderFrameworkStep();
   // The opening illustration becomes the real hero mark and title; no duplicate title screen.
   const opening = $('#opening');
@@ -903,6 +973,14 @@
     if (skill.video) {
       const player = videoPlayer(skill, `${skill.title}. ${skill.example}.`, { preload: 'metadata' });
       $('#atlas-media').replaceChildren(player);
+      const comparison = element('div', 'skill-observations');
+      for (const [label, src] of [['Before',skill.poster],['After',skill.after]]) {
+        if (!src) continue;
+        const figure=element('figure'); const image=element('img');image.src=src;image.alt=skill.title+' '+label.toLowerCase();image.loading='lazy';
+        figure.append(image,element('figcaption','',label));comparison.append(figure);
+      }
+      $('#atlas-media').append(comparison);
+
       // Keep automatic playback separate from user-controlled native video playback.
       const video = $('video', player);
       video.addEventListener('loadeddata', () => { if (video.isConnected) playSkillVideo(); }, { once: true });
@@ -962,7 +1040,7 @@
     motion(dialog, [{ opacity: 0, transform: 'translateY(10px) scale(.99)' }, { opacity: 1, transform: 'none' }], { duration: 220 });
   }));
   $('#close-figure').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => { document.body.style.overflow = ''; });
+  dialog.addEventListener('close', () => { document.body.style.overflow = $('#framework-theater')?.open ? 'hidden' : ''; });
   dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
   $('#copy-citation')?.addEventListener('click', async () => {
     let copied = false;

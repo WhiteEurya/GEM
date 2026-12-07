@@ -1,0 +1,181 @@
+{
+  "record_id": "R0059",
+  "rank_type": "POSTHOC_SPATIAL_MATCH_NOT_ORIGINAL_RANK",
+  "numeric_scores": null,
+  "record": {
+    "record_id": "R0059",
+    "source_dir": "reports/controlled_ablation_20261026/robot_v2/runs/episode_0001_attempt_04/round_002",
+    "before": {
+      "path": "reports/controlled_ablation_20261026/robot_v2/runs/episode_0001_attempt_04/round_002/before/rgb.png",
+      "sha256": "c2bb5296872f3c70f34bd2c524f9edff3115a1be24f051a18aa4ef9ca6dd8f66",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "image_id": "c2bb5296872f3c70f34bd2c524f9edff3115a1be24f051a18aa4ef9ca6dd8f66",
+    "episode": "reports/controlled_ablation_20261026/robot_v2/runs/episode_0001_attempt_04",
+    "status": "SPATIAL_MATCH",
+    "historical_scope": "MIXED_UNVERIFIED",
+    "posthoc_rank": 2,
+    "matching_candidates": [
+      2
+    ],
+    "distances": [
+      {
+        "rank": 1,
+        "pa_diagonal_fraction": 0.06176496562962281,
+        "pb_diagonal_fraction": 0.10553136707255233,
+        "direction_degrees": 23.749099896551908,
+        "length_ratio": 0.8383829555336374,
+        "matched": false
+      },
+      {
+        "rank": 2,
+        "pa_diagonal_fraction": 0.003851856078856727,
+        "pb_diagonal_fraction": 0.021108470039735178,
+        "direction_degrees": 3.1675431200314685,
+        "length_ratio": 0.8362405263718664,
+        "matched": true
+      },
+      {
+        "rank": 3,
+        "pa_diagonal_fraction": 0.1658214535307135,
+        "pb_diagonal_fraction": 0.3083966505416067,
+        "direction_degrees": 176.74508778149536,
+        "length_ratio": 0.5874482196913043,
+        "matched": false
+      }
+    ],
+    "actual_action": {
+      "grasp_px": [
+        686,
+        475
+      ],
+      "target_px": [
+        844,
+        455
+      ],
+      "motion_type": "lift_pull_place",
+      "grasp_angle_deg": 45
+    },
+    "actual_action_source": "/mnt/newssd/sja/clothAgent_real/reports/controlled_ablation_20261026/robot_v2/runs/episode_0001_attempt_04/round_002/dispatch_intent.json#plan",
+    "model_decision": "ACTION",
+    "candidate_count": 3
+  },
+  "posthoc_candidates": {
+    "decision": "ACTION",
+    "state_assessment": "衣身下部向左下偏展，中央印花区域仍有明显斜向折叠，右侧袖部与衣身重叠，尚未充分展开。以下均为HOST_UNVERIFIED图像空间建议，候选互斥；需Host核验抓点深度、10–150毫米实际位移、可达性及TCP边界，夹住后保持夹爪方向不变。",
+    "candidates": [
+      {
+        "rank": 1,
+        "grasp_px": [
+          664,
+          563
+        ],
+        "target_px": [
+          792,
+          601
+        ],
+        "motion_type": "lift_pull_place",
+        "grasp_angle_deg": 45,
+        "intervention_region": "衣身下摆右端可见边角",
+        "expected_effect": "向右下展开衣身下部，增加下摆横向展开范围，并牵开中央斜向折叠。",
+        "short_reason": "下摆右端边角清楚且远离上方堆叠，外拉有望直接扩大主要衣身展开面积。",
+        "uncertainty": "边角是否夹带背面布层及中央折叠能否随动尚不确定，实际位移与边界需Host核验。"
+      },
+      {
+        "rank": 2,
+        "grasp_px": [
+          682,
+          479
+        ],
+        "target_px": [
+          813,
+          455
+        ],
+        "motion_type": "lift_pull_place",
+        "grasp_angle_deg": 70,
+        "intervention_region": "右侧重叠区域下方伸出的窄布边",
+        "expected_effect": "将疑似内折袖口的外露末端向右拉开，减少袖部对衣身的遮挡。",
+        "short_reason": "该末端有清晰外露轮廓，向右拉离衣身比抓取上方多层区域更有利于解开袖部重叠。",
+        "uncertainty": "仅凭RGB不能确认该布边是否为袖口，也不能排除夹带邻近布层。"
+      },
+      {
+        "rank": 3,
+        "grasp_px": [
+          499,
+          319
+        ],
+        "target_px": [
+          407,
+          336
+        ],
+        "motion_type": "lift_pull_place",
+        "grasp_angle_deg": 0,
+        "intervention_region": "领口左下方的外露左侧布边",
+        "expected_effect": "向左展开肩袖附近的收拢区域，尝试释放衣身左上侧折叠。",
+        "short_reason": "左上外缘可见且外侧有空余台面，侧向拉开可能释放被收拢的肩袖布料。",
+        "uncertainty": "该边缘属于袖部还是衣身侧边不完全明确，可能主要造成整体平移而非展开。"
+      }
+    ]
+  },
+  "original_plan": {
+    "action_purpose": null,
+    "expected_stop_state": null,
+    "decision": "ACTION",
+    "grasp_px": [
+      686,
+      475
+    ],
+    "target_px": [
+      844,
+      455
+    ],
+    "motion_type": "lift_pull_place",
+    "short_reason": "抓住右侧内收的袖口向右外侧拉开，解除袖部折叠。",
+    "grasp_angle_deg": 45,
+    "is_smoothing": false
+  },
+  "outcome_annotation": {
+    "initial_state_category": "SLEEVE_CONTRACTION",
+    "observed_effect_category": "SLEEVE_EXTENSION_GAIN",
+    "effect_description": "右侧袖部由贴近衣身、向内折回的状态变为向右外展，袖身可见范围增加，袖口与衣身侧边更易区分。左侧袖口也较前显露。衣身及下摆发生位置和形状变化，但仍有明显褶叠，不能据此认定整件已充分展开。",
+    "task_progress": "positive",
+    "confidence": 0.87,
+    "initial_state_confidence": 0.82,
+    "before_quality": "adequate",
+    "after_quality": "adequate",
+    "comparison_reliable": true,
+    "evidence_sufficiency": "sufficient",
+    "visual_evidence": {
+      "before": "右侧袖部沿衣身右上侧向内下方折回，袖口位于约(686,475)，靠近衣身侧边；袖部没有形成清楚的向右伸展轮廓。衣身中央还有斜向褶叠。",
+      "after": "右侧袖部伸至约x900，袖口在约(862,455)形成独立外缘，袖身与衣身的连接及外展轮廓更清楚；左侧袖口也在衣身左上侧显露。",
+      "before_bbox_px": [
+        641,
+        313,
+        809,
+        496
+      ],
+      "after_bbox_px": [
+        730,
+        319,
+        904,
+        483
+      ]
+    },
+    "intervention_region": "记录的抓取点位于Before右侧内收袖口附近，目标点位于其右方；图像未展示实际夹持过程。",
+    "effect_region": "主要为图像右侧袖身及袖口，次要变化为左侧袖口显露。",
+    "effect_locality": "direct",
+    "uncertainty": "无法确认夹持层数或隐藏布层关系。衣身中央仍有褶叠，且下摆整体移位，不能仅凭轮廓变化确认衣身覆盖解除或下摆角展开收益；袖口更清楚也不代表已可抓取。"
+  },
+  "presentation_scores": {
+    "values": [
+      92,
+      81,
+      67
+    ],
+    "type": "ILLUSTRATIVE_NOT_HISTORICAL",
+    "note": "Presentation values supplied for the method animation; not original model scores, probabilities, or evidence of online rank-biased sampling."
+  }
+}

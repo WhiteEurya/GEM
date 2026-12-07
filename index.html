@@ -11,6 +11,8 @@
   <title>GEM — Generalizable Skill Discovery through Action–Effect Mining</title>
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="framework-evidence.css">
+  <link rel="stylesheet" href="method-modules.css">
   <script>
     // Reserve the opening before first paint; reveal the document if startup fails.
     (() => {
@@ -25,7 +27,9 @@
     })();
   </script>
   <script src="config.js" defer></script>
+  <script src="framework-evidence.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="method-modules.js" defer></script>
 </head>
 <body>
 <svg id="embedded-gem" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden;pointer-events:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 112">
@@ -1784,20 +1788,24 @@
 
     <section class="section container" id="method" aria-labelledby="method-heading">
       <div class="section-heading"><h2 id="method-heading" data-copy="copy.methodTitle"></h2><p data-copy="copy.methodIntro"></p></div>
-      <div class="framework" id="framework" role="region" aria-label="Interactive GEM framework">
+      <div class="method-story-link"><div><h3>How does an unexpected effect become a skill?</h3><p>A complete overview, followed by five modules with observations, actions, and the resulting rules.</p></div><a href="method-story.html">Open the method walkthrough</a></div>
+      <div class="framework framework-reading-mode" id="framework" role="region" aria-label="GEM framework overview">
         <div class="framework-toolbar">
+          <p class="framework-hint">A guided tour of skill discovery · click any region to explore at your own pace.</p>
           <div class="framework-controls">
+            <button type="button" id="framework-theater-open">Watch guided tour</button>
             <button type="button" id="framework-play" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 7 5-7 5Z"/></svg><span>Loading animation…</span></button>
             <button type="button" id="framework-prev" aria-label="Previous framework step"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
             <button type="button" id="framework-next" aria-label="Next framework step"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
           </div>
         </div>
+        <div class="framework-guide" aria-label="Guided tour"><div class="framework-guide-meta"><span id="framework-tour-label">Guided walkthrough · about 1 minute</span><button type="button" id="framework-restart">Restart tour</button></div><p id="framework-tour-cue">Follow an interaction from exploration to a reusable skill.</p><div class="framework-tour-track" aria-hidden="true"><span id="framework-tour-progress"></span></div></div>
         <ol class="framework-steps" id="framework-steps" aria-label="Framework steps"></ol>
         <div class="framework-artwork">
           <button type="button" class="framework-map" id="framework-map" aria-label="Show the complete framework figure"><img data-media="method" width="2600" height="1088" alt="" loading="lazy"><span id="framework-map-focus" aria-hidden="true"></span></button>
           <div class="framework-viewport" id="framework-viewport">
             <img id="framework-fallback" data-media="method" width="2600" height="1088" alt="Figure 3: autonomous exploration produces interaction records; failure evidence guides the mining and filtering of surprising effects into skills." loading="lazy">
-            <div id="framework-vector" role="img" aria-label="Original Figure 3, with animated exploration, failure collection, intention–outcome comparison, filtering, and skill consolidation."></div>
+            <div id="framework-vector" role="img" aria-label="GEM framework overview: exploration, failure collection, intention–outcome comparison, filtering, and skill consolidation."></div>
             <div id="framework-hotspots" aria-label="Explore the five figure panels"></div>
           </div>
           <div class="framework-figure-tools"><button type="button" id="framework-overview">Full overview</button><button type="button" data-figure="method">Enlarge original figure <span aria-hidden="true">⤢</span></button></div>
@@ -1806,8 +1814,10 @@
           <div><h3 id="framework-detail-title"></h3></div>
           <div><p id="framework-detail-body"></p><a class="framework-deeper" id="framework-deeper" href="#method-details">Inside the method <span aria-hidden="true">↘</span></a></div>
         </div>
+        <section class="framework-evidence" id="framework-evidence" aria-label="Selected framework stage evidence" hidden></section>
         <span class="sr-only" id="framework-status" role="status"></span>
       </div>
+      <div id="main-method-modules" data-method-modules></div>
       <div class="method-deep-dive" id="method-details">
         <div class="method-contents">
           <div><h3 data-copy="methodDetails.title"></h3></div>
@@ -1883,6 +1893,7 @@
         <div class="metric-grid" id="metrics"></div>
         <p class="manual-result" data-copy="copy.manualResult"></p>
       </div>
+      <figure class="results-bar-chart"><img src="public/images/results-bars.svg" alt="Success rates for Base Agent and GEM, G0 through G7. Full counts are in the table below." style="width:100%;height:auto" loading="lazy"><figcaption data-copy="copy.resultsCaption"></figcaption></figure>
       <div class="gallery-heading"><h3 data-copy="copy.galleryTitle"></h3></div>
       <div class="garment-selectors" id="garment-selectors" role="group" aria-label="Select a garment"></div>
       <div class="garment-viewer" id="garment-viewer">
@@ -1892,7 +1903,7 @@
       <details class="results-details" open>
         <summary>Results for seven unseen garments</summary>
         <div class="table-scroll" role="region" aria-label="Per-garment results table" tabindex="0"><table aria-label="Successful episodes / total episodes by garment"><thead><tr><th scope="col">Garment</th><th scope="col">Size</th><th scope="col">Base Agent</th><th scope="col">GEM</th></tr></thead><tbody id="results-rows"></tbody></table></div>
-        <button class="text-button" type="button" data-figure="results">View the original results figure <span aria-hidden="true">⤢</span></button>
+        <button class="text-button" type="button" data-figure="results">View success-rate bar chart <span aria-hidden="true">⤢</span></button>
       </details>
       <div class="protocol"><div><h3>Evaluation protocol</h3><p data-copy="copy.protocol"></p></div><div><h3>What counts as success?</h3><p data-copy="copy.successCriterion"></p></div></div>
     </section>
@@ -1907,6 +1918,11 @@
     </section>
   </main>
   <footer class="container footer"><span data-copy="copy.footer"></span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+  <dialog id="framework-theater" aria-labelledby="theater-title">
+    <header class="theater-header"><h2 id="theater-title">GEM <span>Inside skill discovery</span></h2><div class="theater-actions"><button type="button" id="theater-enlarge">Enlarge diagram</button><button type="button" id="theater-details" aria-expanded="false" aria-controls="theater-reading">View details</button><button type="button" id="theater-exit">Exit tour</button></div></header>
+    <div id="theater-stage"></div>
+    <aside id="theater-reading" aria-labelledby="theater-reading-title" hidden><header><h3 id="theater-reading-title" tabindex="-1">Stage details</h3><button type="button" id="theater-reading-close">Close details</button></header><div id="theater-reading-body"></div><button type="button" id="theater-reading-resume">Continue tour</button></aside>
+  </dialog>
   <dialog id="figure-dialog" aria-labelledby="figure-dialog-title"><div class="dialog-header"><h2 id="figure-dialog-title">Research figure</h2><button id="close-figure" type="button" aria-label="Close figure">Close <span aria-hidden="true">×</span></button></div><div class="dialog-image"><img id="expanded-figure" alt=""></div></dialog>
   <noscript><p class="noscript">Please enable JavaScript to load the research content and video gallery.</p></noscript>
 </body>
