@@ -153,8 +153,8 @@ window.GEM_CONFIG = {
   },
   "media": {
     "hero": {
-      "video": "public/videos/GEM_overview_1080p.mp4",
-      "poster": "public/images/GEM_overview_1080p.jpg",
+      "video": "public/videos/demo.mp4",
+      "poster": "public/images/demo-poster.jpg",
       "autoplay": true
     },
     "method": "public/images/method-overview.webp",
@@ -318,7 +318,7 @@ window.GEM_CONFIG = {
     "heroChartTitle": "Unseen-garment success",
     "heroChartScope": "on seven unseen T-shirts",
     "heroCaption": "GEM project demonstration",
-    "heroDetail": "2 min 39 sec · 1080p",
+    "heroDetail": "2 min 4 sec",
     "insight": "GEM turns unexpected action effects into reusable manipulation skills, acquired on one T-shirt and transferred to seven unseen garments.",
     "methodTitle": "From unexpected effects to reusable skills",
     "methodIntro": "GEM compares the agent’s stated intention with what physically changed. It retains effects that could resolve recurring failures, then consolidates them into observation-conditioned skills.",

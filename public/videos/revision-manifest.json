@@ -73,5 +73,13 @@
       "duration": "31.000000",
       "size": "4643547"
     }
+  },
+  {
+    "file": "public/videos/demo.mp4",
+    "source": "User-supplied demo.mp4",
+    "width": 960,
+    "height": 544,
+    "duration_seconds": 123.552,
+    "encoding": "H.264; stream copied without re-encoding; faststart enabled"
   }
 ]
