@@ -1,0 +1,28 @@
+[
+  {
+    "file": "explore-r0059.mp4",
+    "source": "reports/controlled_ablation_20261026/robot_v2/runs/episode_0001_attempt_04/round_002/execution_images",
+    "start_frame": 35,
+    "input_frames_per_playback_second": 50,
+    "duration_seconds": 4.267,
+    "note": "Accelerated playback of recorded wrist-camera frames; no generated or interpolated cloth motion. Before/after observations in the player are fixed-camera images. Camera viewpoint changes during execution."
+  },
+  {
+    "file": "surprise-e353.mp4",
+    "source": "reports/controlled_ablation_20261026/robot_v2/runs/episode_0007/round_004/execution_images",
+    "start_frame": 40,
+    "input_frames_per_playback_second": 50,
+    "duration_seconds": 3.7,
+    "note": "Accelerated playback of recorded wrist-camera frames; no generated or interpolated cloth motion. Before/after observations in the player are fixed-camera images. Camera viewpoint changes during execution."
+  },
+  {
+    "module": "04",
+    "source": "Manuscript Figure 5, useful and random surprise examples; public/images/surprise-useful-action.webp and surprise-random-action.webp",
+    "description": "Animated relevance comparison, not a new execution test or a claimed E353 continuation. Body opening is matched to unresolved body folds; rotation without opening is rejected."
+  },
+  {
+    "module": "05",
+    "source": "GEM-release/skills/slide_top_layer_off_fold/SKILL.md",
+    "description": "Condensed WHEN/ACT/STOP specification, followed by an independent G2 deployment clip."
+  }
+]
