@@ -40,8 +40,25 @@
   document.querySelectorAll('[data-method-modules]').forEach(root=>{
     const reduced=matchMedia('(prefers-reduced-motion: reduce)'),prefix=root.id||'diagram-player';
     root.classList.add('method-modules');
-    root.innerHTML=`<header class="mm-heading"><p class="mm-kicker">Inside the framework</p><h3>Watch each part of the framework.</h3><p>Follow the compact framework on the left and the corresponding operation on the right.</p></header><div class="mm-tabs" role="tablist" aria-label="Framework modules">${chapters.map((c,i)=>`<button type="button" role="tab" id="${prefix}-tab-${i}" aria-controls="${prefix}-panel-${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-module="${i}"><span class="mm-number">0${i+1}</span><span>${c.name}</span><i aria-hidden="true"><b></b></i></button>`).join('')}</div><div class="mm-controls"><span class="mm-status" role="status">Module 1 of 5</span><div><label><input type="checkbox" class="mm-auto" checked> Continue to next module</label><button class="mm-play" type="button">Play</button><button class="mm-restart" type="button">Restart module</button></div></div><div class="mm-panels">${chapters.map((c,i)=>`<article class="mm-panel" data-example="${i}" role="tabpanel" id="${prefix}-panel-${i}" aria-labelledby="${prefix}-tab-${i}" ${i?'hidden':''}><div class="mm-artwork" data-artwork="${c.id}"></div><div class="mm-copy"><p class="mm-kicker">Module ${i+1} of 5</p><h4>${c.title}</h4><p>${c.intro}</p><div class="mm-operation">${operation(i)}</div><p class="mm-op-caption">${mediaNotes[i]}</p>${examples[i]?outputBox(i):''}<ol class="mm-steps">${c.steps.map((step,j)=>`<li><span class="mm-step-number" aria-hidden="true">${j+1}</span><div><strong>${step[1]}</strong><p>${step[2]}</p><span class="mm-step-track" aria-hidden="true"><b></b></span></div></li>`).join('')}</ol></div></article>`).join('')}</div><footer class="mm-footer"><div class="mm-scrubber"><label for="${prefix}-position">Module progress</label><input id="${prefix}-position" type="range" min="0" max="1000" value="0" step="1" aria-label="Module playback position"></div><p>Shared playback progress · the original framework illustrates the method; the operation view provides corresponding diagrams or separately sourced examples.</p></footer>`;
+    root.innerHTML=`<header class="mm-heading"><h3>Inside the framework</h3></header><div class="mm-tabs" role="tablist" aria-label="Framework modules">${chapters.map((c,i)=>`<button type="button" role="tab" id="${prefix}-tab-${i}" aria-controls="${prefix}-panel-${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-module="${i}"><span class="mm-number">0${i+1}</span><span>${c.name}</span><i aria-hidden="true"><b></b></i></button>`).join('')}</div><div class="mm-controls"><span class="mm-status" role="status">Module 1 of 5</span><div><label><input type="checkbox" class="mm-auto" checked> Auto-advance</label><button class="mm-play" type="button">Play</button><button class="mm-restart" type="button">Restart</button></div></div><div class="mm-panels">${chapters.map((c,i)=>`<article class="mm-panel" data-example="${i}" role="tabpanel" id="${prefix}-panel-${i}" aria-labelledby="${prefix}-tab-${i}" ${i?'hidden':''}><div class="mm-artwork" data-artwork="${c.id}"></div><div class="mm-copy"><p class="mm-kicker">Module ${i+1} of 5</p><h4>${c.title}</h4><p>${c.intro}</p><div class="mm-operation">${operation(i)}</div><p class="mm-op-caption">${mediaNotes[i]}</p>${examples[i]?outputBox(i):''}<ol class="mm-steps">${c.steps.map((step,j)=>`<li><span class="mm-step-number" aria-hidden="true">${j+1}</span><div><strong>${step[1]}</strong><p>${step[2]}</p><span class="mm-step-track" aria-hidden="true"><b></b></span></div></li>`).join('')}</ol></div></article>`).join('')}</div><footer class="mm-footer"><div class="mm-scrubber"><label for="${prefix}-position">Module progress</label><input id="${prefix}-position" type="range" min="0" max="1000" value="0" step="1" aria-label="Module playback position"></div><p>Shared playback progress · the original framework illustrates the method; the operation view provides corresponding diagrams or separately sourced examples.</p></footer>`;
     const q=s=>root.querySelector(s),panels=[...root.querySelectorAll('.mm-panel')],tabs=[...root.querySelectorAll('.mm-tabs button')];
+    // Keep the evidence available without making it part of the playback height.
+    panels.forEach(panel=>{
+      const record=panel.querySelector('.mm-record');
+      let details=record?.querySelector('details');
+      if(!details){details=document.createElement('details');details.innerHTML='<summary>Evidence & source</summary>';}
+      else details.querySelector('summary').textContent='Evidence & source';
+      details.classList.add('mm-evidence');
+      details.querySelector('summary').after(panel.querySelector('.mm-op-caption'));
+      panel.querySelector('.mm-copy').append(details);
+      const diagram=document.createElement('details');diagram.className='mm-diagram';
+      diagram.innerHTML='<summary>View framework panel</summary>';
+      const artwork=panel.querySelector('.mm-artwork');artwork.before(diagram);diagram.append(artwork);
+      const small=matchMedia('(max-width:700px)');
+      const resize=()=>{diagram.open=!small.matches;};resize();small.addEventListener('change',resize);
+    });
+    q('.mm-scrubber').title=q('.mm-footer>p').textContent;
+    q('.mm-footer>p').remove();
     const timelines=chapters.map((chapter,i)=>{
       const svg=source.cloneNode(true);
       svg.querySelectorAll('[data-panel]').forEach(el=>{if(el.dataset.panel!==chapter.id)el.remove()});
@@ -68,7 +85,7 @@
     const duration=14000;
     const video=()=>panels[index].querySelector('video');
     function cancelFrame(){cancelAnimationFrame(raf);lastTime=0;}
-    function status(){q('.mm-play').textContent=playing?'Pause':complete?'Replay module':elapsed?'Continue':'Play';q('.mm-status').textContent=`Module ${index+1} of 5 · ${complete?'Complete':playing?'Playing':'Paused'}`;root.dataset.playing=String(playing);}
+    function status(){q('.mm-play').textContent=playing?'Pause':complete?'Replay':elapsed?'Continue':'Play';q('.mm-status').textContent=`Module ${index+1} of 5 · ${complete?'Complete':playing?'Playing':'Paused'}`;root.dataset.playing=String(playing);}
     function draw(progress){
       const timeline=timelines[index],time=progress*timeline.end;
       for(const layer of timeline.layers){
