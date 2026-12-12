@@ -59,6 +59,7 @@
   function readPath(path) { return path.split('.').reduce((value, key) => value?.[key], cfg); }
   document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = readPath(node.dataset.copy) ?? ''; });
   document.querySelectorAll('[data-media]').forEach(node => { node.src = cfg.media[node.dataset.media]; });
+  window.GEMControls.init();
   document.title = `${cfg.paper.acronym} — ${cfg.paper.title}`;
   $('.paper-acronym').replaceChildren(...Array.from(cfg.paper.acronym, letter => element('span', 'logo-letter', letter)));
   $('#authors').classList.toggle('is-pending', cfg.paper.authorsPending);
@@ -260,8 +261,7 @@
     play.hidden = !motionAllowed() || frameworkFailed;
     $('#framework-restart').hidden = !motionAllowed() || frameworkFailed;
     play.disabled = !frameworkSvg;
-    $('span', play).textContent = !frameworkSvg ? 'Loading tour…' : frameworkPlaying ? 'Pause tour' : frameworkComplete ? 'Replay tour' : frameworkMode === 'focus' ? 'Continue tour' : 'Play guided tour';
-    $('path', play).setAttribute('d', frameworkPlaying ? 'M4 3h3v10H4ZM9 3h3v10H9Z' : 'm5 3 7 5-7 5Z');
+    window.GEMControls.set(play, frameworkPlaying ? 'pause' : frameworkComplete ? 'replay' : 'play', !frameworkSvg ? 'Loading tour' : frameworkPlaying ? 'Pause tour' : frameworkComplete ? 'Replay tour' : 'Play guided tour');
     $('#framework-prev').disabled = frameworkMode === 'overview' || frameworkStep === 0;
     $('#framework-next').disabled = frameworkMode === 'focus' && frameworkStep === frameworkSteps.length - 1;
     $('#framework-overview').setAttribute('aria-pressed', String(frameworkMode === 'overview'));
@@ -519,8 +519,7 @@
   }
   function updateOpeningControls() {
     opening.dataset.state = openingActive ? openingPlaying ? 'playing' : 'paused' : 'complete';
-    $('span',openingToggle).textContent = openingPlaying ? openingCfg.controls.pause : openingCfg.controls.resume;
-    $('path',openingToggle).setAttribute('d',openingPlaying ? 'M4 3h3v10H4ZM9 3h3v10H9Z' : 'm5 3 7 5-7 5Z');
+    window.GEMControls.set(openingToggle, openingPlaying ? 'pause' : 'play', openingPlaying ? 'Pause intro' : 'Resume intro');
   }
   function renderOpening() {
     const t = openingElapsed/openingDuration*8200;
@@ -855,13 +854,13 @@
   }
   function pauseSkillDiagram() {
     cancelAnimationFrame(atlasFrame); atlasPlaying = false;
-    $('#atlas-animate').textContent = atlasProgress >= .99 ? 'Replay' : atlasProgress > 0 ? 'Resume' : 'Animate';
+    window.GEMControls.set($('#atlas-animate'), atlasProgress >= .99 ? 'replay' : 'play', atlasProgress >= .99 ? 'Replay skill animation' : atlasProgress > 0 ? 'Resume skill animation' : 'Play skill animation');
   }
   function playSkillDiagram() {
     if (!motionAllowed()) return;
     pauseSkillDiagram();
     if (atlasProgress >= .99) drawSkillProgress(0);
-    atlasPlaying = true; $('#atlas-animate').textContent = 'Pause';
+    atlasPlaying = true; window.GEMControls.set($('#atlas-animate'), 'pause', 'Pause skill animation');
     const startProgress = atlasProgress, start = performance.now();
     function frame(now) {
       if (!atlasPlaying) return;

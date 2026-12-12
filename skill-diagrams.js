@@ -10,24 +10,32 @@ window.GEMSkillDiagram = (kind, progress=0) => {
   const garment=(x,y,cls='sd-cloth')=>`<g transform="translate(${x} ${y})">${path(shirt,cls)}${path('M-27 -83Q0 -49 27 -83','sd-seam')}${path('M-48 86Q0 92 48 86','sd-seam')}</g>`;
   let body='',captions=[],alt='';
   if(kind==='opposite-side'){
-    const fold=226+34*t,end=378+68*t;
-    body=path('M226 128L285 144L285 238L226 250Z','sd-under')+
-      path(`M${fold} 118L${fold+30} 101Q${fold+55} 122 ${fold+80} 101L${end} 119L${end+45} 146L${end+29} 177L${end} 164V264Q${(fold+end)/2} 271 ${fold} 264Z`)+
-      path('M226 128L285 144L285 238L226 250Z','sd-hidden',`opacity="${.7*(1-t)}"`)+
-      line(fold,118,fold,264,'sd-fold')+line(342,189,410,189,'sd-arrow')+dot(342+68*t,189)+
-      text(66,135,'Folded underneath')+line(182,140,226,153)+text(331,153,'Single top layer')+text(398,218,'≈ 2w')+
-      text(40,309,'SIDE VIEW','sd-small')+line(190,347,475,347,'sd-table')+
-      path(`M300 340H${fold+12}Q${fold-2} 340 ${fold-2} 331Q${fold-2} 322 ${fold+12} 322H${end+22}`,'sd-section')+
-      line(250,342,300,342,'sd-lower')+dot(end+12,322)+text(190,373,'Lower layer stays against the table','sd-small');
-    captions=['No free flap edge: the cloth is underneath.','Pull only the top layer away from the fold.','Stop when the hidden region becomes visible.'];
-    alt='Cutaway outer-fold example: a single top layer moves away from the fold by about twice the hidden width; the fold rolls and the lower layer is revealed.';
+    // Same 110px body / 200px sleeve span as the make-space garment.
+    // Translate the upper body rigidly; never stretch its width during the pull.
+    const fold=245+55*t,end=fold+110,center=fold+55;
+    const sleeve='M300 115L255 150L277 187L300 175L330 185V115Z';
+    body=path(sleeve,'sd-under')+
+      path(`M${fold} 115L${center-27} 102Q${center} 125 ${center+27} 102L${end} 115L${end+45} 150L${end+23} 187L${end} 175V280Q${center} 286 ${fold} 280Z`)+
+      path(sleeve,'sd-hidden',`opacity="${.85*(1-t)}"`)+
+      line(fold,115,fold,280,'sd-fold')+line(335,207,390,207,'sd-arrow')+dot(335+55*t,207)+
+      text(37,117,t>.8?'Sleeve emerges':'Sleeve under body')+
+      text(37,136,t>.8?'Cuff is now exposed':'Dashed = hidden outline','sd-small')+
+      line(173,145,269,159)+text(335,246,'Grasp the body')+
+      text(40,304,'SIDE VIEW','sd-small')+line(220,350,482,350,'sd-table')+
+      path(`M${fold+12} 337Q${fold-2} 337 ${fold-2} 330Q${fold-2} 322 ${fold+12} 322H${end+22}`,'sd-section')+
+      line(255,341,330,341,'sd-lower')+dot(end+12,322)+
+      text(355,301,'Body above','sd-small')+line(390,306,390,320)+
+      text(45,343,'Sleeve below','sd-small')+line(137,339,269,341)+
+      text(190,377,'Slide the body off the trapped sleeve.','sd-small');
+    captions=['The sleeve is tucked under the body; no cuff is exposed.','Pull the opposite body layer away from the hidden sleeve.','Stop when the sleeve emerges from beneath the body.'];
+    alt='A sleeve is fully covered by the shirt body. Its dashed outline is a cutaway guide, not a visible graspable edge. Grasp the opposite top body layer and pull it away; the lower sleeve remains against the table and its cuff emerges. The side view distinguishes the body above from the trapped sleeve below.';
   }else if(kind==='reflection'){
-    body=path('M266 128L292 112Q318 135 344 112L372 126L416 158L397 191L372 178V290Q320 297 266 290Z')+
-      path('M266 128L194 150L194 190L266 205Z','sd-ghost')+
-      `<g transform="translate(266 0) scale(${1-2*t} 1) translate(-266 0)">${path('M266 128L344 150L344 190L266 205Z','sd-active')}${line(335,153,335,185,'sd-free')}</g>`+
-      line(266,103,266,312,'sd-fold')+line(335,169,197,169,'sd-arrow')+dot(335-138*t,169)+
-      text(57,111,'Open side')+text(320,93,'Visible free edge')+line(364,100,342-152*t,148)+text(234,335,'Fold line L')+
-      line(197,346,335,346)+line(197,341,197,351)+line(335,341,335,351)+text(228,369,'Drag ≈ 2d');
+    body=path('M266 126L293 112Q319 135 345 112L372 126L416 158L397 191L372 178V290Q319 297 266 290Z')+
+      path('M266 126L222 158L241 191L266 178Z','sd-ghost')+
+      `<g transform="translate(266 0) scale(${1-2*t} 1) translate(-266 0)">${path('M266 126L310 158L291 191L266 178Z','sd-active')}${line(310,158,291,191,'sd-free')}</g>`+
+      line(266,103,266,312,'sd-fold')+line(303,169,229,169,'sd-arrow')+dot(303-74*t,169)+
+      text(57,111,'Open side')+text(320,93,'Visible free edge')+line(364,100,303-74*t,169)+text(234,335,'Fold line L')+
+      line(229,346,303,346)+line(229,341,229,351)+line(303,341,303,351)+text(228,369,'Drag ≈ 2d');
     captions=['A visible flap lies on top of the body.','Grasp its free edge; pull across the fold.','Stop when the flap has opened past the fold.'];
     alt='A sleeve flap on top of the body is grasped at its free edge and reflected across the fold line, along the perpendicular, by approximately twice its distance to the fold.';
   }else if(kind==='recenter'){
@@ -39,12 +47,12 @@ window.GEMSkillDiagram = (kind, progress=0) => {
     captions=['An unfinished region is too close to the edge.','Grasp the far shoulder; drag toward the centre.','Leave room on every side, then resume unfolding.'];
     alt='A garment close to the table edge is translated toward the centre using a shoulder grasp on the side away from the boundary; its shape remains unchanged and clearance appears.';
   }else if(kind==='sleeve'){
-    const cuffX=370+69*t,cuffY=182+23*t;
-    body=path('M220 143L249 126Q275 150 301 126L335 143V294Q277 301 220 294V188L185 204L165 171Z')+
-      path('M335 143L447 181L434 218L335 188Z','sd-ghost')+
-      path(`M335 143Q${353+25*t} ${129+30*t} ${cuffX+8} ${cuffY-18}L${cuffX-7} ${cuffY+18}Q${351+12*t} ${219-13*t} 335 188Z`,'sd-active')+
+    const cuffX=350+30*t,cuffY=176.5+11*t;
+    body=path('M220 143L251.5 126Q277.5 150 303.5 126L335 143V294Q277.5 301 220 294V188L185 204L165 171Z')+
+      path('M335 143L390 171L370 204L335 188Z','sd-ghost')+
+      path(`M335 143Q${345+17.5*t} ${129+28*t} ${cuffX+10} ${cuffY-16.5}L${cuffX-10} ${cuffY+16.5}Q${345+7.5*t} ${219-23*t} 335 188Z`,'sd-active')+
       path('M345 151L359 169L344 184M352 191L363 202','sd-wrinkle',`opacity="${1-t}"`)+
-      line(301,126,467,181,'sd-axis')+line(370,182,439,205,'sd-arrow')+dot(cuffX,cuffY)+
+      line(303.5,126,415,166,'sd-axis')+line(350,176.5,380,187.5,'sd-arrow')+dot(cuffX,cuffY)+
       line(335,224,335,315,'sd-axis')+text(345,337,'Body outline','sd-small')+
       text(351,100,'Along the shoulder')+text(72,250,'Body stays spread','sd-small')+text(370,249,'Visible cuff')+line(405,237,cuffX,cuffY+15);
     captions=['The body is spread; one visible cuff is gathered.','Pull the cuff outward, away from the chest.','Stop once the cuff lies outside the body outline.'];

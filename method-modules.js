@@ -59,6 +59,7 @@
     });
     q('.mm-scrubber').title=q('.mm-footer>p').textContent;
     q('.mm-footer>p').remove();
+    window.GEMControls.set(q('.mm-restart'),'replay','Restart module');
     const timelines=chapters.map((chapter,i)=>{
       const svg=source.cloneNode(true);
       svg.querySelectorAll('[data-panel]').forEach(el=>{if(el.dataset.panel!==chapter.id)el.remove()});
@@ -85,7 +86,7 @@
     const duration=14000;
     const video=()=>panels[index].querySelector('video');
     function cancelFrame(){cancelAnimationFrame(raf);lastTime=0;}
-    function status(){q('.mm-play').textContent=playing?'Pause':complete?'Replay':elapsed?'Continue':'Play';q('.mm-status').textContent=`Module ${index+1} of 5 · ${complete?'Complete':playing?'Playing':'Paused'}`;root.dataset.playing=String(playing);}
+    function status(){window.GEMControls.set(q('.mm-play'),playing?'pause':complete?'replay':'play',playing?'Pause module':complete?'Replay module':elapsed?'Continue module':'Play module');q('.mm-status').textContent=`Module ${index+1} of 5 · ${complete?'Complete':playing?'Playing':'Paused'}`;root.dataset.playing=String(playing);}
     function draw(progress){
       const timeline=timelines[index],time=progress*timeline.end;
       for(const layer of timeline.layers){
