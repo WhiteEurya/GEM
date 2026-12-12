@@ -22,7 +22,12 @@
   },
   {
     "module": "05",
-    "source": "GEM-release/skills/extend_crumpled_sleeve/SKILL.md",
-    "description": "Condensed WHEN/ACT/STOP specification, followed by the continuous G5 sleeve-extension excerpt at public/videos/revised-skills/extend_crumpled_sleeve-short.mp4 (30 fps). Visually selected operation, not a verified invocation. Replaces the sparse repeated-frame opposite-side excerpt."
+    "file": "opposite-side-unfolding.mp4",
+    "source": "public/videos/G2_2x_720p.mp4",
+    "source_start_seconds": 37.5,
+    "source_end_seconds": 42.5,
+    "crop": "896:504:192:216",
+    "skill": "GEM-release/skills/slide_top_layer_off_fold/SKILL.md",
+    "description": "Condensed opposite-side unfolding specification followed by a continuous recorded G2 pull: the image-right top layer moves away and the image-left region becomes exposed. Visually selected illustration of the skill effect, not a verified skill invocation or a continuation of E353. Retains source playback speed and 30 fps; no interpolated or generated frames."
   }
 ]
