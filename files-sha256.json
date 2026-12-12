@@ -8,16 +8,16 @@
     "sha256": "e62b0946fa8292b712a8b8db1eeaa9cb2464fb6c993c582173ec26062f272744"
   },
   "config.js": {
-    "bytes": 30027,
-    "sha256": "5bff034e46aeba3e097960574f5437e979bdf40442490706d1b3bec17b47d532"
+    "bytes": 30741,
+    "sha256": "3b26b9b06d435bfafb9c49e91db1a42568992e3211fa23d173486343a6edfe1c"
   },
   "index.html": {
-    "bytes": 2497698,
-    "sha256": "cb3af5f307274ce0e546b80d1c23765cfdb6cc4bee9e028ea88185e878f3663d"
+    "bytes": 2500193,
+    "sha256": "dc877597e105e056df9096a9ebe20073e45eda91bf0a867c4f65d87ea18eb204"
   },
   "media-manifest.json": {
-    "bytes": 5897,
-    "sha256": "6c225c869aae49dc95702472dcbb014afbfe68e101428fb4025c45344a130377"
+    "bytes": 6649,
+    "sha256": "9fb32b99b7bc6e88a3df34ef725a112245fc0b5983a202c0088ad4c50399d926"
   },
   "public/favicon.svg": {
     "bytes": 1050,
@@ -152,8 +152,8 @@
     "sha256": "75fe5a0fae8804b0127c767d14c987e53fb93af832f19f05b6436718d3551a5d"
   },
   "public/images/revised-skills/reflect_flap_across_fold.jpg": {
-    "bytes": 51386,
-    "sha256": "49c0bc09b4d52bed2e83afd10d0efed2980e6b207e7ed10d6ac17689d6618ccc"
+    "bytes": 33724,
+    "sha256": "3f7bd7d335dbb50452e81f03addcec513180efe24a70f8497b487d461be4f060"
   },
   "public/images/revised-skills/slide_top_layer_off_fold.jpg": {
     "bytes": 65180,
@@ -236,12 +236,12 @@
     "sha256": "c7f7c2222abd8774ca6c2de9aa5215a7f46892b048c608b3d6f3505316ed2551"
   },
   "public/videos/revised-skills/reflect_flap_across_fold.gif": {
-    "bytes": 2605852,
-    "sha256": "2f5ef1ba4352776eb742785a0f121f4c55f06cd1907aecf96e82c98a061f57c4"
+    "bytes": 1279321,
+    "sha256": "7c219e52399624a6e35eb154b0a9c0a416e3eef12358f1d1edb5ece9df7da88b"
   },
   "public/videos/revised-skills/reflect_flap_across_fold.mp4": {
-    "bytes": 1090464,
-    "sha256": "32f999be0b298ed181a2bcbf9f788ff822f999d1b2ffdd66563aacec26c55800"
+    "bytes": 926067,
+    "sha256": "d1b396b0838f7886904e397d48c407fb772b8f287f35a547c28c6ce9ca97110c"
   },
   "public/videos/revised-skills/slide_top_layer_off_fold.gif": {
     "bytes": 645551,
@@ -254,5 +254,17 @@
   "styles.css": {
     "bytes": 315090,
     "sha256": "841ba9fe1dafd48f5bc994b4dc6c03fe303aed51b8b6f9bf5e30867525fb5ed1"
+  },
+  "README.md": {
+    "bytes": 10969,
+    "sha256": "6e1eaf16acfb272a1b21f76eb255c3f02eb715925aed1d33f62d860aff663d6a"
+  },
+  "public/videos/revision-manifest.json": {
+    "bytes": 1829,
+    "sha256": "fafd297947fda14a047ab265bbbe51e66324b39f11312172bd77ddb46dc10030"
+  },
+  "public/images/revised-skills/reflect_flap_across_fold-after.jpg": {
+    "bytes": 37248,
+    "sha256": "a36e2da1cb063d6ec7147fcf14441ccfddbbc06051623c7f13e950492a82f583"
   }
 }

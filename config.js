@@ -72,7 +72,7 @@ window.GEM_CONFIG = {
         "title": "Folded-flap unfolding",
         "geometry": "reflection",
         "color": "#4267b0",
-        "example": "G7 · Fold opening · 4×",
+        "example": "G2 · Folded-flap opening · 4×",
         "when": "A sleeve, shoulder flap, hem corner, or half-body lies on top of the garment, with an internal fold and a visible free edge.",
         "how": "Grasp the flap’s free edge farthest from the fold. Pull perpendicular across the fold by about 2d, toward its mirror position.",
         "effect": "The stacked region disappears, the missing protrusion extends beyond the fold, and the fold crease is removed.",
@@ -82,11 +82,11 @@ window.GEM_CONFIG = {
         "construction": "Use the straight chord through the fold endpoints as L. Find the free-edge point farthest from L; its perpendicular distance is d. For a sharp spike, use the middle of the free edge. Inset G by about 0.1d and stay at least d/3 away from L. Pull perpendicular across L by about 2d, never less than d. For L longer than 2d, reflect the free-edge points near its two ends in two pulls.",
         "avoid": "Do not grasp the crease, drag parallel to it, or pull a single interior layer toward the body. A hidden flap with no free edge needs opposite-side unfolding.",
         "evidence": "The supplied specification reports sleeve free ends flipping outward across the shoulder hinge, with similar effects for shoulder flaps and flipped top layers. Grasping the hinge or an unrelated interior region left the flap in place or created another fold.",
-        "limitations": "An illustrative execution with visible before/after changes. Exact geometric distances and skill invocation are not verified.",
-        "source": "G7 supplied video, 80–102 s. Continuous top-layer opening excerpt, including the state before and after the action. Visually selected example, not a verified skill invocation. Playback is 4× real time, matching the supplied website edit; the first/last observations are held for readability.",
-        "video": "public/videos/revised-skills/reflect_flap_across_fold.mp4",
-        "poster": "public/images/revised-skills/reflect_flap_across_fold.jpg",
-        "after": "public/images/revised-skills/reflect_flap_across_fold-after.jpg"
+        "limitations": "Illustrates a local flap opening, not complete garment unfolding. The exact fold chord, reflection distance 2d, single-layer pinch, and two-pull rule are not measured.",
+        "source": "G2 (white Mario), November 19, 2026, run 08, round 009. The robot grasps the lower free edge of a triangular flap lying on the body and pulls toward the upper left, opening it and revealing the print. Reviewed illustration H37; not a verified invocation of this SKILL.md. The retained 32× recording is cropped and shown at 4× using repeated recorded frames, without interpolation.",
+        "video": "public/videos/revised-skills/reflect_flap_across_fold.mp4?v=h37-20261212",
+        "poster": "public/images/revised-skills/reflect_flap_across_fold.jpg?v=h37-20261212",
+        "after": "public/images/revised-skills/reflect_flap_across_fold-after.jpg?v=h37-20261212"
       },
       {
         "id": "extend_crumpled_sleeve",

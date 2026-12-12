@@ -71,3 +71,7 @@ The last three skill clips use continuous excerpts from the supplied G5/G7 video
 Authors match the latest Overleaf authors.tex retrieved on December 7: Jieao Shi, Yudi Lin, Chongkai Gao (equal contribution), Lin Shao (corresponding); NUS and NTU. Public prompts and four skill documents: https://github.com/WhiteEurya/GEM-skills . Hugging Face is intentionally deferred.
 
 Figure 8 is represented on the website by `results-bars.svg` (also PNG/PDF). Counts come from the existing configuration for G1–G7 and the manuscript for G0; no measurements were changed.
+
+### Folded-flap example (December 12, 2026)
+
+The Folded-flap unfolding tab uses the approved H37 detail clip: white Mario (G2), November 19, run 08, round 009. The robot opens a visible triangular flap lying on the body and reveals the print. The 19.2-second H.264 MP4 is copied unchanged from the reviewed 1204×720, 10 fps, 4× clip; before/after images and the GIF use the same action and crop. Repeated recorded frames restore the timing of the retained 32× recording without interpolation or recoloring. This demonstrates local flap opening; complete unfolding and exact geometric distances are not claimed. Media provenance is in `media-manifest.json`.

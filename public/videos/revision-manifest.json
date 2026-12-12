@@ -50,14 +50,17 @@
     "streams": [
       {
         "codec_name": "h264",
-        "width": 1280,
-        "height": 720
+        "width": 1204,
+        "height": 720,
+        "avg_frame_rate": "10/1"
       }
     ],
     "format": {
-      "duration": "25.000000",
-      "size": "3765877"
-    }
+      "duration": "19.200000",
+      "size": "926067"
+    },
+    "source": "User-approved H37, white Mario (G2), November 19, 2026, run 08, round 009",
+    "playback_speed": 4
   },
   {
     "file": "public/videos/revised-skills/extend_crumpled_sleeve.mp4",

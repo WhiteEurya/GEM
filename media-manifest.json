@@ -126,16 +126,33 @@
     {
       "id": "reflect_flap_across_fold",
       "file": "public/videos/revised-skills/reflect_flap_across_fold.mp4",
-      "width": 1280,
+      "width": 1204,
       "height": 720,
-      "frame_rate": "30/1",
-      "duration_seconds": 10.066667,
+      "frame_rate": "10/1",
+      "duration_seconds": 19.2,
       "gif": "public/videos/revised-skills/reflect_flap_across_fold.gif",
       "poster": "public/images/revised-skills/reflect_flap_across_fold.jpg",
       "playback_speed": 4,
       "evidence_type": "Reviewed real-video illustration; not a new experimental result or a verified invocation of the revised SKILL.md.",
-      "observed_effect": "A visible upper layer is pulled across its fold and opens outward.",
-      "limitations": "Illustrates top-layer opening. The exact fold chord, reflection distance 2d, and two-pull rule are not measured."
+      "observed_effect": "A triangular flap lying on the body is pulled from its lower free edge toward the upper left, opening the flap and revealing the Mario print.",
+      "limitations": "Illustrates a local flap opening, not complete garment unfolding. The exact fold chord, reflection distance 2d, single-layer pinch, and two-pull rule are not measured.",
+      "after": "public/images/revised-skills/reflect_flap_across_fold-after.jpg",
+      "garment": "G2",
+      "reviewed_clip": "H37",
+      "run": "white_mario_zed_oneshot_rbs_run4to10_20261119_run_08",
+      "round": "round_009",
+      "source_clip_range_seconds": [
+        22.4,
+        24.8
+      ],
+      "source_speed": 32,
+      "crop_xywh": [
+        260,
+        210,
+        820,
+        490
+      ],
+      "processing": "Approved H37 detail MP4 copied unchanged. Fixed crop scaled proportionally; retained frames repeated without interpolation, retouching, or recoloring. Before/after frames at 1.6/17.6 seconds."
     },
     {
       "id": "extend_crumpled_sleeve",
