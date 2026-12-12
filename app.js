@@ -58,6 +58,21 @@
   document.querySelector('link[rel="icon"]').href = cfg.identity.gemAsset;
   function readPath(path) { return path.split('.').reduce((value, key) => value?.[key], cfg); }
   document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = readPath(node.dataset.copy) ?? ''; });
+  // Mark the initials behind GEM without changing the title text or metadata.
+  const paperTitle = document.querySelector('[data-copy="paper.title"]');
+  if (paperTitle) {
+    const fragments = cfg.paper.title.split(/(Generalizable|Effect|Mining)/g);
+    paperTitle.replaceChildren(...fragments.map(text => {
+      if (!['Generalizable', 'Effect', 'Mining'].includes(text)) return document.createTextNode(text);
+      const word = document.createElement('span');
+      const initial = document.createElement('span');
+      initial.className = 'acronym-initial';
+      initial.textContent = text[0];
+      word.append(initial, document.createTextNode(text.slice(1)));
+      return word;
+    }));
+  }
+
   document.querySelectorAll('[data-media]').forEach(node => { node.src = cfg.media[node.dataset.media]; });
   window.GEMControls.init();
   document.title = `${cfg.paper.acronym} — ${cfg.paper.title}`;

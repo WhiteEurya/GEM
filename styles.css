@@ -489,3 +489,5 @@ html[data-opening=pending] .site-header,html[data-opening=pending] main,html[dat
 .paper-acronym{font-size:clamp(42px,5.5vw,70px)}
 @media(max-width:700px){.paper-acronym{font-size:clamp(34px,9vw,58px)}.hero-gem{width:clamp(46px,12vw,70px)}.paper-brand{gap:12px}}
 @media(max-width:420px){.header-inner nav{gap:10px}.header-inner nav a{font-size:11px}.brand{font-size:13px;gap:5px}}
+
+.paper-title .acronym-initial{text-decoration:underline;text-decoration-thickness:.065em;text-underline-offset:.14em;text-decoration-skip-ink:none}
