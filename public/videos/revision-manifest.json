@@ -84,5 +84,56 @@
     "height": 544,
     "duration_seconds": 123.552,
     "encoding": "H.264; stream copied without re-encoding; faststart enabled"
+  },
+  {
+    "file": "public/videos/revised-skills/move_back_to_center-short.mp4",
+    "trim_from": "public/videos/revised-skills/move_back_to_center.mp4",
+    "start_seconds": 44,
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "format": {
+      "duration": "6.500000",
+      "size": "1065969"
+    }
+  },
+  {
+    "file": "public/videos/revised-skills/reflect_flap_across_fold-short.mp4",
+    "trim_from": "public/videos/revised-skills/reflect_flap_across_fold.mp4",
+    "start_seconds": 10.5,
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1204,
+        "height": 720
+      }
+    ],
+    "format": {
+      "duration": "8.000000",
+      "size": "458852"
+    }
+  },
+  {
+    "file": "public/videos/revised-skills/extend_crumpled_sleeve-short.mp4",
+    "trim_from": "public/videos/revised-skills/extend_crumpled_sleeve.mp4",
+    "start_seconds": 24.5,
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "format": {
+      "duration": "6.000000",
+      "size": "743717"
+    }
   }
 ]

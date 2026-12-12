@@ -50,7 +50,7 @@ window.GEM_CONFIG = {
         "title": "Make space",
         "geometry": "recenter",
         "color": "#9a6309",
-        "example": "G5 · Reposition and continue · 4×",
+        "example": "G5 · Reposition · 4×",
         "when": "The garment reaches the table or image boundary, and the sleeve or hem that still needs unfolding lies on that side.",
         "how": "Grasp a broad shoulder or hem edge away from the boundary. Move the whole garment toward the table centre, then resume unfolding.",
         "effect": "The garment lies inside the workspace with at least one sleeve length of free space on every side.",
@@ -61,10 +61,10 @@ window.GEM_CONFIG = {
         "avoid": "Do not continue pulling toward the table edge: the cloth piles up where there is no room to unfold. Avoid a grasp that folds the opposite half over instead of translating the garment.",
         "evidence": "The supplied specification reports that outward pulls near the table edge piled cloth up, and garments that drifted to the edge during repeated pulls stopped improving.",
         "limitations": "An illustrative execution with visible before/after changes. Exact geometric distances and skill invocation are not verified.",
-        "source": "G5 supplied video, 118–167 s. A continuous excerpt shows the garment moving inward followed by further opening. Visually selected operation example; not a verified invocation of this SKILL.md. Playback is 4× real time, matching the supplied website edit; the first/last observations are held for readability.",
-        "video": "public/videos/revised-skills/move_back_to_center.mp4",
-        "poster": "public/images/revised-skills/move_back_to_center.jpg",
-        "after": "public/images/revised-skills/move_back_to_center-after.jpg"
+        "source": "G5 supplied video. One repositioning action, selected from 44–50.5 s of the previous website excerpt (original excerpt began at 118 s with a 1 s opening hold). Visually selected operation example; not a verified invocation of this SKILL.md. Playback remains 4× real time.",
+        "video": "public/videos/revised-skills/move_back_to_center-short.mp4",
+        "poster": "public/images/revised-skills/move_back_to_center-short.jpg",
+        "after": "public/images/revised-skills/move_back_to_center-short-after.jpg"
       },
       {
         "id": "reflect_flap_across_fold",
@@ -83,10 +83,10 @@ window.GEM_CONFIG = {
         "avoid": "Do not grasp the crease, drag parallel to it, or pull a single interior layer toward the body. A hidden flap with no free edge needs opposite-side unfolding.",
         "evidence": "The supplied specification reports sleeve free ends flipping outward across the shoulder hinge, with similar effects for shoulder flaps and flipped top layers. Grasping the hinge or an unrelated interior region left the flap in place or created another fold.",
         "limitations": "Illustrates a local flap opening, not complete garment unfolding. The exact fold chord, reflection distance 2d, single-layer pinch, and two-pull rule are not measured.",
-        "source": "G2 (white Mario), November 19, 2026, run 08, round 009. The robot grasps the lower free edge of a triangular flap lying on the body and pulls toward the upper left, opening it and revealing the print. Reviewed illustration H37; not a verified invocation of this SKILL.md. The retained 32× recording is cropped and shown at 4× using repeated recorded frames, without interpolation.",
-        "video": "public/videos/revised-skills/reflect_flap_across_fold.mp4?v=h37-20261212",
-        "poster": "public/images/revised-skills/reflect_flap_across_fold.jpg?v=h37-20261212",
-        "after": "public/images/revised-skills/reflect_flap_across_fold-after.jpg?v=h37-20261212"
+        "source": "G2 (white Mario), November 19, 2026, run 08, round 009. The robot grasps the lower free edge of a triangular flap lying on the body and pulls toward the upper left, opening it and revealing the print. Reviewed illustration H37; not a verified invocation of this SKILL.md. The retained 32× recording is cropped and shown at 4× using repeated recorded frames, without interpolation. Short action excerpt: 10.5–18.5 s of the previous website clip; playback speed unchanged.",
+        "video": "public/videos/revised-skills/reflect_flap_across_fold-short.mp4",
+        "poster": "public/images/revised-skills/reflect_flap_across_fold-short.jpg",
+        "after": "public/images/revised-skills/reflect_flap_across_fold-short-after.jpg"
       },
       {
         "id": "extend_crumpled_sleeve",
@@ -105,10 +105,10 @@ window.GEM_CONFIG = {
         "avoid": "The drag must have no component toward the body centre line or chest; pulling across the collar creates a new flap. If the cuff is hidden under the body, use opposite-side unfolding.",
         "evidence": "The supplied specification reports crumpled sleeves extending in one cuff pull. Repeated sleeve-root pulls left the twist unchanged while the garment drifted toward the table edge; chestward pulls created a flap.",
         "limitations": "An illustrative execution with visible before/after changes. Exact geometric distances and skill invocation are not verified.",
-        "source": "G5 supplied video, 190–218 s. The image-right cuff extends outward beyond the body. Visually selected example, not a verified skill invocation. Playback is 4× real time, matching the supplied website edit; the first/last observations are held for readability.",
-        "video": "public/videos/revised-skills/extend_crumpled_sleeve.mp4",
-        "poster": "public/images/revised-skills/extend_crumpled_sleeve.jpg",
-        "after": "public/images/revised-skills/extend_crumpled_sleeve-after.jpg"
+        "source": "G5 supplied video. One image-right cuff extension, selected from 24.5–30.5 s of the previous website excerpt (original excerpt began at 190 s with a 1 s opening hold). Visually selected example, not a verified skill invocation. Playback remains 4× real time; a brief final observation is retained.",
+        "video": "public/videos/revised-skills/extend_crumpled_sleeve-short.mp4",
+        "poster": "public/images/revised-skills/extend_crumpled_sleeve-short.jpg",
+        "after": "public/images/revised-skills/extend_crumpled_sleeve-short-after.jpg"
       }
     ]
   },
