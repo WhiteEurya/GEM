@@ -32,6 +32,7 @@
   <script src="playback-controls.js" defer></script><script src="app.js" defer></script>
   <script src="method-modules.js" defer></script>
 <link rel="stylesheet" href="playback-controls.css">
+  <script defer src="results-chart.js"></script>
 </head>
 <body>
 <svg id="embedded-gem" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden;pointer-events:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 112">
@@ -1895,18 +1896,19 @@
         <div class="metric-grid" id="metrics"></div>
         <p class="manual-result" data-copy="copy.manualResult"></p>
       </div>
-      <figure class="results-bar-chart"><img src="public/images/results-bars.svg" alt="Success rates for Base Agent and GEM, G0 through G7. Full counts are in the table below." style="width:100%;height:auto" loading="lazy"><figcaption data-copy="copy.resultsCaption"></figcaption></figure>
+      <div id="results-chart" aria-label="Interactive success rates for seven unseen garments"></div>
+      <details class="results-details">
+        <summary>See details — per-garment results</summary>
+        <div class="table-scroll" role="region" aria-label="Per-garment results table" tabindex="0"><table aria-label="Successful episodes / total episodes by garment"><thead><tr><th scope="col">Garment</th><th scope="col">Size</th><th scope="col">Base Agent</th><th scope="col">GEM</th></tr></thead><tbody id="results-rows"></tbody></table></div>
+        <button class="text-button" type="button" data-figure="results">View success-rate bar chart <span aria-hidden="true">⤢</span></button>
+      </details>
       <div class="gallery-heading"><h3 data-copy="copy.galleryTitle"></h3></div>
       <div class="garment-selectors" id="garment-selectors" role="group" aria-label="Select a garment"></div>
       <div class="garment-viewer" id="garment-viewer">
         <div id="garment-media" class="video-frame"></div>
         <div class="garment-info" id="garment-info" aria-live="polite" aria-atomic="true"></div>
       </div>
-      <details class="results-details" open>
-        <summary>Results for seven unseen garments</summary>
-        <div class="table-scroll" role="region" aria-label="Per-garment results table" tabindex="0"><table aria-label="Successful episodes / total episodes by garment"><thead><tr><th scope="col">Garment</th><th scope="col">Size</th><th scope="col">Base Agent</th><th scope="col">GEM</th></tr></thead><tbody id="results-rows"></tbody></table></div>
-        <button class="text-button" type="button" data-figure="results">View success-rate bar chart <span aria-hidden="true">⤢</span></button>
-      </details>
+
       <div class="protocol"><div><h3>Evaluation protocol</h3><p data-copy="copy.protocol"></p></div><div><h3>What counts as success?</h3><p data-copy="copy.successCriterion"></p></div></div>
     </section>
 
