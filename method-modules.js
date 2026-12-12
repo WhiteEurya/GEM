@@ -23,7 +23,7 @@
     if(i===0)return `<div class="mm-exploration-example"><div class="mm-op-stack"><img class="shown" data-scene="before" src="${mediaDir}explore-R0059-before.jpg" alt="R0059 recorded before observation"><video class="mm-execution" data-scene="action" data-offset="1100" data-end="5400" playsinline muted preload="auto" src="public/videos/framework/explore-r0059.mp4" aria-label="Recorded R0059 execution"></video><img data-scene="after" src="${mediaDir}explore-R0059-after.jpg" alt="R0059 observed outcome"><svg class="mm-candidate-arrows" viewBox="0 0 1280 720" aria-label="Three retrospective action candidates">${candidates.map(c=>`<g data-rank="${c.rank}"><path d="M${c.a[0]} ${c.a[1]} L${c.b[0]} ${c.b[1]}"/><circle cx="${c.a[0]}" cy="${c.a[1]}" r="16"/><text x="${c.a[0]}" y="${c.a[1]+6}">${c.rank}</text><circle cx="${c.b[0]}" cy="${c.b[1]}" r="5"/></g>`).join('')}</svg><span class="mm-op-label">R0059 · before observation</span></div><div class="mm-ranking"><div class="mm-ranking-title"><strong>Candidate scores</strong><span>Three candidate actions</span></div>${candidates.map(c=>`<div class="mm-candidate" data-rank="${c.rank}"><span class="mm-rank-number">${c.rank}</span><span>${c.name}</span><span class="mm-score">Score: <strong>${c.score}</strong></span><b>${c.rank===2?'Matches executed action':''}</b></div>`).join('')}<p class="mm-selection-note">Compare the three candidates.</p></div></div>`;
     if(i===2)return `<div class="mm-surprise-example"><div class="mm-op-stack"><img class="shown" data-scene="before" src="${mediaDir}before.jpg" alt="E353 before observation"><video class="mm-execution" data-scene="action" data-offset="650" data-end="4350" playsinline muted preload="auto" src="public/videos/framework/surprise-e353.mp4" aria-label="Recorded E353 execution"></video><img data-scene="after" src="${mediaDir}after.jpg" alt="E353 after observation with the image-left region exposed"><svg class="mm-effect-highlight" viewBox="0 0 1200 675" aria-label="Newly exposed image-left sleeve-like region"><ellipse cx="585" cy="320" rx="95" ry="65"/></svg><span class="mm-op-label">E353 · before observation</span></div><div class="mm-image-key"><span>Before</span><span>Recorded action</span><span>Observed outcome</span></div></div>`;
     if(i===3)return `<div class="mm-matching">${matchRow(true)}${matchRow(false)}<p class="mm-match-conclusion">Keep effects that address a failure—not surprise alone.</p></div>`;
-    if(i===4)return `<div class="mm-skill-stage"><div class="mm-skill-card"><header><span>SKILL.md</span><strong>Opposite-side unfolding</strong></header><dl><div><dt>WHEN</dt><dd>A sleeve or body section is trapped underneath; no free flap edge is visible.</dd></div><div><dt>ACT</dt><dd>Grasp one layer on the opposite side. Pull away, perpendicular to the fold, by about twice the hidden width.</dd></div><div><dt>STOP</dt><dd>Stop when the hidden part emerges. If the garment only slides, move the grasp farther from the fold.</dd></div></dl></div><div class="mm-skill-demo"><video playsinline muted preload="auto" data-offset="2000" data-end="8300" poster="public/images/revised-skills/slide_top_layer_off_fold.jpg" src="public/videos/revised-skills/slide_top_layer_off_fold.mp4" aria-label="Opposite-side unfolding execution"></video><span>Opposite-side unfolding · execution example</span></div></div>`;
+    if(i===4)return `<div class="mm-skill-stage"><div class="mm-skill-card"><header><span>SKILL.md</span><strong>Sleeve extension</strong></header><dl><div><dt>WHEN</dt><dd>The body is mostly flat, but a sleeve is gathered beside the shoulder and its cuff is visible.</dd></div><div><dt>ACT</dt><dd>Grasp the cuff, not the sleeve root. Pull outward along the shoulder, by at most one sleeve length.</dd></div><div><dt>STOP</dt><dd>Stop once the cuff lies outside the body outline. Reassess if the whole garment slides.</dd></div></dl></div><div class="mm-skill-demo"><video playsinline muted preload="auto" data-offset="2000" data-end="8000" poster="public/images/revised-skills/extend_crumpled_sleeve-short.jpg" src="public/videos/revised-skills/extend_crumpled_sleeve-short.mp4" aria-label="Sleeve extension execution"></video><span>Sleeve extension · execution example</span></div></div>`;
     if(i===1)return `<div class="mm-library">${['Folded side','Overlapping layers','Narrow body'].map((label,j)=>`<div class="mm-library-card"><img src="${mediaDir}failure${j+3}.jpg" alt="${label}"><strong>${label}</strong><span>Collect difficult configurations</span></div>`).join('')}<div class="mm-library-rail"><span></span></div></div>`;
   };
   const parsed=new DOMParser().parseFromString(document.getElementById('embedded-framework')?.innerHTML || window.GEM_METHOD_SVG,'image/svg+xml');
@@ -32,7 +32,7 @@
   document.querySelectorAll('[data-method-modules]').forEach(root=>{
     const reduced=matchMedia('(prefers-reduced-motion: reduce)'),prefix=root.id||'diagram-player';
     root.classList.add('method-modules');
-    root.innerHTML=`<div class="mm-tabs" role="tablist" aria-label="Framework modules">${chapters.map((c,i)=>`<button type="button" role="tab" id="${prefix}-tab-${i}" aria-controls="${prefix}-panel-${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-module="${i}"><span class="mm-number">0${i+1}</span><span>${c.name}</span><i aria-hidden="true"><b></b></i></button>`).join('')}</div><div class="mm-controls"><span class="mm-status" role="status">Module 1 of 5</span><div><label><input type="checkbox" class="mm-auto" checked> Auto-advance</label><button class="mm-play" type="button">Play</button><button class="mm-restart" type="button">Restart</button></div></div><div class="mm-panels">${chapters.map((c,i)=>`<article class="mm-panel" data-example="${i}" role="tabpanel" id="${prefix}-panel-${i}" aria-labelledby="${prefix}-tab-${i}" ${i?'hidden':''}><div class="mm-artwork" data-artwork="${c.id}"></div><div class="mm-copy"><p class="mm-kicker">Module ${i+1} of 5</p><h4>${c.title}</h4><p>${c.intro}</p><div class="mm-operation">${operation(i)}</div>${examples[i]?outputBox(i):''}<ol class="mm-steps">${c.steps.map((step,j)=>`<li><span class="mm-step-number" aria-hidden="true">${j+1}</span><div><strong>${step[1]}</strong><p>${step[2]}</p><span class="mm-step-track" aria-hidden="true"><b></b></span></div></li>`).join('')}</ol></div></article>`).join('')}</div><footer class="mm-footer"><div class="mm-scrubber"><label for="${prefix}-position">Module progress</label><input id="${prefix}-position" type="range" min="0" max="1000" value="0" step="1" aria-label="Module playback position"></div><p>Shared playback progress · the original framework illustrates the method; the operation view provides corresponding diagrams or separately sourced examples.</p></footer>`;
+    root.innerHTML=`<div class="mm-tabs" role="tablist" aria-label="Framework modules">${chapters.map((c,i)=>`<button type="button" role="tab" id="${prefix}-tab-${i}" aria-controls="${prefix}-panel-${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-module="${i}"><span class="mm-number">0${i+1}</span><span>${c.name}</span><i aria-hidden="true"><b></b></i></button>`).join('')}</div><div class="mm-controls"><span class="mm-status" role="status">Module 1 of 5</span><div><label><input type="checkbox" class="mm-auto" checked> Auto-advance</label><button class="mm-play" type="button">Play</button><button class="mm-restart" type="button">Restart</button></div></div><div class="mm-panels">${chapters.map((c,i)=>`<article class="mm-panel" data-example="${i}" role="tabpanel" id="${prefix}-panel-${i}" aria-labelledby="${prefix}-tab-${i}" ${i?'hidden':''}><div class="mm-artwork" data-artwork="${c.id}"></div><div class="mm-copy"><p class="mm-kicker">Module ${i+1} of 5</p><h4>${c.title}</h4><p>${c.intro}</p><div class="mm-operation">${operation(i)}</div>${examples[i]?outputBox(i):''}<p class="mm-takeaway" aria-live="polite"></p><ol class="mm-steps">${c.steps.map((step,j)=>`<li><span class="mm-step-number" aria-hidden="true">${j+1}</span><div><strong>${step[1]}</strong><p>${step[2]}</p><span class="mm-step-track" aria-hidden="true"><b></b></span></div></li>`).join('')}</ol></div></article>`).join('')}</div><footer class="mm-footer"><div class="mm-scrubber"><label for="${prefix}-position">Module progress</label><input id="${prefix}-position" type="range" min="0" max="1000" value="0" step="1" aria-label="Module playback position"></div><p>Shared playback progress · the original framework illustrates the method; the operation view provides corresponding diagrams or separately sourced examples.</p></footer>`;
     const q=s=>root.querySelector(s),panels=[...root.querySelectorAll('.mm-panel')],tabs=[...root.querySelectorAll('.mm-tabs button')];
     panels.forEach(panel=>{
       const diagram=document.createElement('details');diagram.className='mm-diagram';
@@ -66,13 +66,21 @@
       const end=Math.max(...layers.map(l=>l.start+l.duration))+700;
       return {layers,end};
     });
-    let index=0,elapsed=0,playing=false,visible=false,pending=!reduced.matches,raf=null,lastTime=0,complete=false,resume=false;
-    const durations=[6300,4200,5600,6000,8300];
+    let index=0,elapsed=0,playing=false,visible=false,pending=!reduced.matches,raf=null,lastTime=0,complete=false,resume=false,holding=false;
+    const durations=[6300,4200,5600,6000,8000];
+    const resultHold=2500;
+    const takeaways=[
+      'Record the intended effect and the actual outcome as separate parts of the interaction.',
+      'Recurring difficult configurations become targets for useful-effect discovery.',
+      'The image-left region becomes exposed—an effect absent from the original intention.',
+      'Keep body-opening effects that address a failure; discard rotation that leaves the fold unresolved.',
+      'The cuff extends beyond the body. The skill specifies when to act, how to pull, and when to stop.'
+    ];
     const duration=()=>durations[index];
     const clamp=p=>Math.max(0,Math.min(1,p));
     const video=()=>panels[index].querySelector('video');
     function cancelFrame(){cancelAnimationFrame(raf);lastTime=0;}
-    function status(){window.GEMControls.set(q('.mm-play'),playing?'pause':complete?'replay':'play',playing?'Pause module':complete?'Replay module':elapsed?'Continue module':'Play module');q('.mm-status').textContent=`Module ${index+1} of 5 · ${complete?'Complete':playing?'Playing':'Paused'}`;root.dataset.playing=String(playing);}
+    function status(){window.GEMControls.set(q('.mm-play'),playing?'pause':complete?'replay':'play',playing?'Pause module':complete?'Replay module':elapsed?'Continue module':'Play module');q('.mm-status').textContent=`Module ${index+1} of 5 · ${complete?'Complete':playing?(holding?'Result · reading time':'Playing'):'Paused'}`;root.dataset.playing=String(playing);}
     function draw(progress){
       const timeline=timelines[index],time=progress*timeline.end;
       for(const layer of timeline.layers){
@@ -138,6 +146,8 @@
       }
       panel.querySelectorAll('.mm-candidate-arrows path').forEach(path=>{const len=path.getTotalLength();path.style.strokeDasharray=String(len);path.style.strokeDashoffset=String(len*(1-clamp(progress/.16)));});
       const highlight=panel.querySelector('.mm-effect-highlight ellipse');if(highlight)highlight.style.strokeDashoffset=String(-progress*90);
+      const takeaway=panel.querySelector('.mm-takeaway'),message=progress===1?takeaways[index]:'';
+      if(takeaway.textContent!==message)takeaway.textContent=message;
       syncVideo();
     }
     function syncVideo(force=false){
@@ -145,22 +155,24 @@
       const start=+v.dataset.offset,end=+v.dataset.end;
       const active=elapsed>=start&&elapsed<end;
       const target=Math.max(0,Math.min((elapsed-start)/1000,Number.isFinite(v.duration)?Math.max(0,v.duration-.01):0));
-      if(Number.isFinite(v.duration)&&(force||Math.abs(v.currentTime-target)>.35))v.currentTime=target;
-      if(playing&&active&&v.paused)v.play().catch(()=>{});
+      // Let the browser decode continuously; seek only for explicit timeline changes.
+      if(Number.isFinite(v.duration)&&force)v.currentTime=target;
+      if(playing&&active&&v.paused&&!v.ended)v.play().catch(()=>{});
       else if((!playing||!active)&&!v.paused)v.pause();
     }
     function pause(manual=true){if(manual){pending=false;resume=false;}playing=false;cancelFrame();video()?.pause();status();}
-    function select(i,start=false){pause();index=i;elapsed=0;complete=false;if(video())video().currentTime=0;panels.forEach((el,j)=>el.hidden=j!==i);tabs.forEach((el,j)=>{el.setAttribute('aria-selected',String(j===i));el.tabIndex=j===i?0:-1;});draw(0);status();if(start)play();}
-    function finish(){pause(false);complete=true;elapsed=duration();draw(1);status();if(q('.mm-auto').checked&&index<4&&visible&&!document.hidden)select(index+1,true);}
+    function select(i,start=false){pause();index=i;elapsed=0;complete=false;holding=false;if(video())video().currentTime=0;panels.forEach((el,j)=>el.hidden=j!==i);tabs.forEach((el,j)=>{el.setAttribute('aria-selected',String(j===i));el.tabIndex=j===i?0:-1;});draw(0);status();if(start)play();}
+    function finish(){pause(false);holding=false;complete=true;elapsed=duration();draw(1);status();if(q('.mm-auto').checked&&index<4&&visible&&!document.hidden)select(index+1,true);}
     function tick(now){
       if(!playing)return;
       elapsed+=lastTime?Math.min(250,now-lastTime):0;
       lastTime=now;const progress=Math.min(1,elapsed/duration());draw(progress);
-      if(progress===1){finish();return;}raf=requestAnimationFrame(tick);
+      if(progress===1&&!holding){holding=true;status();}
+      if(elapsed>=duration()+resultHold){finish();return;}raf=requestAnimationFrame(tick);
     }
     function play(){
       if(playing||!visible||document.hidden)return;
-      pending=false;resume=false;if(complete){elapsed=0;complete=false;if(video())video().currentTime=0;}
+      pending=false;resume=false;if(complete){elapsed=0;complete=false;holding=false;if(video())video().currentTime=0;}
       playing=true;cancelFrame();status();
       syncVideo(true);
       raf=requestAnimationFrame(tick);
@@ -170,7 +182,7 @@
     tabs.forEach((tab,i)=>tab.addEventListener('click',()=>select(i,!reduced.matches)));
     q('.mm-tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const i=e.key==='Home'?0:e.key==='End'?4:(index+(e.key==='ArrowRight'?1:4))%5;select(i,!reduced.matches);tabs[i].focus();});
     q('.mm-scrubber input').addEventListener('pointerdown',()=>pause());
-    q('.mm-scrubber input').addEventListener('input',e=>{pause();const p=+e.target.value/1000;elapsed=p*duration();complete=p===1;draw(p);syncVideo(true);status();});
+    q('.mm-scrubber input').addEventListener('input',e=>{pause();const p=+e.target.value/1000;elapsed=p*duration();complete=p===1;holding=false;draw(p);syncVideo(true);status();});
     new IntersectionObserver(entries=>{const entry=entries[0],next=entry.isIntersecting&&entry.intersectionRect.height>=Math.min(280,innerHeight*.35);if(next===visible)return;visible=next;if(!visible){resume=playing;pause(false);}else if(pending||resume)play();},{threshold:[0,.2,.4,.6]}).observe(q('.mm-panels'));
     document.addEventListener('visibilitychange',()=>{if(document.hidden){resume=playing;pause(false);}else if(visible&&resume)play();});
     reduced.addEventListener('change',()=>{if(reduced.matches)pause();});
