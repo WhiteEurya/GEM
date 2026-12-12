@@ -847,91 +847,11 @@
   let atlasIndex = 0, atlasProgress = 0, atlasFrame = 0, atlasPlaying = false;
   let atlasVisible = false, atlasAutoPlayed = false;
   const atlasClamp = value => Math.max(0, Math.min(1, value));
-  const atlasSmooth = value => { const t = atlasClamp(value); return t * t * (3 - 2 * t); };
-  function skillDiagram(kind) {
-    const defs = `<defs><marker id="atlas-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="currentColor" stroke-width="1.6"/></marker></defs>`;
-    const point = (x, y, label, dx = 12, dy = -12) => `<circle class="diagram-point" cx="${x}" cy="${y}" r="5"/><text x="${x+dx}" y="${y+dy}">${label}</text>`;
-    let parts;
-    if (kind === 'reflection') {
-      const flap = 'M200 90L290 115L290 180L200 210Z';
-      parts = `<path class="diagram-cloth" d="M200 90L233 75Q259 103 285 75L341 92L394 130L374 173L340 155L340 265L200 265Z"/>
-        <path class="diagram-ghost" d="${flap}" transform="translate(400 0) scale(-1 1)"/>
-        <path class="diagram-flap" data-part="flap" d="${flap}"/>
-        <path class="diagram-fold" d="M200 70V240"/><text x="186" y="55">L</text>
-        <path class="diagram-guide" d="M200 150H214V136H200"/>
-        <path class="diagram-drag" d="M281 150H119"/>
-        ${point(281,150,'G',12,-12)}<text x="98" y="134">G′</text>
-        <circle class="diagram-moving" data-part="grasp" cx="281" cy="150" r="7"/>
-        <path class="diagram-guide" d="M200 228H290M200 223V233M290 223V233"/><text x="240" y="249">d</text>`;
-    } else if (kind === 'opposite-side') {
-      // A layer cross-section in plan view: the lower layer stays put while
-      // the upper layer moves 2w and its fold edge rolls w along the normal.
-      parts = `<path class="diagram-flap" d="M180 95H270V245H180Z"/>
-        <path class="diagram-ghost" d="M180 85H360V255H180Z"/>
-        <path class="diagram-cloth" data-part="top-layer" d="M180 85H360V255H180Z"/>
-        <path class="diagram-fold" d="M180 65V270"/>
-        <path class="diagram-fold" data-part="rolling-fold" d="M180 85V255"/>
-        ${point(180,85,'A',-25,-12)}${point(180,255,'B',-25,14)}
-        ${point(180,165,'M',-31,7)}${point(360,165,'Q',4,25)}
-        <path class="diagram-guide" d="M180 165H360M180 151H194V165"/>
-        <path class="diagram-drag" d="M315 165H395"/>
-        ${point(315,165,'G',-8,-17)}<text x="411" y="170">n</text>
-        <circle class="diagram-moving" data-part="grasp" cx="315" cy="165" r="7"/>
-        <path class="diagram-guide" d="M315 286H395M315 281V291M395 281V291"/><text x="342" y="309">2w</text>
-        <path class="diagram-guide" d="M180 286H220M180 281V291M220 281V291"/><text x="191" y="309">w</text>
-        <text class="diagram-note" x="270" y="62">Upper layer</text>
-        <g data-part="reveal-label" opacity="0"><path class="diagram-guide" d="M197 204H118"/><text class="diagram-note" x="45" y="196">Revealed layer</text></g>`;
-    } else if (kind === 'recenter') {
-      const garment = 'M340 100L365 88Q385 110 405 88L430 100L472 130L452 160L428 145L428 238L342 238L342 145L318 160L298 130Z';
-      parts = `<rect class="diagram-workspace" x="45" y="35" width="410" height="253"/>
-        <path class="diagram-fold" d="M455 35V288"/><text class="diagram-note" x="383" y="23">Table edge</text>
-        <path class="diagram-ghost" d="${garment}" transform="translate(-135 0)"/>
-        <path class="diagram-guide" d="M242 178H258M250 170V186"/>
-        <g data-part="garment"><path class="diagram-cloth" d="${garment}"/>
-          <circle class="diagram-moving" cx="350" cy="104" r="7"/><text x="353" y="90">G</text></g>
-        <path class="diagram-drag" d="M350 104H215"/>
-        <text class="diagram-note" x="212" y="273">Table centre</text>
-        <g data-part="clearance" opacity="0"><path class="diagram-guide" d="M337 192H455M337 186V198M455 186V198"/><text class="diagram-note" x="355" y="216">Free space</text></g>`;
-    } else if (kind === 'sleeve') {
-      parts = `<path class="diagram-cloth" d="M190 116L225 100Q250 122 275 100L315 116V260H190V151L152 164L134 131Z"/>
-        <path class="diagram-ghost" d="M315 116L370 134L425 146L411 168L400 178L354 165L315 151Z"/>
-        <path class="diagram-flap" data-part="sleeve" d="M315 116L335 111L346 115L336 137L349 151L330 158L315 151Z"/>
-        <path class="diagram-guide" data-part="wrinkles" d="M326 118L334 130L325 144M341 138L332 149"/>
-        <path class="diagram-fold" d="M275 100L445 168"/>
-        <text class="diagram-note" x="322" y="77">Shoulder line</text>
-        <path class="diagram-guide" d="M315 180V279"/><text class="diagram-note" x="328" y="260">Body side</text>
-        <path class="diagram-drag" d="M341 126L418 157"/>
-        ${point(341,126,'G',-5,-18)}<circle class="diagram-moving" data-part="grasp" cx="341" cy="126" r="7"/>
-        <text class="diagram-note" x="383" y="206">Cuff outward</text>`;
-    } else {
-      throw new Error(`Unknown skill diagram: ${kind}`);
-    }
-    return `<svg viewBox="0 0 500 320" role="img" aria-labelledby="atlas-diagram-title"><title id="atlas-diagram-title"></title>${defs}${parts}</svg>`;
-  }
+  function skillDiagram(kind) { return window.GEMSkillDiagram(kind, 0); }
   function drawSkillProgress(progress) {
     atlasProgress = atlasClamp(progress);
     $('#atlas-progress').value = String(Math.round(atlasProgress * 100));
-    const get = part => atlasCanvas.querySelector(`[data-part="${part}"]`);
-    const t = atlasSmooth((atlasProgress - .12) / .7);
-    const kind = atlas.items[atlasIndex].geometry;
-    if (kind === 'reflection') {
-      get('flap').setAttribute('transform', `translate(200 0) scale(${1-2*t} 1) translate(-200 0)`);
-      get('grasp').setAttribute('cx', 281 - 162*t);
-    } else if (kind === 'opposite-side') {
-      const fold = 180 + 40*t, farSide = 360 + 80*t;
-      get('top-layer').setAttribute('d', `M${fold} 85H${farSide}V255H${fold}Z`);
-      get('rolling-fold').setAttribute('d', `M${fold} 85V255`);
-      get('grasp').setAttribute('cx', 315 + 80*t);
-      get('reveal-label').setAttribute('opacity', atlasClamp((t-.25)*2));
-    } else if (kind === 'recenter') {
-      get('garment').setAttribute('transform', `translate(${-135*t} 0)`);
-      get('clearance').setAttribute('opacity', atlasClamp((t-.5)*2));
-    } else if (kind === 'sleeve') {
-      get('sleeve').setAttribute('d', `M315 116L${335+35*t} ${111+23*t}L${346+79*t} ${115+31*t}L${336+75*t} ${137+31*t}L${349+51*t} ${151+27*t}L${330+24*t} ${158+7*t}L315 151Z`);
-      get('grasp').setAttribute('cx', 341 + 77*t);
-      get('grasp').setAttribute('cy', 126 + 31*t);
-      get('wrinkles').setAttribute('opacity', 1-t);
-    }
+    atlasCanvas.innerHTML = window.GEMSkillDiagram(atlas.items[atlasIndex].geometry, atlasProgress);
   }
   function pauseSkillDiagram() {
     cancelAnimationFrame(atlasFrame); atlasPlaying = false;
