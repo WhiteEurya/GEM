@@ -1,6 +1,6 @@
-# GEM project page
+# RoboGEM project page
 
-Generalizable Skill Discovery through Action–Effect Mining for Agentic Robot Garment Manipulation.
+Generalizable Skill Discovery for Robotic Cloth Manipulation Agents through Action–Effect Mining.
 
 Project website: https://whiteeurya.github.io/GEM/
 
@@ -14,7 +14,7 @@ The expansion includes manuscript illustrations, a selectable difficult-state ga
 
 This branch is a local preview; it has not been published.
 
-Guidance reference: the synchronized Method walkthrough at https://robot-agent-exploration.com/ . The implementation retains GEM’s diagram and evidence; it does not import RAX assets or research content.
+Guidance reference: the synchronized Method walkthrough at https://robot-agent-exploration.com/ . The implementation retains RoboGEM’s diagram and evidence; it does not import RAX assets or research content.
 
 
 ### Vertical layout and motion revision

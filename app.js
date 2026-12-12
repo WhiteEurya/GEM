@@ -101,7 +101,7 @@
     const result = cfg.results[key];
     const row = element('div', `hero-bar ${key === 'base' ? 'baseline' : ''}`);
     const heading = element('div', 'hero-bar-heading');
-    heading.append(element('span', '', key === 'gem' ? 'GEM' : 'Base Agent'), element('strong', '', `${result.rate.toFixed(1)}%`));
+    heading.append(element('span', '', key === 'gem' ? 'RoboGEM' : 'Base Agent'), element('strong', '', `${result.rate.toFixed(1)}%`));
     const track = element('div', 'hero-bar-track'); track.setAttribute('aria-hidden', 'true');
     const fill = element('span', 'hero-bar-fill'); fill.style.width = `${result.rate}%`;
     track.append(fill); row.append(heading, track); $('#hero-chart').append(row);
@@ -681,7 +681,7 @@
   for (const key of ['gem', 'base']) {
     const result = cfg.results[key];
     const metric = element('div', `metric ${key === 'base' ? 'baseline' : ''}`);
-    metric.append(element('strong', '', `${result.rate.toFixed(1)}%`), element('span', 'metric-label', key === 'gem' ? 'GEM' : 'Base Agent'), element('small', '', `${result.successes} / ${result.trials} successful episodes`));
+    metric.append(element('strong', '', `${result.rate.toFixed(1)}%`), element('span', 'metric-label', key === 'gem' ? 'RoboGEM' : 'Base Agent'), element('small', '', `${result.successes} / ${result.trials} successful episodes`));
     const track = element('div', 'metric-track'); track.setAttribute('aria-hidden', 'true');
     const fill = element('i'); fill.style.width = `${result.rate}%`; track.append(fill); metric.append(track); $('#metrics').append(metric);
   }
@@ -700,7 +700,7 @@
     info.append(element('p', 'role', `${garment.id} / ${garment.role}`), element('h3', '', garment.label), element('p', 'viewer-meta', `${garment.size} · ${garment.video ? `${garment.speed}× speed` : 'Execution video pending'}`));
     for (const key of ['gem', 'base']) {
       const row = element('div', `selected-result ${key}`);
-      const text = element('span', '', key === 'gem' ? 'GEM' : 'Base Agent');
+      const text = element('span', '', key === 'gem' ? 'RoboGEM' : 'Base Agent');
       text.append(element('small', '', `${garment.results[key].auto}/${cfg.evaluation.automaticTrials} auto · ${garment.results[key].manual}/${cfg.evaluation.manualTrials} manual`));
       row.append(text, element('strong', '', `${total(garment.results[key])}/${trialCount}`)); info.append(row);
     }
@@ -945,7 +945,7 @@
   selectSkill(0, false);
 
   const figureMetadata = {
-    method: { title: 'GEM method overview', caption: cfg.copy.methodCaption },
+    method: { title: 'RoboGEM method overview', caption: cfg.copy.methodCaption },
     results: { title: 'Source and unseen garment results', caption: cfg.copy.resultsCaption },
     exploration: { title: 'Figure 4 · Diversity-oriented exploration', caption: 'Figure 4. Diversity-oriented exploration.' },
     effectMining: { title: 'Figure 5 · Not every surprise is a skill', caption: 'Figure 5. Failure-guided selection of surprising effects.' }

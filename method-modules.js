@@ -49,7 +49,7 @@
       svg.querySelectorAll('[data-panel]').forEach(el=>{if(el.dataset.panel!==chapter.id)el.remove()});
       svg.querySelectorAll('[data-connector]').forEach(el=>el.remove());
       svg.removeAttribute('aria-hidden');svg.removeAttribute('width');svg.removeAttribute('height');
-      svg.setAttribute('viewBox',chapter.box.join(' '));svg.setAttribute('role','img');svg.setAttribute('aria-label',chapter.name+' panel from the original GEM framework');
+      svg.setAttribute('viewBox',chapter.box.join(' '));svg.setAttribute('role','img');svg.setAttribute('aria-label',chapter.name+' panel from the original RoboGEM framework');
       // Namespace glyph, clip and image references so the five panels can coexist.
       const ids=new Map([...svg.querySelectorAll('[id]')].map(el=>[el.id,`${prefix}-${i}-${el.id}`]));
       svg.querySelectorAll('*').forEach(el=>{

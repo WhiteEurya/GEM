@@ -8,7 +8,7 @@ font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';bold='/usr/share/fonts/tr
 def txt(im,xy,s,size=35,color='#182d35',heavy=False):
  ImageDraw.Draw(im).text(xy,s,font=ImageFont.truetype(bold if heavy else font,size),fill=color)
 def card(k,title,sub):
- im=Image.new('RGB',(W,H),'#fbfcfa');txt(im,(85,55),'GEM  /  '+k,25,'#00858b',True);txt(im,(85,112),title,56,heavy=True);txt(im,(85,194),sub,29,'#596970');return im
+ im=Image.new('RGB',(W,H),'#fbfcfa');txt(im,(85,55),'RoboGEM  /  '+k,25,'#00858b',True);txt(im,(85,112),title,56,heavy=True);txt(im,(85,194),sub,29,'#596970');return im
 def photo(im,p,box):
  a=Image.open(p).convert('RGB');a.thumbnail((box[2],box[3]),Image.Resampling.LANCZOS);im.paste(a,(box[0]+(box[2]-a.width)//2,box[1]+(box[3]-a.height)//2))
 def save(im,name):p=work/(name+'.png');im.save(p);return p
@@ -26,7 +26,7 @@ for i,f in enumerate(['before.jpg','action.jpg','after.jpg']):
   txt(im,(1310,595),'The sleeve-like region',29);txt(im,(1310,640),'on the left emerges.',29);d=ImageDraw.Draw(im);d.ellipse((70+490,290+255,70+680,290+385),outline='#ffb42b',width=7)
  else:txt(im,(1310,595),'Watch the opposite side.',27)
  txt(im,(90,1000),'E353 · '+['Before','Recorded action overlay','After'][i]+' · directions refer to the image; candidate cuff identity is not verified.',23,'#596970');shot(im,'03-key-'+str(i),[4,5,7][i])
-im=card('FROM EFFECT TO SKILL','Keep effects that solve recurring difficulties.','GEM turns recorded experience into reusable, structure-conditioned instructions.');
+im=card('FROM EFFECT TO SKILL','Keep effects that solve recurring difficulties.','RoboGEM turns recorded experience into reusable, structure-conditioned instructions.');
 for j,(a,b) in enumerate([('Compare','Intention vs. observed outcome'),('Filter','Does it address a recurring failure?'),('Consolidate','When to use · how to act · when to stop')]):
  y=350+j*185;txt(im,(100,y),f'0{j+1}',52,'#00858b',True);txt(im,(250,y),a,43,heavy=True);txt(im,(250,y+65),b,34)
 shot(im,'04-method',7)
@@ -39,7 +39,7 @@ for name,title,sub in skills:
   p=work/f'{name}-{y}.jpg';subprocess.run(['ffmpeg','-v','error','-y','-ss',str(t),'-i',str(video),'-frames:v','1',str(p)],check=True);photo(im,p,(1400,y,450,254))
  txt(im,(90,1015),'Recorded execution · see the project page for clip sources and playback speed.',22,'#596970');bg=save(im,'skill-'+name);out=work/f'{len(clips):02d}.mp4'
  subprocess.run(['ffmpeg','-v','error','-y','-loop','1','-i',str(bg),'-i',str(video),'-filter_complex','[1:v]scale=1280:720[v];[0:v][v]overlay=75:280:shortest=1[out]','-map','[out]','-an','-r','30','-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-threads','4',str(out)],check=True);clips.append(out)
-im=card('GENERALIZATION','Acquired on one t-shirt. Tested on seven unseen ones.','The library is frozen before deployment. The base agent is unchanged.');photo(im,R/'public/images/results-bars.png',(80,290,1760,650));txt(im,(90,970),'98 / 105 successes (93.3%) with GEM  ·  55 / 105 (52.4%) for the Base Agent',32,'#00858b',True);shot(im,'06-results',8)
+im=card('GENERALIZATION','Acquired on one t-shirt. Tested on seven unseen ones.','The library is frozen before deployment. The base agent is unchanged.');photo(im,R/'public/images/results-bars.png',(80,290,1760,650));txt(im,(90,970),'98 / 105 successes (93.3%) with RoboGEM  ·  55 / 105 (52.4%) for the Base Agent',32,'#00858b',True);shot(im,'06-results',8)
 listing=work/'concat.txt';listing.write_text(''.join("file '"+str(p)+"'\n" for p in clips));out=R/'public/videos/GEM_overview_1080p.mp4';subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(listing),'-c','copy','-movflags','+faststart',str(out)],check=True)
 Image.open(work/'01-question.png').save(R/'public/images/GEM_overview_1080p.jpg',quality=95)
 print(out,flush=True)

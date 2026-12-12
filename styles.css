@@ -135,7 +135,7 @@ html[data-motion=off]{scroll-behavior:auto}html[data-motion=off] *,html[data-mot
   .framework-detail{padding:17px}
 }
 
-/* GEM's facets are reused as a mark and as identifiers for the four skills. */
+/* RoboGEM's facets are reused as a mark and as identifiers for the four skills. */
 .gem-mark{display:block;width:100%;height:auto;overflow:visible}
 .gem-facet{transform-box:view-box;transform-origin:60px 56px}
 .gem-mark[data-tone=amber]{--gem-pale:#f6dda5;--gem-light:#ecc36c;--gem-mid:#d7a13a;--gem-table:#fff0ca;--gem-main:#b67d17;--gem-deep:#7d5412;--gem-outline-color:#c39c4b;--gem-seam:#fff0cd}
@@ -484,3 +484,8 @@ html[data-opening=pending] .site-header,html[data-opening=pending] main,html[dat
 #atlas-diagram .sd-small{font-size:12px;fill:#6c7c7c}#atlas-diagram .sd-caption{font-size:13px;fill:#163c40;font-weight:600}
 .sd-cloth{fill:#e6e0f2;stroke:#9384b4;stroke-width:1.8;stroke-linejoin:round}.sd-active{fill:#a7d7cc;stroke:#398c81;stroke-width:1.8;stroke-linejoin:round}.sd-under{fill:#c3dfd1;stroke:#6aab8f;stroke-width:1.5}.sd-hidden{fill:none;stroke:#53977f;stroke-dasharray:4 4;stroke-width:1.4}.sd-ghost{fill:none;stroke:#bbc5c8;stroke-width:1.4;stroke-dasharray:4 5}.sd-seam{fill:none;stroke:#b3a6c9;stroke-width:1.3}.sd-guide{fill:none;stroke:#9aacab;stroke-width:1.2}.sd-fold{fill:none;stroke:#bd8738;stroke-width:2;stroke-dasharray:5 4}.sd-arrow{fill:none;stroke:#007e87;stroke-width:2.4;marker-end:url(#sd-arrow)}.sd-grasp-halo{fill:white;stroke:#007e87;stroke-width:1.4}.sd-grasp{fill:#007e87}.sd-section{fill:none;stroke:#9384b4;stroke-width:4;stroke-linecap:round}.sd-lower{fill:none;stroke:#65a38a;stroke-width:4}.sd-table{stroke:#b5c2bc;stroke-width:2}.sd-workspace{fill:#f2f5ef;stroke:#cdd8ca;stroke-width:1.5}.sd-boundary{stroke:#be8b49;stroke-width:3;stroke-dasharray:6 5}.sd-space{stroke:#3b9980;stroke-width:1.5;fill:none}.sd-axis{stroke:#aab9b8;stroke-width:1.2;stroke-dasharray:4 4;fill:none}.sd-free{stroke:#007e87;stroke-width:3;fill:none}.sd-wrinkle{stroke:#5a9f92;stroke-width:1.4;fill:none}.sd-phase rect{fill:#f0f3ef}.sd-phase.active rect{fill:#e0f0e9}#atlas-diagram .sd-phase.active text{fill:#086c64;font-weight:650}
 .atlas-geometry-tools{background:#fcfcfa;border:1px solid #dfe6e3;border-top:0;border-radius:0 0 16px 16px;padding:4px 18px 14px}.atlas-geometry-tools p{font-size:12px;font-weight:500;color:#657775;margin:3px 0 8px}
+
+/* Fit the longer project name while retaining the gem mark. */
+.paper-acronym{font-size:clamp(42px,5.5vw,70px)}
+@media(max-width:700px){.paper-acronym{font-size:clamp(34px,9vw,58px)}.hero-gem{width:clamp(46px,12vw,70px)}.paper-brand{gap:12px}}
+@media(max-width:420px){.header-inner nav{gap:10px}.header-inner nav a{font-size:11px}.brand{font-size:13px;gap:5px}}

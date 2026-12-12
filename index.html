@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="GEM discovers generalizable garment manipulation skills by mining unexpected action effects in real-world robot experience.">
-  <meta property="og:title" content="GEM — Generalizable Skill Discovery through Action–Effect Mining">
+  <meta name="description" content="RoboGEM discovers generalizable garment manipulation skills by mining unexpected action effects in real-world robot experience.">
+  <meta property="og:title" content="RoboGEM: Generalizable Skill Discovery for Robotic Cloth Manipulation Agents through Action–Effect Mining">
   <meta property="og:description" content="Agentic robot garment manipulation. Reusable skills acquired on one T-shirt and evaluated on seven unseen garments.">
   <meta property="og:type" content="website">
-  <title>GEM — Generalizable Skill Discovery through Action–Effect Mining</title>
+  <title>RoboGEM: Generalizable Skill Discovery for Robotic Cloth Manipulation Agents through Action–Effect Mining</title>
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="framework-evidence.css">
@@ -1711,10 +1711,10 @@
 </g></svg></template>
   <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-labelledby="opening-title" data-state="idle">
     <div class="opening-backdrop" id="opening-backdrop"></div>
-    <h2 id="opening-title" class="sr-only">GEM opening animation</h2>
+    <h2 id="opening-title" class="sr-only">RoboGEM opening animation</h2>
     <div class="opening-stage" id="opening-stage"><svg class="opening-scene" id="gem-mining-scene" viewBox="0 0 760 350" role="img" aria-labelledby="mining-svg-title mining-svg-desc">
             <title id="mining-svg-title">Mining a gemstone from experience</title>
-            <desc id="mining-svg-desc">A pickaxe opens a faceted rock. One jade gemstone springs out and moves into the GEM mark beside the paper title. An opening illustration, not experimental footage.</desc>
+            <desc id="mining-svg-desc">A pickaxe opens a faceted rock. One jade gemstone springs out and moves into the RoboGEM mark beside the paper title. An opening illustration, not experimental footage.</desc>
             <path d="M120 266 246 248 510 248 640 266 510 283 246 283Z" fill="#e5ecef" id="mining-ground"/>
             <g id="mining-gems"></g>
             <g id="mining-ore">
@@ -1753,7 +1753,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="GEM home"><span data-gem aria-hidden="true"></span>GEM</a>
+      <a class="brand" href="#top" aria-label="RoboGEM home"><span data-gem aria-hidden="true"></span>RoboGEM</a>
       <nav aria-label="Main navigation"><a href="#method">Method</a><a href="#method-transfer">Skills</a><a href="#experiments">Experiments</a></nav>
       <a class="nav-demo" href="#demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5Z"/></svg>View demo</a>
     </div>
@@ -1763,7 +1763,7 @@
     <section class="hero container" id="top" aria-labelledby="paper-title">
       <div class="hero-heading">
         <div class="hero-main">
-          <h1 id="paper-title" tabindex="-1"><span class="paper-brand"><span class="hero-gem" data-gem aria-hidden="true"></span><span class="paper-acronym" data-copy="paper.acronym">GEM</span></span><span class="sr-only">: </span><span class="paper-title" data-copy="paper.title"></span></h1>
+          <h1 id="paper-title" tabindex="-1"><span class="paper-brand"><span class="hero-gem" data-gem aria-hidden="true"></span><span class="paper-acronym" data-copy="paper.acronym">RoboGEM</span></span><span class="sr-only">: </span><span class="paper-title" data-copy="paper.title"></span></h1>
           <p class="hero-summary" data-copy="copy.heroSummary"></p>
           <button class="intro-replay" id="intro-replay" type="button" data-copy="opening.controls.replay" hidden>Replay intro</button>
         </div>
@@ -1792,7 +1792,7 @@
     <section class="section container" id="method" aria-labelledby="method-heading">
       <div class="section-heading"><h2 id="method-heading" data-copy="copy.methodTitle"></h2><p data-copy="copy.methodIntro"></p></div>
       <div class="method-story-link"><div><h3>How does an unexpected effect become a skill?</h3><p>A complete overview, followed by five modules with observations, actions, and the resulting rules.</p></div><a href="method-story.html">Open the method walkthrough</a></div>
-      <div class="framework framework-reading-mode" id="framework" role="region" aria-label="GEM framework overview">
+      <div class="framework framework-reading-mode" id="framework" role="region" aria-label="RoboGEM framework overview">
         <div class="framework-toolbar">
           <p class="framework-hint">A guided tour of skill discovery · click any region to explore at your own pace.</p>
           <div class="framework-controls">
@@ -1808,7 +1808,7 @@
           <button type="button" class="framework-map" id="framework-map" aria-label="Show the complete framework figure"><img data-media="method" width="2600" height="1088" alt="" loading="lazy"><span id="framework-map-focus" aria-hidden="true"></span></button>
           <div class="framework-viewport" id="framework-viewport">
             <img id="framework-fallback" data-media="method" width="2600" height="1088" alt="Figure 3: autonomous exploration produces interaction records; failure evidence guides the mining and filtering of surprising effects into skills." loading="lazy">
-            <div id="framework-vector" role="img" aria-label="GEM framework overview: exploration, failure collection, intention–outcome comparison, filtering, and skill consolidation."></div>
+            <div id="framework-vector" role="img" aria-label="RoboGEM framework overview: exploration, failure collection, intention–outcome comparison, filtering, and skill consolidation."></div>
             <div id="framework-hotspots" aria-label="Explore the five figure panels"></div>
           </div>
           <div class="framework-figure-tools"><button type="button" id="framework-overview">Full overview</button><button type="button" data-figure="method">Enlarge original figure <span aria-hidden="true">⤢</span></button></div>
@@ -1899,7 +1899,7 @@
       <div id="results-chart" aria-label="Interactive success rates for seven unseen garments"></div>
       <details class="results-details">
         <summary>See details — per-garment results</summary>
-        <div class="table-scroll" role="region" aria-label="Per-garment results table" tabindex="0"><table aria-label="Successful episodes / total episodes by garment"><thead><tr><th scope="col">Garment</th><th scope="col">Size</th><th scope="col">Base Agent</th><th scope="col">GEM</th></tr></thead><tbody id="results-rows"></tbody></table></div>
+        <div class="table-scroll" role="region" aria-label="Per-garment results table" tabindex="0"><table aria-label="Successful episodes / total episodes by garment"><thead><tr><th scope="col">Garment</th><th scope="col">Size</th><th scope="col">Base Agent</th><th scope="col">RoboGEM</th></tr></thead><tbody id="results-rows"></tbody></table></div>
         <button class="text-button" type="button" data-figure="results">View success-rate bar chart <span aria-hidden="true">⤢</span></button>
       </details>
       <div class="gallery-heading"><h3 data-copy="copy.galleryTitle"></h3></div>
@@ -1923,7 +1923,7 @@
   </main>
   <footer class="container footer"><span data-copy="copy.footer"></span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
   <dialog id="framework-theater" aria-labelledby="theater-title">
-    <header class="theater-header"><h2 id="theater-title">GEM <span>Inside skill discovery</span></h2><div class="theater-actions"><button type="button" id="theater-enlarge">Enlarge diagram</button><button type="button" id="theater-details" aria-expanded="false" aria-controls="theater-reading">View details</button><button type="button" id="theater-exit">Exit tour</button></div></header>
+    <header class="theater-header"><h2 id="theater-title">RoboGEM <span>Inside skill discovery</span></h2><div class="theater-actions"><button type="button" id="theater-enlarge">Enlarge diagram</button><button type="button" id="theater-details" aria-expanded="false" aria-controls="theater-reading">View details</button><button type="button" id="theater-exit">Exit tour</button></div></header>
     <div id="theater-stage"></div>
     <aside id="theater-reading" aria-labelledby="theater-reading-title" hidden><header><h3 id="theater-reading-title" tabindex="-1">Stage details</h3><button type="button" id="theater-reading-close">Close details</button></header><div id="theater-reading-body"></div><button type="button" id="theater-reading-resume">Continue tour</button></aside>
   </dialog>

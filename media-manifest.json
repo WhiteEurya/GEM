@@ -87,12 +87,13 @@
     }
   ],
   "hero": {
-    "file": "public/videos/GEM_demo.mp4",
-    "width": 1280,
-    "height": 720,
-    "frame_rate": "30/1",
-    "duration_seconds": 118.766667,
-    "unchanged": true
+    "file": "public/videos/demo.mp4",
+    "width": 960,
+    "height": 544,
+    "frame_rate": "29/1",
+    "duration_seconds": 123.552,
+    "poster": "public/images/demo-poster.jpg",
+    "note": "User-supplied demo; project-name text updated to RoboGEM, retaining the recorded actions and original timeline. Poster is a frame from this video."
   },
   "skills": [
     {

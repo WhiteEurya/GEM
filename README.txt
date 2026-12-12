@@ -1,4 +1,4 @@
-GEM — Generalizable Skill Discovery through Action–Effect Mining for Agentic Robot Garment Manipulation
+RoboGEM — Generalizable Skill Discovery for Robotic Cloth Manipulation Agents through Action–Effect Mining
 
 OPEN THE WEBSITE
 Extract the entire ZIP first, then open website/index.html in a recent Chrome, Edge, Firefox, or Safari browser.
