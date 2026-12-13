@@ -13,7 +13,7 @@
   },
   "index.html": {
     "bytes": 2500080,
-    "sha256": "0b78d5b45be3eef7d527449968124b2966c2d91da60abb6c7aa4e0871c41ad58"
+    "sha256": "f0e49375f5717025ac7fe338b4281c2b5e0dc661d8fb220d87d0df6981a6e89a"
   },
   "media-manifest.json": {
     "bytes": 6827,
@@ -272,12 +272,12 @@
     "sha256": "7983804f00992b085341dd3a14332dbf5ec88d9a8735877f5ff6471ecf976bea"
   },
   "method-modules.js": {
-    "bytes": 29285,
-    "sha256": "d3d7548ae28144837dd045d41a850187c496e8b19497233458a49d3bcc1743fd"
+    "bytes": 32208,
+    "sha256": "8c083a4c35ac807075d60533e9d4190f2b68b373c32e888dddaf42d5b850ddb5"
   },
   "method-modules.css": {
-    "bytes": 28860,
-    "sha256": "41a24d328d220de07ec90ba87cb127adc6a3a854902322f444cd9853d0117c69"
+    "bytes": 31636,
+    "sha256": "f184b5ddf47e26524c230826ca7126220db7d70e41379cf13818a04ee604b4a4"
   },
   "skill-diagrams.js": {
     "bytes": 6857,
@@ -293,6 +293,6 @@
   },
   "method-story.html": {
     "bytes": 10125,
-    "sha256": "d3ec6f3295524e8ba58403b2bc8e6799bc71688c3120e4c1915267dba62f241c"
+    "sha256": "e50368be026deb09894aa032adbdf788ad278b7ce82ca6eb479f0c3d8c818be0"
   }
 }
