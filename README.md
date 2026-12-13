@@ -16,7 +16,7 @@ Jieao Shi<sup>1,\*</sup>, Yudi Lin<sup>2,\*</sup>, Chongkai Gao<sup>1,\*</sup>, 
 | --- | --- |
 | `index.html`, `styles.css`, `app.js` | page layout and interactions |
 | `config.js` | page text, results, skill descriptions and media paths |
-| `public/videos/` | overview video, real-robot runs on G1–G7 (2× speed) and skill clips |
+| `public/videos/` | overview video, real-robot runs on G1–G7 and skill clips |
 | `public/images/` | figures, posters and garment photos |
 | `public/papers/RoboGEM.pdf` | the paper |
 

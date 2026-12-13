@@ -717,7 +717,7 @@
     if (oldVideo) { pauseOffscreen.unobserve(oldVideo); oldVideo.pause(); oldVideo.removeAttribute('src'); oldVideo.load(); }
     $('#garment-media').replaceChildren(videoPlayer(garment, `${garment.id} ${garment.label}, illustrative execution at ${garment.speed} times speed`, { preload: 'metadata' }));
     const info = $('#garment-info'); info.replaceChildren();
-    info.append(element('p', 'role', `${garment.id} / ${garment.role}`), element('h3', '', garment.label), element('p', 'viewer-meta', `${garment.size} · ${garment.video ? `${garment.speed}× speed` : 'Execution video pending'}`));
+    info.append(element('p', 'role', `${garment.id} / ${garment.role}`), element('h3', '', garment.label), element('p', 'viewer-meta', `${garment.size}${garment.video ? '' : ' · Execution video pending'}`));
     for (const key of ['gem', 'base']) {
       const row = element('div', `selected-result ${key}`);
       const text = element('span', '', key === 'gem' ? 'RoboGEM' : 'Base Agent');

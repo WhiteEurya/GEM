@@ -1,19 +1,19 @@
 {
   "app.js": {
-    "bytes": 65110,
-    "sha256": "c9bb484dfec9694cf6209a36d6517ea179bf9302f52df5bc2a4ff47f9de49a10"
+    "bytes": 65086,
+    "sha256": "06f5f657f615b4e4895448e1312d3708fa979a6ba3ff9d2c01624dd45d3b6b41"
   },
   "config.js": {
-    "bytes": 29708,
-    "sha256": "6fb200aff5ee8ae083fafad398827b3b569fca50ed8db14b30d7aa09e1e38dc5"
+    "bytes": 29680,
+    "sha256": "b0ab73053c596ecd301da38d971ebc91ceaf62bf035f1220fc057ff3a4f090dc"
   },
   "index.html": {
     "bytes": 2500080,
     "sha256": "c19b4d5542ec6319df156cc2520481831caf4f1d70ac8fd200895a8780b6d2e4"
   },
   "media-manifest.json": {
-    "bytes": 6111,
-    "sha256": "792c110a0a20a0b5c3393d67162f6834033f146ec1a48d340fb8bf2f8ef56d51"
+    "bytes": 6092,
+    "sha256": "a979524381adbecbaf0dd1a0adbbfeda2c779a2829aa99443bb1b253aff8a3a3"
   },
   "public/favicon.svg": {
     "bytes": 1050,
@@ -240,8 +240,8 @@
     "sha256": "d4332a63c0883fb54cfe8ed5ab1eee781d87490313a9d6cbf6378cfa14afce00"
   },
   "README.md": {
-    "bytes": 1111,
-    "sha256": "7e6c1a8231baa707dd168d2f684397be7d1d99ec76fdca05f94d6a785946561c"
+    "bytes": 1099,
+    "sha256": "6d21a04220f22c0184be062f4dc2fe74060bfef87e003ffc107fd17825c301b3"
   },
   "public/images/revised-skills/reflect_flap_across_fold-after.jpg": {
     "bytes": 37248,
