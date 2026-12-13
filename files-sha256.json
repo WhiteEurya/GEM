@@ -12,8 +12,8 @@
     "sha256": "6decab3dfe88b79643fa7eb76f91d03c3afaef0298cd0fc69200318b7420f62f"
   },
   "index.html": {
-    "bytes": 2500050,
-    "sha256": "fd532271a44829e899a9e8c751dc1414fbb10498e2d2315055c5af4cc39d2acf"
+    "bytes": 2500080,
+    "sha256": "0b78d5b45be3eef7d527449968124b2966c2d91da60abb6c7aa4e0871c41ad58"
   },
   "media-manifest.json": {
     "bytes": 6827,
@@ -290,5 +290,9 @@
   "public/images/framework-evidence/success-states.jpg": {
     "bytes": 297181,
     "sha256": "e3fef29817f8b28252ee590d917b7876f866a86dfb60e34549acac528378a39e"
+  },
+  "method-story.html": {
+    "bytes": 10125,
+    "sha256": "d3ec6f3295524e8ba58403b2bc8e6799bc71688c3120e4c1915267dba62f241c"
   }
 }
