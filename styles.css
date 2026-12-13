@@ -468,8 +468,9 @@ html[data-opening=pending] .site-header,html[data-opening=pending] main,html[dat
   .atlas-diagram,.atlas-diagram svg{height:225px}
 }
 
-/* The offline review edition keeps anonymous authors and omits public-release resources. */
-#resources,#hero-resources .resource-button:not(.resource-primary){display:none!important}
+/* Public release: show available paper/code links; omit unavailable resources. */
+.resource-button[aria-disabled="true"],.resource-list a[aria-disabled="true"]{display:none}
+.resources-layout{grid-template-columns:1fr}
 
 .author-notes{font-size:13px;color:#596970;margin-top:8px}.results-bar-chart{margin:36px 0}.results-bar-chart figcaption{font-size:14px;color:#596970}
 

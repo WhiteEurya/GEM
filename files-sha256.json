@@ -8,8 +8,8 @@
     "sha256": "34281d82935c2c36bab9e84024f7808194dad8e1f07d278f47788a7848135564"
   },
   "config.js": {
-    "bytes": 30893,
-    "sha256": "c4bb40776c997daa6f385c11ae1b1739dcdfb66630b38db58f827b406d12d15a"
+    "bytes": 30915,
+    "sha256": "faa2f7129f4e15c499bea8b29c9a023454db9e2b63496f5b4d26d1e59d1208f2"
   },
   "index.html": {
     "bytes": 2500050,
@@ -252,8 +252,8 @@
     "sha256": "25c3299d7359689229502acfc8caf63a3b3ae6a17e02f236fa0bd331995f5c7f"
   },
   "styles.css": {
-    "bytes": 317368,
-    "sha256": "c889284d228dcc4b51cf25b8f4eb299596d66a3dc5b93fb47d5b9ec39b2bd918"
+    "bytes": 317404,
+    "sha256": "6a43b33b42b7dadf8d5706c4c8d143aa9b1eeeadde1318185d52c5bd053e3cf3"
   },
   "README.md": {
     "bytes": 10976,
@@ -266,5 +266,9 @@
   "public/images/revised-skills/reflect_flap_across_fold-after.jpg": {
     "bytes": 37248,
     "sha256": "a36e2da1cb063d6ec7147fcf14441ccfddbbc06051623c7f13e950492a82f583"
+  },
+  "public/papers/RoboGEM.pdf": {
+    "bytes": 16605656,
+    "sha256": "ecfdf1e38a6fe28558b2b5548e3e3a0bdb87f431b4181d9e85eb7dd78f02eecd"
   }
 }

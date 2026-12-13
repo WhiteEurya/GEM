@@ -31,11 +31,11 @@ window.GEM_CONFIG = {
         "when": "A fold hides cloth underneath or between layers, and no free flap edge can be grasped. This includes outer folds, body-crossing creases, and narrow twisted tubes.",
         "how": "Grasp a single layer on the opposite side, well away from the fold. Pull away along the fold-edge normal by about 2w.",
         "effect": "The concealed region emerges: a missing sleeve or half-body reappears, a body crease opens, or a narrow tube widens.",
-        "stop": "If two drags only translate or rotate the garment, move the grasp farther along the normal or try the fold midpoint. After three ineffective drags, reassess the state. Handle a new diagonal fold first; use folded-flap unfolding if a free edge appears.",
+        "stop": "Stop when the fold edge or crease disappears and the hidden part is visible. If a flap with a visible free edge appears on top, use folded-flap unfolding instead.",
         "rule": "Opposite side · along the normal · about 2w",
         "alt": "Schematic of an outer fold: chord AB and midpoint M define normal n into the visible layer. Grasp G lies near opposite outline point Q. G travels 2w while the fold rolls about w, revealing the lower layer.",
         "construction": "Join fold-edge endpoints A and B as chord L, with midpoint M. Point normal n into the garment for an outer fold, toward the bounded region for a crease, or toward the root for a tube. Estimate hidden width w from the mirrored outline, half the missing length, or root width minus tube width. Cast ray Mn to opposite outline Q; place G at roughly two thirds to four fifths of MQ, farther than 1.2w from L and at least a quarter chord length from each endpoint. Pull about 2w through M, at least 70° to L. Split drags longer than a third of the garment width and redraw the chord.",
-        "avoid": "Grasping fold endpoints or both layers can translate the garment; parallel pulls can rotate it. If two pulls only translate the cloth, grasp M and pull outward along −n by w. A visible free flap calls for folded-flap unfolding.",
+        "avoid": "Grasping fold endpoints or both layers can translate the garment; pulling parallel to the fold can rotate it. Keep the grasp on one layer, away from the fold edge. A visible free flap calls for folded-flap unfolding.",
         "evidence": "The supplied specification reports that opposite-side pulls exposed hidden half-bodies and sleeves, and pulls across creases opened them. Pulls at fold endpoints, along folds, or very close to them remained ineffective.",
         "limitations": "Illustrates the opposite-side operation. Hidden width w, single-layer contact, the 2w drag, and friction are not measured; complete unfolding is not claimed.",
         "source": "G2, November 15, 2026, run 01, round 017 / skill follow-up. A recorded opposite-side action opens part of the concealed structure. The retained 32× video is shown at 8× using repeated frames, without interpolation.",
@@ -123,12 +123,17 @@ window.GEM_CONFIG = {
       },
       {
         "name": "Yudi Lin",
-        "affiliation": "1,2,*",
+        "affiliation": "2,*",
         "url": null
       },
       {
         "name": "Chongkai Gao",
         "affiliation": "1,*",
+        "url": null
+      },
+      {
+        "name": "Yoonchang Sung",
+        "affiliation": "2,†",
         "url": null
       },
       {
@@ -143,7 +148,7 @@ window.GEM_CONFIG = {
     ],
     "authorsPending": false,
     "links": {
-      "paper": null,
+      "paper": "public/papers/RoboGEM.pdf",
       "arxiv": null,
       "code": "https://github.com/WhiteEurya/GEM-skills",
       "supplementary": null
@@ -168,7 +173,7 @@ window.GEM_CONFIG = {
         "poster": "public/images/G1-4K-poster.jpg",
         "image": "public/images/g1-garment.webp",
         "role": "Unseen garment",
-        "speed": 2,
+        "speed": 4,
         "results": {
           "base": {
             "auto": 6,
@@ -189,7 +194,7 @@ window.GEM_CONFIG = {
         "poster": "public/images/G2-4K-poster.jpg",
         "image": "public/images/g2-garment.webp",
         "role": "Unseen garment",
-        "speed": 2,
+        "speed": 4,
         "results": {
           "base": {
             "auto": 5,
@@ -210,7 +215,7 @@ window.GEM_CONFIG = {
         "poster": "public/images/G3-4K-poster.jpg",
         "image": "public/images/g3-garment.webp",
         "role": "Unseen garment",
-        "speed": 2,
+        "speed": 4,
         "results": {
           "base": {
             "auto": 8,
@@ -231,7 +236,7 @@ window.GEM_CONFIG = {
         "poster": "public/images/G4-4K-poster.jpg",
         "image": "public/images/g4-garment.webp",
         "role": "Unseen garment",
-        "speed": 2,
+        "speed": 4,
         "results": {
           "base": {
             "auto": 4,
@@ -252,7 +257,7 @@ window.GEM_CONFIG = {
         "poster": "public/images/G5-4K-poster.jpg",
         "image": "public/images/g5-garment.webp",
         "role": "Unseen garment",
-        "speed": 2,
+        "speed": 4,
         "results": {
           "base": {
             "auto": 5,
@@ -271,7 +276,7 @@ window.GEM_CONFIG = {
         "size": "Small",
         "image": "public/images/g6-garment.webp",
         "role": "Unseen garment",
-        "speed": 2,
+        "speed": 4,
         "results": {
           "base": {
             "auto": 8,
@@ -292,7 +297,7 @@ window.GEM_CONFIG = {
         "size": "Small",
         "image": "public/images/g7-garment.webp",
         "role": "Unseen garment",
-        "speed": 2,
+        "speed": 4,
         "results": {
           "base": {
             "auto": 9,
