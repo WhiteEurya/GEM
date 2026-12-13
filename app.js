@@ -562,7 +562,7 @@
     const raw = openingElapsed/openingDuration*OPENING_TOTAL;
     const t = storyTime(raw);
     opening.dataset.elapsed = String(Math.round(openingElapsed));
-    const phase = t<1700 ? 0 : t<4100 ? 1 : t<5450 ? 2 : 3;
+    const phase = t<1700 ? 0 : t<3700 ? 1 : t<5450 ? 2 : 3;
     if (phase !== openingPhase) {
       openingPhase = phase; opening.dataset.phase = String(phase);
       openingNodes.phase.textContent = openingCfg.phases[phase];
@@ -600,9 +600,9 @@
     const gemScale=mix(.55,1,easeOut(pop));
     openingGem.setAttribute('transform',`translate(380 ${gemY}) scale(${gemScale}) rotate(${-9*Math.sin(pop*Math.PI)})`);
     openingGem.style.opacity=String(progress(t,2850,3150)*(t<5200 ? 1 : 0));
-    openingNodes.ground.style.opacity=String(1-progress(t,3500,4800));
+    openingNodes.ground.style.opacity=String(1-progress(t,3150,4650));
     openingNodes.stage.style.opacity=String(progress(t,0,300)*(1-progress(t,5200,5550)));
-    openingNodes.caption.style.opacity=String(1-progress(t,5000,5600));
+    openingNodes.caption.style.opacity=String(1-progress(t,4150,4650));
     openingNodes.backdrop.style.opacity=String(1-easeInOut(progress(t,5550,6550)));
     if (openingGeometry) {
       const {x,y,width,target}=openingGeometry;
