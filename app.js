@@ -486,18 +486,21 @@
   // The opening illustration becomes the real hero mark and title; no duplicate title screen.
   const opening = $('#opening');
   const openingCfg = cfg.opening;
-  const openingDuration = Math.max(4000, Number(openingCfg.duration) || 3797);
+  const openingDuration = Math.max(4000, Number(openingCfg.duration) || 4339);
   // One full swing, then one short, lighter tap (real time, ms).
   const OPENING_HITS = [
     { at: 750, up: 400, swing: 150, back: 150, peak: 42, low: -3, amp: 1 },
     { at: 1150, up: 150, swing: 100, back: 150, peak: 30, low: 6, amp: .55 },
   ];
-  const STRIKE_REAL = 1150, STRIKE_STORY = 2700, GEM_STORY = 6650, GEM_RATE = 3.6;
-  const GEM_REAL = STRIKE_REAL + (GEM_STORY - STRIKE_STORY)/GEM_RATE, OPENING_TOTAL = 8200 - GEM_STORY + GEM_REAL;
+  // The gem pop (ore splits, gem springs out and settles) plays slower than the flight to the title.
+  const STRIKE_REAL = 1150, STRIKE_STORY = 2700, POP_STORY = 4650, POP_RATE = 1.8, GEM_STORY = 6650, FLY_RATE = 3.6;
+  const POP_REAL = STRIKE_REAL + (POP_STORY - STRIKE_STORY)/POP_RATE;
+  const GEM_REAL = POP_REAL + (GEM_STORY - POP_STORY)/FLY_RATE, OPENING_TOTAL = 8200 - GEM_STORY + GEM_REAL;
   // Map real time onto the original 8200 ms storyboard, compressing the striking and gem-emergence segments.
   const storyTime = r => r < 750 ? r*900/750
     : r < STRIKE_REAL ? 900 + (r-750)*(STRIKE_STORY-900)/(STRIKE_REAL-750)
-    : r < GEM_REAL ? STRIKE_STORY + (r-STRIKE_REAL)*GEM_RATE
+    : r < POP_REAL ? STRIKE_STORY + (r-STRIKE_REAL)*POP_RATE
+    : r < GEM_REAL ? POP_STORY + (r-POP_REAL)*FLY_RATE
     : r - GEM_REAL + GEM_STORY;
   const openingScene = $('#gem-mining-scene');
   const openingToggle = $('#opening-toggle');
