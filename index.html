@@ -19,17 +19,19 @@
       const root = document.documentElement;
       const landing = ['', '#top', '#gem-mining', '#opening'].includes(location.hash);
       const restored = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
-      if (!landing || restored || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let seen = false;
+      try { seen = localStorage.getItem('robogem-opening-seen') === '1'; } catch (error) {}
+      if (seen || !landing || restored || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       root.dataset.opening = 'pending';
       window.gemOpeningFallback = setTimeout(() => {
         if (root.dataset.opening === 'pending') delete root.dataset.opening;
       }, 4500);
     })();
   </script>
-  <script src="config.js?v=20261214a" defer></script>
-  <script src="framework-evidence.js?v=20261214a" defer></script>
+  <script src="config.js?v=20261214b" defer></script>
+  <script src="framework-evidence.js?v=20261214b" defer></script>
   <script src="skill-diagrams.js" defer></script>
-  <script src="playback-controls.js" defer></script><script src="app.js?v=20261214a" defer></script>
+  <script src="playback-controls.js" defer></script><script src="app.js?v=20261214b" defer></script>
   <script src="method-modules.js?v=2d051f31c11f" defer></script>
 <link rel="stylesheet" href="playback-controls.css">
   <script defer src="results-chart.js"></script>

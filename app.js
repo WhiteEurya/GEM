@@ -486,7 +486,8 @@
   // The opening illustration becomes the real hero mark and title; no duplicate title screen.
   const opening = $('#opening');
   const openingCfg = cfg.opening;
-  const openingDuration = Math.max(4000, Number(openingCfg.duration) || 8200);
+  const openingDuration = Math.max(4000, Number(openingCfg.duration) || 7075);
+  const STRIKE_END = 3000, STRIKE_RATE = 1.6, OPENING_TOTAL = 8200 - STRIKE_END + STRIKE_END / STRIKE_RATE;
   const openingScene = $('#gem-mining-scene');
   const openingToggle = $('#opening-toggle');
   const openingReplay = $('#intro-replay');
@@ -542,7 +543,8 @@
     window.GEMControls.set(openingToggle, openingPlaying ? 'pause' : 'play', openingPlaying ? 'Pause intro' : 'Resume intro');
   }
   function renderOpening() {
-    const t = openingElapsed/openingDuration*8200;
+    const raw = openingElapsed/openingDuration*OPENING_TOTAL;
+    const t = raw < STRIKE_END/STRIKE_RATE ? raw*STRIKE_RATE : raw - STRIKE_END/STRIKE_RATE + STRIKE_END;
     opening.dataset.elapsed = String(Math.round(openingElapsed));
     const phase = t<1700 ? 0 : t<4100 ? 1 : t<5450 ? 2 : 3;
     if (phase !== openingPhase) {
@@ -659,6 +661,7 @@
       backgroundNodes.forEach(node=>{ originalInert.set(node,node.inert); node.inert=true; });
       window.scrollTo({top:0,left:0,behavior:'instant'});
       document.documentElement.dataset.opening='active';
+      try { localStorage.setItem('robogem-opening-seen','1'); } catch (error) {}
       opening.hidden=false; measureOpening(); renderOpening();
       $('#opening-skip').focus({preventScroll:true}); clearTimeout(window.gemOpeningFallback);
       if (document.hidden) { suspendedOpening=true; updateOpeningControls(); }
