@@ -486,13 +486,13 @@
   // The opening illustration becomes the real hero mark and title; no duplicate title screen.
   const opening = $('#opening');
   const openingCfg = cfg.opening;
-  const openingDuration = Math.max(4000, Number(openingCfg.duration) || 5713);
+  const openingDuration = Math.max(4000, Number(openingCfg.duration) || 4894);
   // One full swing, then one short, lighter tap (real time, ms).
   const OPENING_HITS = [
     { at: 750, up: 400, swing: 150, back: 150, peak: 42, low: -3, amp: 1 },
     { at: 1150, up: 150, swing: 100, back: 150, peak: 30, low: 6, amp: .55 },
   ];
-  const STRIKE_REAL = 1150, STRIKE_STORY = 2700, GEM_STORY = 5200, GEM_RATE = 1.6;
+  const STRIKE_REAL = 1150, STRIKE_STORY = 2700, GEM_STORY = 6650, GEM_RATE = 1.8;
   const GEM_REAL = STRIKE_REAL + (GEM_STORY - STRIKE_STORY)/GEM_RATE, OPENING_TOTAL = 8200 - GEM_STORY + GEM_REAL;
   // Map real time onto the original 8200 ms storyboard, compressing the striking and gem-emergence segments.
   const storyTime = r => r < 750 ? r*900/750
