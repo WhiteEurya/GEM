@@ -31,13 +31,13 @@ window.GEM_CONFIG = {
         "when": "A fold hides cloth underneath or between layers, and no free flap edge can be grasped. This includes outer folds, body-crossing creases, and narrow twisted tubes.",
         "how": "Grasp a single layer on the opposite side, well away from the fold. Pull away along the fold-edge normal by about 2w.",
         "effect": "The concealed region emerges: a missing sleeve or half-body reappears, a body crease opens, or a narrow tube widens.",
-        "stop": "Stop when the fold edge or crease disappears and the hidden part is visible. If a flap with a visible free edge appears on top, use folded-flap unfolding instead.",
+        "stop": "Stop when the straight stretch of the outline or the crease is gone and the hidden part is visible. If the observation shows a flap with a visible free edge on top, use folded-flap unfolding instead.",
         "rule": "Opposite side · along the normal · about 2w",
         "alt": "Schematic of an outer fold: chord AB and midpoint M define normal n into the visible layer. Grasp G lies near opposite outline point Q. G travels 2w while the fold rolls about w, revealing the lower layer.",
-        "construction": "Join fold-edge endpoints A and B as chord L, with midpoint M. Point normal n into the garment for an outer fold, toward the bounded region for a crease, or toward the root for a tube. Estimate hidden width w from the mirrored outline, half the missing length, or root width minus tube width. Cast ray Mn to opposite outline Q; place G at roughly two thirds to four fifths of MQ, farther than 1.2w from L and at least a quarter chord length from each endpoint. Pull about 2w through M, at least 70° to L. Split drags longer than a third of the garment width and redraw the chord.",
+        "construction": "Join fold-edge endpoints A and B as chord L, with midpoint M. Point normal n into the garment for an outer fold, toward the bounded region for a crease, or toward the root for a tube. Estimate hidden width w from the mirrored outline, half the missing length, or root width minus tube width. Cast ray Mn to opposite outline Q; place G at roughly two thirds to four fifths of MQ, farther than 1.2w from L and at least a quarter chord length from each endpoint. Drag about 2w along n, keeping the drag line through M and at least 70° to L. Limit a single drag to about a third of the garment width.",
         "avoid": "Grasping fold endpoints or both layers can translate the garment; pulling parallel to the fold can rotate it. Keep the grasp on one layer, away from the fold edge. A visible free flap calls for folded-flap unfolding.",
-        "evidence": "The supplied specification reports that opposite-side pulls exposed hidden half-bodies and sleeves, and pulls across creases opened them. Pulls at fold endpoints, along folds, or very close to them remained ineffective.",
-        "limitations": "Illustrates the opposite-side operation. Hidden width w, single-layer contact, the 2w drag, and friction are not measured; complete unfolding is not claimed.",
+        "evidence": "Pulling the body on the opposite side brought out half-bodies and sleeves folded underneath at the far side, an effect not anticipated in the recorded intentions. In the same states, grasping fold end points and pulling along the fold stayed ineffective. Pulling one side perpendicular to a crease opened it.",
+        "limitations": "The clip illustrates the opposite-side pull on one garment; the schematic shows the construction.",
         "source": "Real-robot demonstration on G2.",
         "video": "public/videos/revised-skills/slide_top_layer_off_fold.mp4",
         "poster": "public/images/revised-skills/slide_top_layer_off_fold.jpg",
@@ -59,8 +59,8 @@ window.GEM_CONFIG = {
         "alt": "Schematic: a garment crosses the right table edge. A grasp on the opposite shoulder translates the entire garment left toward the table centre without changing its shape, leaving room for unfolding.",
         "construction": "Pause unfolding. Grasp along a broad shoulder line or hem on the side away from the table edge. Drag the whole garment straight toward the centre until there is at least one sleeve length of space on every side; then resume the intended unfolding action.",
         "avoid": "Do not continue pulling toward the table edge: the cloth piles up where there is no room to unfold. Avoid a grasp that folds the opposite half over instead of translating the garment.",
-        "evidence": "The supplied specification reports that outward pulls near the table edge piled cloth up, and garments that drifted to the edge during repeated pulls stopped improving.",
-        "limitations": "An illustrative execution with visible before/after changes. Exact geometric distances and skill invocation are not verified.",
+        "evidence": "Unfolding pulls on a part lying at the table edge piled the cloth up instead of spreading it, and garments that drifted to the edge during repeated pulls on one side stopped improving.",
+        "limitations": "The clip illustrates the operation on one garment; the schematic shows the construction.",
         "source": "Real-robot demonstration on G5.",
         "video": "public/videos/revised-skills/move_back_to_center-short.mp4",
         "poster": "public/images/revised-skills/move_back_to_center-short.jpg",
@@ -76,13 +76,13 @@ window.GEM_CONFIG = {
         "when": "A sleeve, shoulder flap, hem corner, or half-body lies on top of the garment, with an internal fold and a visible free edge.",
         "how": "Grasp the flap’s free edge farthest from the fold. Pull perpendicular across the fold by about 2d, toward its mirror position.",
         "effect": "The stacked region disappears, the missing protrusion extends beyond the fold, and the fold crease is removed.",
-        "stop": "If the flap is only halfway across, reflect its free-edge point farthest from L once more. If the whole garment slides, move the grasp farther from L onto the flap’s free edge. Stop when no stacked flap remains.",
+        "stop": "If a flap still lies partly across L, grasp the free-edge point farthest from L and reflect it. Stop when no flap with stacked layers remains.",
         "rule": "Across the fold · approximately 2d",
         "alt": "Schematic: fold line L, free-edge grasp G, and a perpendicular pull toward mirror point G′ across L, approximately 2d away. The upper flap turns over while the body remains in place.",
         "construction": "Use the straight chord through the fold endpoints as L. Find the free-edge point farthest from L; its perpendicular distance is d. For a sharp spike, use the middle of the free edge. Inset G by about 0.1d and stay at least d/3 away from L. Pull perpendicular across L by about 2d, never less than d. For L longer than 2d, reflect the free-edge points near its two ends in two pulls.",
         "avoid": "Do not grasp the crease, drag parallel to it, or pull a single interior layer toward the body. A hidden flap with no free edge needs opposite-side unfolding.",
-        "evidence": "The supplied specification reports sleeve free ends flipping outward across the shoulder hinge, with similar effects for shoulder flaps and flipped top layers. Grasping the hinge or an unrelated interior region left the flap in place or created another fold.",
-        "limitations": "Illustrates a local flap opening, not complete garment unfolding. The exact fold chord, reflection distance 2d, single-layer pinch, and two-pull rule are not measured.",
+        "evidence": "Dragging the free end of a sleeve that lies on the chest outward across the shoulder hinge flips the sleeve out in a single step; shoulder flaps and flipped top layers reopen in the same way. Grasping on the hinge, on an unrelated part, or inside a single layer leaves the flap in place or creates a new over-fold.",
+        "limitations": "The clip illustrates a local flap opening on one garment; the schematic shows the construction.",
         "source": "Real-robot demonstration on G2.",
         "video": "public/videos/revised-skills/reflect_flap_across_fold-short.mp4",
         "poster": "public/images/revised-skills/reflect_flap_across_fold-short.jpg",
@@ -98,13 +98,13 @@ window.GEM_CONFIG = {
         "when": "The body is basically flat and the other sleeve points outward, but one sleeve is gathered or twisted beside the shoulder with its cuff visible.",
         "how": "Grasp the cuff, not the sleeve root. Pull outward along the shoulder-line continuation by at most one sleeve length.",
         "effect": "The cuff lies outside the body outline and points away from the collar. Slight wrinkles or a pointed sleeve are acceptable.",
-        "stop": "Stop as soon as the cuff lies outside the body outline. Leave this sleeve if the whole garment slides or two steps leave its shape unchanged. If it approaches the table edge, make space first.",
+        "stop": "Stop as soon as the cuff lies outside the body outline. If the garment lies near the table edge, make space first.",
         "rule": "From the cuff · outward along the shoulder",
         "alt": "Schematic: the body and opposite sleeve stay spread while grasp G at the visible cuff moves outward along the shoulder-line continuation. The gathered sleeve extends beyond the body side.",
         "construction": "Choose the visible cuff edge farthest from the collar, rather than the sleeve root. Drag outward along the continuation of the shoulder line, away from the collar, by no more than one sleeve length, ending outside the side of the body.",
         "avoid": "The drag must have no component toward the body centre line or chest; pulling across the collar creates a new flap. If the cuff is hidden under the body, use opposite-side unfolding.",
-        "evidence": "The supplied specification reports crumpled sleeves extending in one cuff pull. Repeated sleeve-root pulls left the twist unchanged while the garment drifted toward the table edge; chestward pulls created a flap.",
-        "limitations": "An illustrative execution with visible before/after changes. Exact geometric distances and skill invocation are not verified.",
+        "evidence": "Grasping the cuff and dragging along the shoulder line brought crumpled sleeves out in one step. Repeated pulls on the sleeve root left a twisted sleeve unchanged while the garment drifted toward the table edge, and pulls toward the chest or collar folded the sleeve over the body.",
+        "limitations": "The clip illustrates the operation on one garment; the schematic shows the construction.",
         "source": "Real-robot demonstration on G5.",
         "video": "public/videos/revised-skills/extend_crumpled_sleeve-short.mp4",
         "poster": "public/images/revised-skills/extend_crumpled_sleeve-short.jpg",
@@ -173,7 +173,7 @@ window.GEM_CONFIG = {
         "poster": "public/images/G1-4K-poster.jpg",
         "image": "public/images/g1-garment.webp",
         "role": "Unseen garment",
-        "speed": 4,
+        "speed": 2,
         "results": {
           "base": {
             "auto": 6,
@@ -194,7 +194,7 @@ window.GEM_CONFIG = {
         "poster": "public/images/G2-4K-poster.jpg",
         "image": "public/images/g2-garment.webp",
         "role": "Unseen garment",
-        "speed": 4,
+        "speed": 2,
         "results": {
           "base": {
             "auto": 5,
@@ -215,7 +215,7 @@ window.GEM_CONFIG = {
         "poster": "public/images/G3-4K-poster.jpg",
         "image": "public/images/g3-garment.webp",
         "role": "Unseen garment",
-        "speed": 4,
+        "speed": 2,
         "results": {
           "base": {
             "auto": 8,
@@ -236,7 +236,7 @@ window.GEM_CONFIG = {
         "poster": "public/images/G4-4K-poster.jpg",
         "image": "public/images/g4-garment.webp",
         "role": "Unseen garment",
-        "speed": 4,
+        "speed": 2,
         "results": {
           "base": {
             "auto": 4,
@@ -257,7 +257,7 @@ window.GEM_CONFIG = {
         "poster": "public/images/G5-4K-poster.jpg",
         "image": "public/images/g5-garment.webp",
         "role": "Unseen garment",
-        "speed": 4,
+        "speed": 2,
         "results": {
           "base": {
             "auto": 5,
@@ -276,7 +276,7 @@ window.GEM_CONFIG = {
         "size": "Small",
         "image": "public/images/g6-garment.webp",
         "role": "Unseen garment",
-        "speed": 4,
+        "speed": 2,
         "results": {
           "base": {
             "auto": 8,
@@ -297,7 +297,7 @@ window.GEM_CONFIG = {
         "size": "Small",
         "image": "public/images/g7-garment.webp",
         "role": "Unseen garment",
-        "speed": 4,
+        "speed": 2,
         "results": {
           "base": {
             "auto": 9,

@@ -1,23 +1,19 @@
 {
-  "README.txt": {
-    "bytes": 2234,
-    "sha256": "e327f4a49fd304177e168a26ed7441ecbfcd8ad437eab10305bb194f0a55d494"
-  },
   "app.js": {
     "bytes": 65110,
     "sha256": "c9bb484dfec9694cf6209a36d6517ea179bf9302f52df5bc2a4ff47f9de49a10"
   },
   "config.js": {
-    "bytes": 29778,
-    "sha256": "71358e6919a331bfc6500679a1b651806e07595be30386285e2e61c058845a93"
+    "bytes": 29708,
+    "sha256": "6fb200aff5ee8ae083fafad398827b3b569fca50ed8db14b30d7aa09e1e38dc5"
   },
   "index.html": {
     "bytes": 2500080,
     "sha256": "c19b4d5542ec6319df156cc2520481831caf4f1d70ac8fd200895a8780b6d2e4"
   },
   "media-manifest.json": {
-    "bytes": 6765,
-    "sha256": "e2fd0dc7e7be748710a8beb788010ff8a743861e28c6688e71cad48e242c0563"
+    "bytes": 6111,
+    "sha256": "792c110a0a20a0b5c3393d67162f6834033f146ec1a48d340fb8bf2f8ef56d51"
   },
   "public/favicon.svg": {
     "bytes": 1050,
@@ -74,10 +70,6 @@
   "public/images/G7-4K-poster.jpg": {
     "bytes": 144645,
     "sha256": "df7407143a087dd39c039b7023421d29fba021f37ff43c55a8d9aa494fca28d9"
-  },
-  "public/images/GEM_demo.jpg": {
-    "bytes": 53963,
-    "sha256": "29188dd967448e612786b62ad1b3d324be5858c2492e2aa08397cfcf6ddc8b12"
   },
   "public/images/exploration-execute.webp": {
     "bytes": 49976,
@@ -138,10 +130,6 @@
   "public/images/method-overview.webp": {
     "bytes": 312790,
     "sha256": "b1c26607b9bb2ece4d49852a28ae21ba13b9cdd10aa9254e4b48215fac4441e1"
-  },
-  "public/images/results.webp": {
-    "bytes": 77906,
-    "sha256": "71660c3f7799feeb041857c722b327b990c3a4cfda63b3aac3913e190a133dfc"
   },
   "public/images/revised-skills/extend_crumpled_sleeve.jpg": {
     "bytes": 37767,
@@ -215,10 +203,6 @@
     "bytes": 18741946,
     "sha256": "33274aa0c7b983bb33ddd8ce600959911b576e9151a3bed79f44810d74a27730"
   },
-  "public/videos/GEM_demo.mp4": {
-    "bytes": 4873196,
-    "sha256": "320826e9091e29794a65afab2abfe4c052699765b7d30b50ecbadf58c5157f45"
-  },
   "public/videos/revised-skills/extend_crumpled_sleeve.gif": {
     "bytes": 559939,
     "sha256": "f70abb07e6f8d585c638989802a78a060b69ed194f015d25d751bf7e56fdbf55"
@@ -256,8 +240,8 @@
     "sha256": "d4332a63c0883fb54cfe8ed5ab1eee781d87490313a9d6cbf6378cfa14afce00"
   },
   "README.md": {
-    "bytes": 10976,
-    "sha256": "718e8317de818395e44dcb6a26a4a984c441c44999cd3d170958d7cb400851d4"
+    "bytes": 1111,
+    "sha256": "7e6c1a8231baa707dd168d2f684397be7d1d99ec76fdca05f94d6a785946561c"
   },
   "public/images/revised-skills/reflect_flap_across_fold-after.jpg": {
     "bytes": 37248,
@@ -276,8 +260,8 @@
     "sha256": "fa4fe154459a638731752b07fd7fd0b5623e3a07a19427639b19ef933ecd4559"
   },
   "skill-diagrams.js": {
-    "bytes": 6857,
-    "sha256": "928f2efd9464de2429c9e17020adc4c0e8cbcc9c2f82603e8c6f65f15530c20b"
+    "bytes": 6855,
+    "sha256": "6e709f19ec258f94d7353646321626b556fc90891ae19ed985ac0b755ba5a99e"
   },
   "public/videos/framework/surprise-e353-return.mp4": {
     "bytes": 2099712,

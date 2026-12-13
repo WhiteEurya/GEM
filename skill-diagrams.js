@@ -56,7 +56,7 @@ window.GEMSkillDiagram = (kind, progress=0) => {
       line(335,224,335,315,'sd-axis')+text(345,337,'Body outline','sd-small')+
       text(351,100,'Along the shoulder')+text(72,250,'Body stays spread','sd-small')+text(370,249,'Visible cuff')+line(405,237,cuffX,cuffY+15);
     captions=['The body is spread; one visible cuff is gathered.','Pull the cuff outward, away from the chest.','Stop once the cuff lies outside the body outline.'];
-    alt='The visible cuff of a gathered sleeve moves outward along the shoulder-line continuation by less than one sleeve length. The body stays spread; the cuff ends outside its outline.';
+    alt='The visible cuff of a gathered sleeve moves outward along the shoulder-line continuation by at most one sleeve length. The body stays spread; the cuff ends outside its outline.';
   }else throw new Error('Unknown skill construction: '+kind);
   return `<svg class="skill-construction" viewBox="0 0 560 448" role="img" aria-labelledby="atlas-diagram-title"><title id="atlas-diagram-title">${alt}</title><defs><marker id="sd-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#007e87" stroke-width="1.7"/></marker></defs><rect x="1" y="1" width="558" height="446" rx="16" fill="#fcfcfa"/>${['Identify','Act','Stop'].map((s,i)=>`<g class="${i===phase?'sd-phase active':'sd-phase'}"><rect x="${20+i*176}" y="18" width="168" height="32" rx="8"/>${text(34+i*176,39,`0${i+1}  ${s}`)}</g>`).join('')}${body}<line x1="22" y1="395" x2="538" y2="395" stroke="#dde5e2"/>${text(24,422,captions[phase],'sd-caption')}</svg>`;
 };
