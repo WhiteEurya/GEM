@@ -175,31 +175,31 @@
     "bytes": 266994,
     "sha256": "615d8ae6795c76cf7093958567587f031013288ac4daf303dff21ae942521b11"
   },
-  "public/videos/G1_2x_720p.mp4": {
+  "public/videos/G1_720p.mp4": {
     "bytes": 19436689,
     "sha256": "030728d2791ddc957627279b1edb79887c3c96df517308011d9364b13fc6720b"
   },
-  "public/videos/G2_2x_720p.mp4": {
+  "public/videos/G2_720p.mp4": {
     "bytes": 8821196,
     "sha256": "0d0cdf793e29c856fd1f5abc938418607fa6e8bdedfd27cecc81f4000fa71654"
   },
-  "public/videos/G3_2x_720p.mp4": {
+  "public/videos/G3_720p.mp4": {
     "bytes": 28040121,
     "sha256": "feb52d3051431c3d2f1c45820e11a07bc3436d9f86effc8b00f9e85ea7e5700c"
   },
-  "public/videos/G4_2x_720p.mp4": {
+  "public/videos/G4_720p.mp4": {
     "bytes": 28871965,
     "sha256": "87bd693065c8f7baeecfd4118db495228bffa75b89e8ba0bdd644f310c2234f5"
   },
-  "public/videos/G5_2x_720p.mp4": {
+  "public/videos/G5_720p.mp4": {
     "bytes": 22094250,
     "sha256": "6100309a0c7e87caea53e0fc57434ab717d4aeddbfa41e7d6d99f7edf8c732bb"
   },
-  "public/videos/G6_2x_720p.mp4": {
+  "public/videos/G6_720p.mp4": {
     "bytes": 18432113,
     "sha256": "c39bdbf0f8f075f50b7a15c5b8c80332cbd5d26b35f42db8335583d4dc75b9b4"
   },
-  "public/videos/G7_2x_720p.mp4": {
+  "public/videos/G7_720p.mp4": {
     "bytes": 18741946,
     "sha256": "33274aa0c7b983bb33ddd8ce600959911b576e9151a3bed79f44810d74a27730"
   },

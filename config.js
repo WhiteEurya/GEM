@@ -169,11 +169,10 @@ window.GEM_CONFIG = {
         "id": "G1",
         "label": "Gray T-shirt",
         "size": "Large",
-        "video": "public/videos/G1_2x_720p.mp4",
+        "video": "public/videos/G1_720p.mp4",
         "poster": "public/images/G1-4K-poster.jpg",
         "image": "public/images/g1-garment.webp",
         "role": "Unseen garment",
-        "speed": 2,
         "results": {
           "base": {
             "auto": 6,
@@ -190,11 +189,10 @@ window.GEM_CONFIG = {
         "id": "G2",
         "label": "White graphic T-shirt",
         "size": "Large",
-        "video": "public/videos/G2_2x_720p.mp4",
+        "video": "public/videos/G2_720p.mp4",
         "poster": "public/images/G2-4K-poster.jpg",
         "image": "public/images/g2-garment.webp",
         "role": "Unseen garment",
-        "speed": 2,
         "results": {
           "base": {
             "auto": 5,
@@ -211,11 +209,10 @@ window.GEM_CONFIG = {
         "id": "G3",
         "label": "White cat T-shirt",
         "size": "Medium",
-        "video": "public/videos/G3_2x_720p.mp4",
+        "video": "public/videos/G3_720p.mp4",
         "poster": "public/images/G3-4K-poster.jpg",
         "image": "public/images/g3-garment.webp",
         "role": "Unseen garment",
-        "speed": 2,
         "results": {
           "base": {
             "auto": 8,
@@ -232,11 +229,10 @@ window.GEM_CONFIG = {
         "id": "G4",
         "label": "Pink graphic T-shirt",
         "size": "Large",
-        "video": "public/videos/G4_2x_720p.mp4",
+        "video": "public/videos/G4_720p.mp4",
         "poster": "public/images/G4-4K-poster.jpg",
         "image": "public/images/g4-garment.webp",
         "role": "Unseen garment",
-        "speed": 2,
         "results": {
           "base": {
             "auto": 4,
@@ -253,11 +249,10 @@ window.GEM_CONFIG = {
         "id": "G5",
         "label": "Black T-shirt",
         "size": "Large",
-        "video": "public/videos/G5_2x_720p.mp4",
+        "video": "public/videos/G5_720p.mp4",
         "poster": "public/images/G5-4K-poster.jpg",
         "image": "public/images/g5-garment.webp",
         "role": "Unseen garment",
-        "speed": 2,
         "results": {
           "base": {
             "auto": 5,
@@ -276,7 +271,6 @@ window.GEM_CONFIG = {
         "size": "Small",
         "image": "public/images/g6-garment.webp",
         "role": "Unseen garment",
-        "speed": 2,
         "results": {
           "base": {
             "auto": 8,
@@ -288,7 +282,7 @@ window.GEM_CONFIG = {
           }
         },
         "missingMessage": null,
-        "video": "public/videos/G6_2x_720p.mp4",
+        "video": "public/videos/G6_720p.mp4",
         "poster": "public/images/G6-4K-poster.jpg"
       },
       {
@@ -297,7 +291,6 @@ window.GEM_CONFIG = {
         "size": "Small",
         "image": "public/images/g7-garment.webp",
         "role": "Unseen garment",
-        "speed": 2,
         "results": {
           "base": {
             "auto": 9,
@@ -309,7 +302,7 @@ window.GEM_CONFIG = {
           }
         },
         "missingMessage": null,
-        "video": "public/videos/G7_2x_720p.mp4",
+        "video": "public/videos/G7_720p.mp4",
         "poster": "public/images/G7-4K-poster.jpg"
       }
     ],
