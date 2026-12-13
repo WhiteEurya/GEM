@@ -13,10 +13,10 @@ window.GEMSkillDiagram = (kind, progress=0) => {
     // Same 110px body / 200px sleeve span as the make-space garment.
     // Translate the upper body rigidly; never stretch its width during the pull.
     const fold=245+55*t,end=fold+110,center=fold+55;
-    const sleeve='M300 115L255 150L277 187L300 175L330 185V115Z';
+    const sleeve=`M${fold} 115L${290-35*t} 150L${268+9*t} 187L${fold} 175Z`;
     body=path(sleeve,'sd-under')+
       path(`M${fold} 115L${center-27} 102Q${center} 125 ${center+27} 102L${end} 115L${end+45} 150L${end+23} 187L${end} 175V280Q${center} 286 ${fold} 280Z`)+
-      path(sleeve,'sd-hidden',`opacity="${.85*(1-t)}"`)+
+      `<defs><clipPath id="sd-covered-sleeve"><rect x="${fold+1}" y="112" width="109" height="170"/></clipPath></defs><g clip-path="url(#sd-covered-sleeve)">${path(sleeve,'sd-hidden')}</g>`+
       line(fold,115,fold,280,'sd-fold')+line(335,207,390,207,'sd-arrow')+dot(335+55*t,207)+
       text(37,117,t>.8?'Sleeve emerges':'Sleeve under body')+
       text(37,136,t>.8?'Cuff is now exposed':'Dashed = hidden outline','sd-small')+

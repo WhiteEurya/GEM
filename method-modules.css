@@ -80,4 +80,24 @@
 .mm-skill-stage{height:270px;position:relative;overflow:hidden}.mm-skill-card,.mm-skill-demo{position:absolute;inset:0}.mm-skill-card{border:1px solid #d6e5e7;border-radius:8px;background:#f8fbfb;padding:15px 18px}.mm-skill-card header span{font:10px ui-monospace,monospace;color:#008b86;display:block;margin-bottom:4px}.mm-skill-card header strong{font-size:17px}.mm-skill-card dl{margin:12px 0 0}.mm-skill-card dl>div{display:grid;grid-template-columns:44px 1fr;gap:10px;border-top:1px solid #e3ecec;padding:10px 0}.mm-skill-card dt{font-size:10px;color:#168b85;font-weight:700}.mm-skill-card dd{margin:0;font-size:12px;line-height:1.5}.mm-skill-demo{display:flex;flex-direction:column;align-items:center;justify-content:center}.mm-skill-demo video{height:240px;width:100%;object-fit:contain;background:white;border-radius:5px}.mm-skill-demo>span{font-size:11px;color:#657d85;padding-top:7px}
 @media(max-width:700px){.mm-library{gap:7px;padding:8px 0}.mm-library-card{padding:5px}.mm-library-card strong{font-size:10px}.mm-library-card span{font-size:9px}.mm-match-row{grid-template-columns:1fr 48px 1fr;gap:5px}.mm-effect-card,.mm-failure-card{padding:7px}.mm-effect-card img{height:60px}.mm-effect-card strong,.mm-failure-card strong{font-size:10px}.mm-failure-card p,.mm-match-verdict{font-size:10px}.mm-match-link{font-size:9px}.mm-match-conclusion{font-size:11px}.mm-skill-stage{height:295px}.mm-skill-card{padding:12px}.mm-skill-card header strong{font-size:15px}.mm-skill-card dd{font-size:12px}.mm-skill-demo video{height:240px}}
 .mm-copy>.mm-takeaway{font-size:12px;line-height:1.45;color:#007e79;min-height:2.9em;margin:10px 0 0;font-weight:500}
+.mm-panel[data-example="4"] .mm-takeaway{display:none}
+@media(max-width:700px){.mm-state-card img,.mm-state-card svg{max-height:60px}}
+.mm-experience-stage{position:relative;height:310px;overflow:hidden;--collect:0}
+.mm-explore-focus{position:absolute;left:0;top:15px;width:46%;transform-origin:left center;transform:translateX(calc((1 - var(--collect))*58%)) scale(calc(1 - var(--collect)*.28));z-index:2}
+.mm-explore-focus .mm-op-stack{max-width:none}
+.mm-action-chips{display:flex;gap:7px;justify-content:center;margin-top:10px}
+.mm-action-chips span{padding:5px 12px;border:1px solid #dce5e8;border-radius:5px;background:#fff;font-size:12px;font-variant-numeric:tabular-nums}
+.mm-action-chips .selected{background:#007e87;border-color:#007e87;color:white;box-shadow:0 0 0 3px #cdece5}
+.mm-explore-focus .mm-selection-note{text-align:center;color:#007e87}
+.mm-state-collection{position:absolute;left:36%;right:0;top:0;opacity:var(--collect)}
+.mm-state-collection header{font-size:13px;font-weight:600;margin-bottom:8px}.mm-state-collection header span{display:block;font-size:10px;font-weight:400;color:#667e87;margin-top:3px}
+.mm-state-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.mm-state-card{margin:0;padding:4px;border:1px solid #dbe7e6;border-radius:6px;background:#f8fbfa;overflow:hidden}
+.mm-state-card img,.mm-state-card svg{display:block;width:100%;height:clamp(60px,10vh,90px);object-fit:cover;border-radius:3px;overflow:hidden}
+.mm-state-card figcaption{font-size:10px;padding:5px 1px 1px;color:#008479}.mm-state-card.failure figcaption{color:#a05c54}
+.mm-surprise-example [data-scene="after"],.mm-effect-highlight{transform-origin:48.75% 47.4%}
+.mm-shared-failure{border-left:3px solid #d2a74a;background:#faf8f1;padding:10px 13px;display:grid;gap:4px}
+.mm-shared-failure small{font-size:9px;letter-spacing:1px;color:#8b7855}.mm-shared-failure strong{font-size:13px}.mm-shared-failure span{font-size:11px;color:#657e88}
+.mm-match-row{grid-template-columns:minmax(0,1fr) 75px minmax(0,.7fr)}.mm-match-verdict{margin:0}
+@media(max-width:700px){.mm-experience-stage{height:315px}.mm-explore-focus{width:75%;top:0;transform:translate(calc((1 - var(--collect))*16%),calc(var(--collect)*-26px)) scale(calc(1 - var(--collect)*.62))}.mm-state-collection{left:0;top:92px}.mm-state-collection header{margin-left:33%;min-height:25px;font-size:11px}.mm-state-grid{gap:6px}.mm-state-card figcaption{font-size:9px}.mm-action-chips{gap:4px}.mm-action-chips span{padding:4px 8px}.mm-match-row{grid-template-columns:minmax(0,1fr) 35px minmax(0,.65fr)}}
 @media(max-width:700px){.mm-copy>.mm-takeaway{display:block;font-size:11px;min-height:4.35em;margin-top:8px}}

@@ -270,5 +270,25 @@
   "public/papers/RoboGEM.pdf": {
     "bytes": 17309199,
     "sha256": "7983804f00992b085341dd3a14332dbf5ec88d9a8735877f5ff6471ecf976bea"
+  },
+  "method-modules.js": {
+    "bytes": 24692,
+    "sha256": "2c5865f122ec14c00f6f772ed6604adac07295598a546335e35513dbbf4197de"
+  },
+  "method-modules.css": {
+    "bytes": 22038,
+    "sha256": "890e25efe3cd8f4e56be53a6bdf08e2365411c5d7f6b98a381189662fdf7d228"
+  },
+  "skill-diagrams.js": {
+    "bytes": 6857,
+    "sha256": "928f2efd9464de2429c9e17020adc4c0e8cbcc9c2f82603e8c6f65f15530c20b"
+  },
+  "public/videos/framework/surprise-e353-return.mp4": {
+    "bytes": 2099712,
+    "sha256": "13f6807b8805f5cb63b24f277d57ebceee6e79f66c3f872ed6919f344df1d388"
+  },
+  "public/images/framework-evidence/success-states.jpg": {
+    "bytes": 297181,
+    "sha256": "e3fef29817f8b28252ee590d917b7876f866a86dfb60e34549acac528378a39e"
   }
 }
