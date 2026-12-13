@@ -116,5 +116,40 @@
 @media(max-width:700px){.mm-linked-match{gap:6px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.mm-linked-match .mm-match-row{grid-template-columns:minmax(0,1fr) 25px;gap:2px}.mm-linked-match .mm-match-link span{font-size:8px;overflow-wrap:anywhere}.mm-linked-match .mm-effect-card{padding:5px}.mm-linked-match .mm-effect-card img{height:75px}.mm-linked-match .mm-effect-card strong{font-size:10px}.mm-real-library{padding:6px}.mm-real-library header strong{font-size:10px}.mm-target-image img{height:90px}.mm-target-state figcaption{padding:5px}.mm-target-state strong,.mm-target-state span{font-size:10px}.mm-library-context{gap:4px}.mm-library-context img{height:45px}.mm-library-context figcaption{font-size:8px}}
 @media(max-width:700px){.mm-experience-stage{height:315px}.mm-explore-focus{width:75%;top:0;transform:translate(calc((1 - var(--collect))*16%),calc(var(--collect)*-26px)) scale(calc(1 - var(--collect)*.62))}.mm-state-collection{left:0;top:92px}.mm-state-collection header{margin-left:33%;min-height:25px;font-size:11px}.mm-state-grid{gap:6px}.mm-state-card figcaption{font-size:9px}.mm-action-chips{gap:4px}.mm-action-chips span{padding:4px 8px}.mm-match-row{grid-template-columns:minmax(0,1fr) 35px minmax(0,.65fr)}}
 @media(max-width:700px){.mm-copy>.mm-takeaway{display:block;font-size:11px;min-height:4.35em;margin-top:8px}}
+
+/* Follow the evidence into the written skill before showing its execution. */
+.mm-skill-route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.mm-skill-route>span{border-bottom:2px solid #e3ebec;padding:0 0 7px;font-size:11px;color:#71848b;line-height:1.4}
+.mm-skill-route b{font-size:10px;font-weight:500;margin-right:3px}.mm-skill-route .current{border-color:#008e87;color:#007e79;font-weight:600}.mm-skill-route .done{border-color:#94c9be;color:#486c70}
+.mm-skill-explained{height:345px}
+.mm-skill-scene{position:absolute;inset:0;border:1px solid #d6e5e7;border-radius:8px;background:#f8fbfb;padding:15px 18px;visibility:hidden;opacity:0}
+.mm-skill-scene header>small{display:block;font-size:10px;letter-spacing:.65px;color:#008580;margin-bottom:5px}
+.mm-skill-scene header>strong{display:block;font-size:16px;line-height:1.4}
+.mm-skill-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.mm-skill-pair figure{margin:0;min-width:0}
+.mm-skill-pair figure>div{position:relative;overflow:hidden;border-radius:4px;background:#edf2f2}
+.mm-skill-pair img{height:130px;object-fit:contain}.mm-skill-pair svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#edb33e;stroke-width:5}
+.mm-skill-pair figcaption{font-size:10px;color:#607982;margin-top:4px}
+.mm-skill-evidence-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.mm-skill-evidence-links p{font-size:12px;line-height:1.45;margin:0}.mm-skill-evidence-links b{display:block;color:#008580;font-size:10px;margin-bottom:3px}
+.mm-skill-note{border-top:1px solid #dfe9e8;margin:12px 0 0;padding-top:9px;font-size:11px;line-height:1.5;color:#607982}
+.mm-skill-contrasts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.mm-skill-contrasts>div{border-left:3px solid #15958a;background:#edf6f2;padding:10px 12px}.mm-skill-contrasts>div+div{border-color:#b48975;background:#f7f1ed}
+.mm-skill-contrasts b{font-size:12px}.mm-skill-contrasts p{font-size:12px;line-height:1.5;margin:5px 0 0}
+.mm-skill-abstraction{margin-top:18px}.mm-skill-abstraction small{font-size:9px;letter-spacing:.65px;color:#627e84}
+.mm-skill-abstraction>div{display:flex;gap:10px;align-items:center;margin-top:8px}.mm-skill-abstraction span{background:#fff;border:1px solid #cadddf;border-radius:5px;padding:7px 10px;font-size:12px}.mm-skill-abstraction i{font-size:13px;color:#7b9499;font-style:normal}
+.mm-skill-abstraction p{font-size:12px;line-height:1.5;margin:10px 0 0;color:#476c74}
+.mm-skill-explained .mm-skill-card dl{margin-top:10px}.mm-skill-explained .mm-skill-card dl>div{grid-template-columns:65px 1fr;padding:9px 0;transition:background .2s}.mm-skill-explained .mm-skill-card .writing{background:#e3f3ed}
+.mm-skill-explained .mm-skill-demo{border:0;background:white;padding:0}.mm-skill-explained .mm-skill-demo video{height:285px}
+@media(max-width:700px){
+ .mm-skill-route{gap:5px;margin:10px 0}.mm-skill-route>span{font-size:9px}.mm-skill-route b{display:block;font-size:9px}
+ .mm-skill-explained{height:390px}.mm-skill-scene{padding:12px 10px}.mm-skill-scene header>small{font-size:9px}.mm-skill-scene header>strong{font-size:14px}
+ .mm-skill-pair{gap:7px}.mm-skill-pair img{height:100px}.mm-skill-pair figcaption{font-size:9px}
+ .mm-skill-evidence-links{gap:10px}.mm-skill-evidence-links p{font-size:11px}.mm-skill-note{font-size:10px}
+ .mm-skill-contrasts{gap:7px;margin-top:12px}.mm-skill-contrasts>div{padding:8px}.mm-skill-contrasts b,.mm-skill-contrasts p{font-size:11px}
+ .mm-skill-abstraction{margin-top:14px}.mm-skill-abstraction>div{gap:5px}.mm-skill-abstraction span{font-size:10px;padding:6px;flex:1}.mm-skill-abstraction p{font-size:11px}
+ .mm-skill-explained .mm-skill-card dl>div{grid-template-columns:53px 1fr;gap:6px;padding:9px 0}.mm-skill-explained .mm-skill-card dd{font-size:11px}.mm-skill-explained .mm-skill-card dt{font-size:9px}
+ .mm-skill-explained .mm-skill-demo video{height:240px}
+}
+@media(max-width:360px){.mm-skill-explained{height:445px}}
 .mm-linked-match .mm-match-link span{line-height:1.4}
 @media(max-width:700px){.mm-linked-match .mm-match-link span{display:none}}
