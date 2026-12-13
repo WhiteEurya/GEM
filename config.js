@@ -323,7 +323,7 @@ window.GEM_CONFIG = {
     "heroChartTitle": "Unseen-garment success",
     "heroChartScope": "on seven unseen T-shirts",
     "heroCaption": "RoboGEM project demonstration",
-    "heroDetail": "2 min 4 sec",
+    "heroDetail": "2 min 22 sec",
     "insight": "RoboGEM turns unexpected action effects into reusable manipulation skills, acquired on one T-shirt and transferred to seven unseen garments.",
     "methodTitle": "From unexpected effects to reusable skills",
     "methodIntro": "RoboGEM compares the agent’s stated intention with what physically changed. It retains effects that could resolve recurring failures, then consolidates them into observation-conditioned skills.",
