@@ -486,7 +486,7 @@
   // The opening illustration becomes the real hero mark and title; no duplicate title screen.
   const opening = $('#opening');
   const openingCfg = cfg.opening;
-  const openingDuration = Math.max(4000, Number(openingCfg.duration) || 5236);
+  const openingDuration = Math.max(4000, Number(openingCfg.duration) || 5386);
   // One full swing, then one short, lighter tap (real time, ms).
   const OPENING_HITS = [
     { at: 750, up: 400, swing: 150, back: 150, peak: 42, low: -3, amp: 1 },
