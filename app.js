@@ -486,22 +486,24 @@
   // The opening illustration becomes the real hero mark and title; no duplicate title screen.
   const opening = $('#opening');
   const openingCfg = cfg.opening;
-  const openingDuration = Math.max(4000, Number(openingCfg.duration) || 5386);
+  const openingDuration = Math.max(4000, Number(openingCfg.duration) || 4830);
   // One full swing, then one short, lighter tap (real time, ms).
   const OPENING_HITS = [
     { at: 750, up: 400, swing: 150, back: 150, peak: 42, low: -3, amp: 1 },
     { at: 1150, up: 150, swing: 100, back: 150, peak: 30, low: 6, amp: .55 },
   ];
-  // The gem pops out, pauses only briefly, then glides to the title at the original pace.
-  const STRIKE_REAL = 1150, STRIKE_STORY = 2700, POP_STORY = 4650, POP_RATE = 1.8, HOLD_STORY = 5200, HOLD_RATE = 3.6;
+  // The gem pops out, pauses for 80 ms, then glides to the title.
+  const STRIKE_REAL = 1150, STRIKE_STORY = 2700, POP_STORY = 4650, POP_RATE = 1.8, HOLD_STORY = 5200, HOLD_MS = 80, FLY_STORY = 6650, FLY_RATE = 1.5;
   const POP_REAL = STRIKE_REAL + (POP_STORY - STRIKE_STORY)/POP_RATE;
-  const HOLD_REAL = POP_REAL + (HOLD_STORY - POP_STORY)/HOLD_RATE, OPENING_TOTAL = 8200 - HOLD_STORY + HOLD_REAL;
+  const HOLD_REAL = POP_REAL + HOLD_MS;
+  const FLY_REAL = HOLD_REAL + (FLY_STORY - HOLD_STORY)/FLY_RATE, OPENING_TOTAL = 8200 - FLY_STORY + FLY_REAL;
   // Map real time onto the original 8200 ms storyboard, compressing the striking and gem-emergence segments.
   const storyTime = r => r < 750 ? r*900/750
     : r < STRIKE_REAL ? 900 + (r-750)*(STRIKE_STORY-900)/(STRIKE_REAL-750)
     : r < POP_REAL ? STRIKE_STORY + (r-STRIKE_REAL)*POP_RATE
-    : r < HOLD_REAL ? POP_STORY + (r-POP_REAL)*HOLD_RATE
-    : r - HOLD_REAL + HOLD_STORY;
+    : r < HOLD_REAL ? POP_STORY + (r-POP_REAL)*(HOLD_STORY-POP_STORY)/HOLD_MS
+    : r < FLY_REAL ? HOLD_STORY + (r-HOLD_REAL)*FLY_RATE
+    : r - FLY_REAL + FLY_STORY;
   const openingScene = $('#gem-mining-scene');
   const openingToggle = $('#opening-toggle');
   const openingReplay = $('#intro-replay');
