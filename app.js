@@ -606,15 +606,16 @@
     openingNodes.backdrop.style.opacity=String(1-easeInOut(progress(t,5550,6550)));
     if (openingGeometry) {
       const {x,y,width,target}=openingGeometry;
-      const travel=Math.pow(progress(t,5200,6120),2);
+      // Accelerate for 80% of the flight, then brake quickly to a stop.
+      const fp=progress(t,5200,6230), fa=.8, travel=fp<fa ? fp*fp/fa : 1-(1-fp)*(1-fp)/(1-fa);
       const size=mix(width,target.width,travel);
       const left=mix(x,target.left,travel);
       const top=mix(y,target.top,travel)-Math.sin(travel*Math.PI)*Math.min(45,innerHeight*.06);
       openingFlight.style.width=`${size}px`;
       openingFlight.style.transform=`translate3d(${left}px,${top}px,0)`;
-      openingFlight.style.opacity=String(t>=5200 && t<6120 ? 1 : 0);
+      openingFlight.style.opacity=String(t>=5200 && t<6230 ? 1 : 0);
     }
-    openingNodes.heroGem.style.opacity=String(t>=6120 ? 1 : 0);
+    openingNodes.heroGem.style.opacity=String(t>=6230 ? 1 : 0);
     openingNodes.letters.forEach((node,i) => {
       const reveal=easeOut(progress(t,6600+i*90,7050+i*90));
       node.style.opacity=String(reveal); node.style.transform=`translateX(${(1-reveal)*-12}px)`;
