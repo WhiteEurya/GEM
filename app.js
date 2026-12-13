@@ -486,8 +486,16 @@
   // The opening illustration becomes the real hero mark and title; no duplicate title screen.
   const opening = $('#opening');
   const openingCfg = cfg.opening;
-  const openingDuration = Math.max(4000, Number(openingCfg.duration) || 7075);
-  const STRIKE_END = 3000, STRIKE_RATE = 1.6, OPENING_TOTAL = 8200 - STRIKE_END + STRIKE_END / STRIKE_RATE;
+  const openingDuration = Math.max(4000, Number(openingCfg.duration) || 7050);
+  // One full swing, then two short, lighter taps (real time, ms).
+  const OPENING_HITS = [
+    { at: 750, up: 400, swing: 150, back: 150, peak: 42, low: -3, amp: 1 },
+    { at: 1150, up: 150, swing: 100, back: 150, peak: 30, low: 6, amp: .55 },
+    { at: 1550, up: 150, swing: 100, back: 150, peak: 30, low: 6, amp: .55 },
+  ];
+  const STRIKE_REAL = 1550, STRIKE_STORY = 2700, OPENING_TOTAL = 8200 - STRIKE_STORY + STRIKE_REAL;
+  // Map real time onto the original 8200 ms storyboard, compressing the striking segment.
+  const storyTime = r => r < 750 ? r*900/750 : r < STRIKE_REAL ? 900 + (r-750)*(STRIKE_STORY-900)/(STRIKE_REAL-750) : r - STRIKE_REAL + STRIKE_STORY;
   const openingScene = $('#gem-mining-scene');
   const openingToggle = $('#opening-toggle');
   const openingReplay = $('#intro-replay');
@@ -544,7 +552,7 @@
   }
   function renderOpening() {
     const raw = openingElapsed/openingDuration*OPENING_TOTAL;
-    const t = raw < STRIKE_END/STRIKE_RATE ? raw*STRIKE_RATE : raw - STRIKE_END/STRIKE_RATE + STRIKE_END;
+    const t = storyTime(raw);
     opening.dataset.elapsed = String(Math.round(openingElapsed));
     const phase = t<1700 ? 0 : t<4100 ? 1 : t<5450 ? 2 : 3;
     if (phase !== openingPhase) {
@@ -563,20 +571,20 @@
       node.style.strokeDasharray = '250'; node.style.strokeDashoffset = String(250*(1-progress(t,850+i*360,1400+i*400)));
     });
     let angle = 18, impact = 0;
-    for (const hit of [900,1800,2700]) {
-      const d=t-hit;
-      if (d>=-650 && d<-180) angle=mix(18,42,easeInOut((d+650)/470));
-      else if (d>=-180 && d<0) angle=mix(42,-3,Math.pow((d+180)/180,2));
-      else if (d>=0 && d<250) angle=mix(-3,18,easeOut(d/250));
-      if (d>=0 && d<230) impact=Math.max(impact,1-d/230);
+    for (const hit of OPENING_HITS) {
+      const d=raw-hit.at, start=-(hit.up+hit.swing);
+      if (d>=start && d<-hit.swing) angle=mix(18,hit.peak,easeInOut((d-start)/hit.up));
+      else if (d>=-hit.swing && d<0) angle=mix(hit.peak,hit.low,Math.pow((d+hit.swing)/hit.swing,2));
+      else if (d>=0 && d<hit.back) angle=mix(hit.low,18,easeOut(d/hit.back));
+      if (d>=0 && d<200) impact=Math.max(impact,hit.amp*(1-d/200));
     }
     const toolExit=easeInOut(progress(t,2900,3400));
     openingNodes.pick.setAttribute('transform',`translate(${toolExit*55} ${-toolExit*55}) rotate(${angle+toolExit*20} 574 155)`);
     openingNodes.pick.style.opacity=String(1-toolExit); openingNodes.impact.style.opacity=String(impact);
     openingChips.forEach((chip,i) => {
-      const hit=[900,1800,2700][Math.floor(i/6)], flight=progress(t,hit,hit+740), direction=(i%6-2.5)*32;
-      chip.setAttribute('transform',`translate(${452+direction*flight} ${123-85*Math.sin(flight*Math.PI)+flight*54}) rotate(${flight*(i%2?-190:190)})`);
-      chip.style.opacity=String(t>=hit && flight<1 ? (1-flight)*.95 : 0);
+      const {at:hit,amp}=OPENING_HITS[Math.floor(i/6)], flight=progress(raw,hit,hit+600), direction=(i%6-2.5)*32*amp;
+      chip.setAttribute('transform',`translate(${452+direction*flight} ${123-85*amp*Math.sin(flight*Math.PI)+flight*54}) rotate(${flight*(i%2?-190:190)})`);
+      chip.style.opacity=String(raw>=hit && flight<1 ? (1-flight)*.95 : 0);
     });
     // One gemstone springs out, then settles at the exact origin of the title flight.
     const pop=progress(t,3150,4200), settle=easeInOut(progress(t,4200,4650));
