@@ -436,7 +436,7 @@ window.GEM_CONFIG = {
   "opening": {
     "enabled": true,
     "autoplay": true,
-    "duration": 4830,
+    "duration": 4750,
     "phases": [
       "Mining experience",
       "Uncovering unexpected effects",
