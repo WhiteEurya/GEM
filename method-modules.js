@@ -19,12 +19,12 @@
   };
   const outputBox=i=>`<div class="mm-record"><header><strong>Intent → outcome</strong></header><div><label>INTENT</label><p class="mm-intent-output"></p></div><div><label>OUTCOME</label><p class="mm-outcome-output"></p></div></div>`;
   const matchRow=useful=>`<div class="mm-match-row ${useful?'useful':'irrelevant'}"><div class="mm-effect-card"><small>OBSERVED EFFECT${useful?' · E353':''}</small><div class="mm-observed-image"><img src="${useful?mediaDir+'after.jpg':'public/images/surprise-random-action.webp'}" alt="${useful?'E353: the image-left region is newly exposed':'Hem pull changes the garment pose'}">${useful?'<svg viewBox="0 0 1200 675" aria-hidden="true"><ellipse cx="585" cy="320" rx="95" ry="65"/></svg>':''}</div><strong>${useful?'Hidden region becomes exposed':'Garment rotates; fold remains'}</strong><b class="mm-match-verdict">${useful?'✓ Keep candidate':'× Discard'}</b></div><div class="mm-match-link"><svg viewBox="0 0 100 45" aria-hidden="true"><path d="M3 23 H94" pathLength="1"/><circle r="4" cy="23" cx="3"/></svg><span>${useful?'Relevant to this failure':'Does not release the fold'}</span></div></div>`;
-  // Defense slides 24–25 and Appendix C.1; the layer drawings illustrate the structural rule.
-  const layerComparison=useful=>`<svg class="mm-layer-sketch ${useful?'across':'along'}" viewBox="0 0 320 190" role="img" aria-label="${useful?'Pulling the upper layer across the fold exposes cloth below':'Pulling along the fold leaves the layers overlapping'}">
-    <g class="mm-layer-whole"><rect x="65" y="48" width="145" height="112" rx="9" class="mm-lower-cloth"/><g class="mm-layer-top"><rect x="65" y="48" width="170" height="112" rx="9" class="mm-upper-cloth"/><path d="M85 58V150" class="mm-fold-line"/><circle cx="207" cy="102" r="7" class="mm-layer-grasp"/></g></g>
-    <path class="mm-direction-arrow" pathLength="1" d="${useful?'M211 102H289m-11-9 11 9-11 9':'M250 105V28m-9 11 9-11 9 11'}"/>
-    <g class="mm-layer-result"><circle cx="${useful?91:143}" cy="102" r="23"/><path d="${useful?'M79 102l8 8 16-17':'M135 94l16 16m0-16-16 16'}"/></g>
-  </svg>`;
+  // Reuse the photographed examples in the paper figure; reveal their actual after states.
+  const garmentComparison=useful=>{
+    const source=`public/images/surprise-${useful?'useful':'random'}-action.webp`;
+    const crops=useful?['35 150 530 445','735 25 520 465']:['45 175 440 425','760 25 500 455'];
+    return `<div class="mm-real-cloth ${useful?'useful':'ineffective'}">${crops.map((crop,j)=>`<svg class="mm-cloth-${j?'after':'before'}" viewBox="${crop}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${useful?'Sleeve-side pull':'Hem pull'}: ${j?'recorded after state':'before state with action arrow'}"><svg x="${crop.split(' ')[0]}" y="${crop.split(' ')[1]}" width="${crop.split(' ')[2]}" height="${crop.split(' ')[3]}" viewBox="${crop}" overflow="hidden"><image href="${source}" width="1365" height="648"/>${useful&&!j?'<rect x="35" y="150" width="405" height="55" fill="#edfbf5"/>':''}</svg></svg>`).join('')}<span class="mm-cloth-phase">Before · action</span></div>`;
+  };
   const skillSequence=()=>`<div class="mm-skill-route" aria-label="Skill consolidation stages">${['See the effect','Find the rule','Build the skill','Apply'].map((label,i)=>`<span><b>0${i+1}</b> ${label}</span>`).join('')}</div>
     <div class="mm-skill-stage mm-skill-explained mm-skill-visual">
       <section class="mm-skill-scene mm-skill-review" data-skill-scene="0" aria-label="Extract the useful effect">
@@ -34,7 +34,7 @@
       </section>
       <section class="mm-skill-scene mm-skill-compare" data-skill-scene="1" aria-label="Compare pull directions relative to the fold">
         <header><strong>The <em>pull direction</em> matters.</strong></header>
-        <div class="mm-layer-comparison"><figure>${layerComparison(false)}<figcaption>Along the fold<span>Cloth stays trapped</span></figcaption></figure><figure>${layerComparison(true)}<figcaption>Across the fold<span>Hidden cloth emerges</span></figcaption></figure></div>
+        <div class="mm-layer-comparison mm-garment-comparison"><figure>${garmentComparison(false)}<figcaption>Hem pull<span>Rotates; fold remains</span></figcaption></figure><figure>${garmentComparison(true)}<figcaption>Sleeve-side pull<span>The body opens</span></figcaption></figure></div>
         <p class="mm-structure-key"><b>Fold edge</b><span>+</span><b>Accessible layer</b><span>+</span><b>Pull direction</b></p>
       </section>
       <section class="mm-skill-scene mm-skill-assemble" data-skill-scene="2" aria-label="Assemble the structural rule into a skill">
@@ -47,7 +47,7 @@
         <header><strong>Apply the <em>same rule.</em></strong></header><video playsinline muted preload="auto" data-offset="24000" data-end="29000" poster="public/images/framework-evidence/opposite-side-unfolding.jpg" src="public/videos/framework/opposite-side-unfolding.mp4" aria-label="Opposite-side unfolding execution example"></video>
       </section>
     </div>
-    <details class="mm-skill-details"><summary>Read the full rule</summary><p><b>When:</b> Cloth is trapped underneath, with a visible fold edge and no free flap edge. <b>Act:</b> Grasp a single layer on the opposite side; pull away, perpendicular to the fold, to slide the top layer off. <b>Target / stop:</b> Stop when the hidden region emerges. If the garment only slides, reassess the grasp and direction.</p><p>The coding agent compares related attempts and merges cases with the same manipulation principle, retaining their conditions, evidence and limits. Opposite-side pulls exposed hidden cloth; pulls along the fold left it trapped. The layer animation illustrates this contrast; E353 supplies the recorded effect example.</p></details>`;
+    <details class="mm-skill-details"><summary>Read the full rule</summary><p><b>When:</b> Cloth is trapped underneath, with a visible fold edge and no free flap edge. <b>Act:</b> Grasp a single layer on the opposite side; pull away, perpendicular to the fold, to slide the top layer off. <b>Target / stop:</b> Stop when the hidden region emerges. If the garment only slides, reassess the grasp and direction.</p><p>The coding agent compares related attempts and merges cases with the same manipulation principle, retaining their conditions, evidence and limits. Opposite-side pulls exposed hidden cloth; pulls along the fold left it trapped. The photographed hem-pull and sleeve-pull examples come from the paper figure and show different initial configurations. E353 supplies the preceding recorded effect example.</p></details>`;
   const operation=i=>{
     if(i===0)return `<div class="mm-experience-stage"><div class="mm-explore-focus"><div class="mm-op-stack"><img class="shown" src="${mediaDir}explore-R0059-before.jpg" alt="Observation with three candidate actions"><svg class="mm-candidate-arrows" viewBox="0 0 1280 720">${candidates.map(candidate=>`<g data-rank="${candidate.rank}"><path d="M${candidate.a[0]} ${candidate.a[1]} L${candidate.b[0]} ${candidate.b[1]}"/><circle cx="${candidate.a[0]}" cy="${candidate.a[1]}" r="16"/><text x="${candidate.a[0]}" y="${candidate.a[1]+6}">${candidate.rank}</text></g>`).join('')}</svg></div><div class="mm-action-chips">${candidates.map(candidate=>`<span data-rank="${candidate.rank}">${candidate.rank} · ${candidate.score}</span>`).join('')}</div><p class="mm-selection-note">Three candidate actions</p></div><div class="mm-state-collection"><header>Interaction history <span>Successful and failed states</span></header><div class="mm-state-grid">${[false,true,false,true,false,true].map((success,state)=>`<figure class="mm-state-card ${success?'success':'failure'}">${success?`<svg preserveAspectRatio="xMidYMid slice" viewBox="1837 ${[0,0,0,165,0,495][state]} 211 160" role="img" aria-label="Successful source-garment state"><image href="${mediaDir}success-states.jpg" width="2048" height="824"/></svg>`:`<img src="${mediaDir}failure${3+state/2}.jpg" alt="Difficult source-garment state">`}<figcaption>${success?'✓ Success':'× Failure'}</figcaption></figure>`).join('')}</div></div></div>`;
     if(i===2)return `<div class="mm-surprise-example"><div class="mm-op-stack"><img class="shown" data-scene="before" src="${mediaDir}before.jpg" alt="E353 before observation"><video class="mm-execution" data-scene="action" data-offset="650" data-end="6500" playsinline muted preload="auto" src="public/videos/framework/surprise-e353-return.mp4" aria-label="Recorded E353 execution"></video><img data-scene="after" src="${mediaDir}after.jpg" alt="E353 after observation with the image-left region exposed"><svg class="mm-effect-highlight" viewBox="0 0 1200 675" aria-label="Newly exposed image-left sleeve-like region"><ellipse pathLength="1" cx="585" cy="320" rx="95" ry="65"/></svg><span class="mm-op-label">E353 · before observation</span></div><div class="mm-image-key"><span>Before</span><span>Recorded action</span><span>Observed outcome</span></div></div>`;
@@ -163,11 +163,13 @@
         panel.querySelector('.mm-effect-pair figure:last-child').style.opacity=String(.18+.82*reveal);
         const effectCircle=panel.querySelector('.mm-effect-pair ellipse');effectCircle.style.strokeDasharray='1';effectCircle.style.strokeDashoffset=String(1-clamp((t-1900)/1100));
         panel.querySelector('.mm-extracted-effect').style.opacity=String(extract);panel.querySelector('.mm-extracted-effect').style.transform=`translateY(${18*(1-extract)}px)`;
-        const pull=clamp((t-6700)/2600),smooth=pull*pull*(3-2*pull);
-        panel.querySelector('.across .mm-layer-top').setAttribute('transform',`translate(${65*smooth} 0)`);
-        panel.querySelector('.along .mm-layer-whole').setAttribute('transform',`translate(0 ${-20*smooth})`);
-        panel.querySelectorAll('.mm-direction-arrow').forEach(arrow=>{arrow.style.strokeDasharray='1';arrow.style.strokeDashoffset=String(1-clamp((t-6300)/800));});
-        panel.querySelectorAll('.mm-layer-result').forEach(result=>result.style.opacity=String(clamp((t-9000)/600)));
+        const outcome=clamp((t-8000)/1000),wipe=outcome*outcome*(3-2*outcome);
+        panel.querySelectorAll('.mm-real-cloth').forEach(frame=>{
+          frame.querySelector('.mm-cloth-after').style.clipPath=`inset(0 ${100*(1-wipe)}% 0 0)`;
+          frame.querySelector('.mm-cloth-before').style.opacity=String(1-wipe);
+          frame.querySelector('.mm-cloth-phase').textContent=outcome===0?'Before · action':outcome===1?'After · observed outcome':'Action → outcome';
+          frame.classList.toggle('revealed',outcome===1);
+        });
         panel.querySelectorAll('.mm-structure-key b').forEach((token,j)=>{const p=clamp((t-9400-j*400)/500);token.style.opacity=String(p);token.style.transform=`translateY(${10*(1-p)}px)`;});
         panel.querySelectorAll('.mm-rule-row').forEach((row,j)=>{
           const arrive=clamp((t-12400-j*1900)/550),compile=clamp((t-13400-j*1900)/650);
