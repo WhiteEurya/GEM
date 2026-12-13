@@ -486,16 +486,19 @@
   // The opening illustration becomes the real hero mark and title; no duplicate title screen.
   const opening = $('#opening');
   const openingCfg = cfg.opening;
-  const openingDuration = Math.max(4000, Number(openingCfg.duration) || 7050);
-  // One full swing, then two short, lighter taps (real time, ms).
+  const openingDuration = Math.max(4000, Number(openingCfg.duration) || 5713);
+  // One full swing, then one short, lighter tap (real time, ms).
   const OPENING_HITS = [
     { at: 750, up: 400, swing: 150, back: 150, peak: 42, low: -3, amp: 1 },
     { at: 1150, up: 150, swing: 100, back: 150, peak: 30, low: 6, amp: .55 },
-    { at: 1550, up: 150, swing: 100, back: 150, peak: 30, low: 6, amp: .55 },
   ];
-  const STRIKE_REAL = 1550, STRIKE_STORY = 2700, OPENING_TOTAL = 8200 - STRIKE_STORY + STRIKE_REAL;
-  // Map real time onto the original 8200 ms storyboard, compressing the striking segment.
-  const storyTime = r => r < 750 ? r*900/750 : r < STRIKE_REAL ? 900 + (r-750)*(STRIKE_STORY-900)/(STRIKE_REAL-750) : r - STRIKE_REAL + STRIKE_STORY;
+  const STRIKE_REAL = 1150, STRIKE_STORY = 2700, GEM_STORY = 5200, GEM_RATE = 1.6;
+  const GEM_REAL = STRIKE_REAL + (GEM_STORY - STRIKE_STORY)/GEM_RATE, OPENING_TOTAL = 8200 - GEM_STORY + GEM_REAL;
+  // Map real time onto the original 8200 ms storyboard, compressing the striking and gem-emergence segments.
+  const storyTime = r => r < 750 ? r*900/750
+    : r < STRIKE_REAL ? 900 + (r-750)*(STRIKE_STORY-900)/(STRIKE_REAL-750)
+    : r < GEM_REAL ? STRIKE_STORY + (r-STRIKE_REAL)*GEM_RATE
+    : r - GEM_REAL + GEM_STORY;
   const openingScene = $('#gem-mining-scene');
   const openingToggle = $('#opening-toggle');
   const openingReplay = $('#intro-replay');
@@ -582,7 +585,7 @@
     openingNodes.pick.setAttribute('transform',`translate(${toolExit*55} ${-toolExit*55}) rotate(${angle+toolExit*20} 574 155)`);
     openingNodes.pick.style.opacity=String(1-toolExit); openingNodes.impact.style.opacity=String(impact);
     openingChips.forEach((chip,i) => {
-      const {at:hit,amp}=OPENING_HITS[Math.floor(i/6)], flight=progress(raw,hit,hit+600), direction=(i%6-2.5)*32*amp;
+      const {at:hit,amp}=OPENING_HITS[Math.min(OPENING_HITS.length-1, Math.floor(i/9))], flight=progress(raw,hit,hit+600), direction=(i%6-2.5)*32*amp;
       chip.setAttribute('transform',`translate(${452+direction*flight} ${123-85*amp*Math.sin(flight*Math.PI)+flight*54}) rotate(${flight*(i%2?-190:190)})`);
       chip.style.opacity=String(raw>=hit && flight<1 ? (1-flight)*.95 : 0);
     });
