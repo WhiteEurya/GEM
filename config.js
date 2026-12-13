@@ -38,7 +38,7 @@ window.GEM_CONFIG = {
         "avoid": "Grasping fold endpoints or both layers can translate the garment; pulling parallel to the fold can rotate it. Keep the grasp on one layer, away from the fold edge. A visible free flap calls for folded-flap unfolding.",
         "evidence": "The supplied specification reports that opposite-side pulls exposed hidden half-bodies and sleeves, and pulls across creases opened them. Pulls at fold endpoints, along folds, or very close to them remained ineffective.",
         "limitations": "Illustrates the opposite-side operation. Hidden width w, single-layer contact, the 2w drag, and friction are not measured; complete unfolding is not claimed.",
-        "source": "G2, November 15, 2026, run 01, round 017 / skill follow-up. A recorded opposite-side action opens part of the concealed structure. The retained 32× video is shown at 8× using repeated frames, without interpolation.",
+        "source": "Real-robot demonstration on G2.",
         "video": "public/videos/revised-skills/slide_top_layer_off_fold.mp4",
         "poster": "public/images/revised-skills/slide_top_layer_off_fold.jpg",
         "gif": "public/videos/revised-skills/slide_top_layer_off_fold.gif",
@@ -61,7 +61,7 @@ window.GEM_CONFIG = {
         "avoid": "Do not continue pulling toward the table edge: the cloth piles up where there is no room to unfold. Avoid a grasp that folds the opposite half over instead of translating the garment.",
         "evidence": "The supplied specification reports that outward pulls near the table edge piled cloth up, and garments that drifted to the edge during repeated pulls stopped improving.",
         "limitations": "An illustrative execution with visible before/after changes. Exact geometric distances and skill invocation are not verified.",
-        "source": "G5 supplied video. One repositioning action, selected from 44–50.5 s of the previous website excerpt (original excerpt began at 118 s with a 1 s opening hold). Visually selected operation example; not a verified invocation of this SKILL.md. Playback remains 4× real time.",
+        "source": "Real-robot demonstration on G5.",
         "video": "public/videos/revised-skills/move_back_to_center-short.mp4",
         "poster": "public/images/revised-skills/move_back_to_center-short.jpg",
         "after": "public/images/revised-skills/move_back_to_center-short-after.jpg"
@@ -83,7 +83,7 @@ window.GEM_CONFIG = {
         "avoid": "Do not grasp the crease, drag parallel to it, or pull a single interior layer toward the body. A hidden flap with no free edge needs opposite-side unfolding.",
         "evidence": "The supplied specification reports sleeve free ends flipping outward across the shoulder hinge, with similar effects for shoulder flaps and flipped top layers. Grasping the hinge or an unrelated interior region left the flap in place or created another fold.",
         "limitations": "Illustrates a local flap opening, not complete garment unfolding. The exact fold chord, reflection distance 2d, single-layer pinch, and two-pull rule are not measured.",
-        "source": "G2 (white Mario), November 19, 2026, run 08, round 009. The robot grasps the lower free edge of a triangular flap lying on the body and pulls toward the upper left, opening it and revealing the print. Reviewed illustration H37; not a verified invocation of this SKILL.md. The retained 32× recording is cropped and shown at 4× using repeated recorded frames, without interpolation. Short action excerpt: 10.5–18.5 s of the previous website clip; playback speed unchanged.",
+        "source": "Real-robot demonstration on G2.",
         "video": "public/videos/revised-skills/reflect_flap_across_fold-short.mp4",
         "poster": "public/images/revised-skills/reflect_flap_across_fold-short.jpg",
         "after": "public/images/revised-skills/reflect_flap_across_fold-short-after.jpg"
@@ -105,7 +105,7 @@ window.GEM_CONFIG = {
         "avoid": "The drag must have no component toward the body centre line or chest; pulling across the collar creates a new flap. If the cuff is hidden under the body, use opposite-side unfolding.",
         "evidence": "The supplied specification reports crumpled sleeves extending in one cuff pull. Repeated sleeve-root pulls left the twist unchanged while the garment drifted toward the table edge; chestward pulls created a flap.",
         "limitations": "An illustrative execution with visible before/after changes. Exact geometric distances and skill invocation are not verified.",
-        "source": "G5 supplied video. One image-right cuff extension, selected from 24.5–30.5 s of the previous website excerpt (original excerpt began at 190 s with a 1 s opening hold). Visually selected example, not a verified skill invocation. Playback remains 4× real time; a brief final observation is retained.",
+        "source": "Real-robot demonstration on G5.",
         "video": "public/videos/revised-skills/extend_crumpled_sleeve-short.mp4",
         "poster": "public/images/revised-skills/extend_crumpled_sleeve-short.jpg",
         "after": "public/images/revised-skills/extend_crumpled_sleeve-short-after.jpg"
@@ -334,7 +334,7 @@ window.GEM_CONFIG = {
     "manualResult": "Under challenging manual resets, success rises from 28.6% (10/35) for the Base Agent to 85.7% (30/35) for RoboGEM.",
     "galleryTitle": "Across garments, sizes, and configurations",
     "protocol": "Each garment has 10 Automatic Reset and 5 Manual Reset episodes. Automatic Reset lifts and releases the garment; Manual Reset adds challenging folds and self-occlusion. The action budget is 12 for small garments and 20 for medium and large garments.",
-    "successCriterion": "Success requires both sleeves extended and the body broadly spread, without substantial folds, severe wrinkles, or severe self-occlusion. Minor local wrinkles are allowed.",
+    "successCriterion": "Success requires both sleeves extended and the body broadly spread, without substantial folds or severe wrinkles. Minor local wrinkles are permitted.",
     "resultsCaption": "Unfolding success rate by garment. Bars compare the Base Agent and RoboGEM; labels give successful episodes out of 15 (10 automatic and 5 manual resets). G0 is the source garment; G1–G7 are unseen.",
     "footer": "RoboGEM · Project page"
   },

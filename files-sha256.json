@@ -8,16 +8,16 @@
     "sha256": "c9bb484dfec9694cf6209a36d6517ea179bf9302f52df5bc2a4ff47f9de49a10"
   },
   "config.js": {
-    "bytes": 30939,
-    "sha256": "6decab3dfe88b79643fa7eb76f91d03c3afaef0298cd0fc69200318b7420f62f"
+    "bytes": 29778,
+    "sha256": "71358e6919a331bfc6500679a1b651806e07595be30386285e2e61c058845a93"
   },
   "index.html": {
     "bytes": 2500080,
     "sha256": "c19b4d5542ec6319df156cc2520481831caf4f1d70ac8fd200895a8780b6d2e4"
   },
   "media-manifest.json": {
-    "bytes": 6827,
-    "sha256": "2b5fa2cd18075d7bdd6eb9dab3482aec2dc34f040ed645d30fab56ddd390d50e"
+    "bytes": 6765,
+    "sha256": "e2fd0dc7e7be748710a8beb788010ff8a743861e28c6688e71cad48e242c0563"
   },
   "public/favicon.svg": {
     "bytes": 1050,
@@ -259,21 +259,17 @@
     "bytes": 10976,
     "sha256": "718e8317de818395e44dcb6a26a4a984c441c44999cd3d170958d7cb400851d4"
   },
-  "public/videos/revision-manifest.json": {
-    "bytes": 3023,
-    "sha256": "c28ddcf204ea2ff3fad52f02aa76a93685fa3ca400f7fd83a29dd78ee550e98c"
-  },
   "public/images/revised-skills/reflect_flap_across_fold-after.jpg": {
     "bytes": 37248,
     "sha256": "a36e2da1cb063d6ec7147fcf14441ccfddbbc06051623c7f13e950492a82f583"
   },
   "public/papers/RoboGEM.pdf": {
-    "bytes": 17345201,
-    "sha256": "7696f58b3ce41707b77546633088064284b85c4d096fcfbc5c5a6441c256c3b5"
+    "bytes": 17345475,
+    "sha256": "27b897f1b264d286fc59b8e48f3cc3d4b23f354c9a07eab8248c8cdaab1d1689"
   },
   "method-modules.js": {
-    "bytes": 32321,
-    "sha256": "2d051f31c11ff599dd168ab08ff789b315c77eab0421b6ce29afd1bfc97a9170"
+    "bytes": 32014,
+    "sha256": "7b96523dc43212196db375933a41a33fd7522d659e5d833e36f13415a760b1fd"
   },
   "method-modules.css": {
     "bytes": 32108,
@@ -290,9 +286,5 @@
   "public/images/framework-evidence/success-states.jpg": {
     "bytes": 297181,
     "sha256": "e3fef29817f8b28252ee590d917b7876f866a86dfb60e34549acac528378a39e"
-  },
-  "method-story.html": {
-    "bytes": 10125,
-    "sha256": "a798fec60dd216f81b06e8dcbfa9f0b7b67711c35cc9aa87bd5de477bc7263eb"
   }
 }

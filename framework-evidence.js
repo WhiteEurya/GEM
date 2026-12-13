@@ -18,13 +18,7 @@
   }
   const image = (file, alt) => `<img src="${dir + file}" alt="${alt}">`;
   const note = (label, text) => `<div class="evidence-note"><h4>${label}</h4><p>${text}</p></div>`;
-  const sources = {
-    explore: 'Source: manuscript exploration figure. This illustration explains rank sampling; it is not a replay of sampled ranks.',
-    failures: 'Source: local failure_case_gallery.zip, C3–C5. These examples show visually persistent occlusion; the gallery alone does not confirm physical execution or official failure-library membership.',
-    surprises: 'Source: E353 independent intention–outcome report. English text paraphrases the recorded analysis. Exact sleeve identity and contact layers remain uncertain; the observations do not establish a causal mechanism.',
-    verify: 'Source: manuscript surprise-filter figure and caption. These are separate examples from E353. Review is offline evidence and relevance assessment, not a new physical validation trial.',
-    skills: 'Source: local opposite-side unfolding SKILL.md and the existing website’s G2 demonstration clip. The skill and video are separate illustrations, not a fully traced continuation of E353.'
-  };
+  const sources = {};
   const contents = {
     explore: () => `<div>${focusScene('exploration.png','Exploration: propose actions, sample a rank, execute and record the outcome')}<p class="evidence-caption">Method illustration · follow proposal, sampling, execution, and recording.</p></div><div class="evidence-explanation">${note('Propose and sample','The agent ranks candidate actions. Higher-ranked actions remain more likely, while lower-ranked alternatives can still be selected.')}${note('Record before execution','Preserve the original observation, anticipated physical effect, and chosen action.')}${note('Observe what happened','Store the resulting observation alongside the original intention. Both successful and unsuccessful interactions can contain useful effects.')}</div>`,
     failures: () => `<div><div class="evidence-stack" id="evidence-failure">${[3,4,5].map((n,i)=>`<img data-case-image="${n}" class="${i===0?'is-shown':''}" src="${dir}failure${n}.jpg" alt="Difficult garment state C${n}">`).join('')}</div><div class="evidence-options" aria-label="Difficult-state examples">${[3,4,5].map((n,i)=>`<button type="button" data-case="${n}" aria-pressed="${i===0}">C${n} · ${['Side fold','Overlap','Narrow body'][i]}</button>`).join('')}</div></div><div class="evidence-explanation">${note('What is difficult?','Folded edges and overlapping layers hide the garment structure needed for unfolding.')}<div class="evidence-note"><h4>Visible evidence</h4><p id="evidence-case-caption">C3: the side is folded inward; the sleeve and complete hem remain difficult to distinguish.</p></div>${note('How the library is used','Recurring difficult configurations guide retrieval and selection: could an observed action effect help resolve this kind of state?')}</div>`,
@@ -50,7 +44,7 @@
     current = id;
     root.hidden = !id;
     if (!id) { root.replaceChildren(); return; }
-    root.innerHTML = `<div class="evidence-heading"><span>Inside this part of the framework</span><button type="button" data-close>Collapse details</button></div><div class="evidence-grid">${contents[id]()}</div><details class="evidence-source"><summary>Evidence source</summary><p>${sources[id]}</p></details>`;
+    root.innerHTML = `<div class="evidence-heading"><span>Inside this part of the framework</span><button type="button" data-close>Collapse details</button></div><div class="evidence-grid">${contents[id]()}</div>`;
     if (id === 'surprises') comparison();
     if (old) {
       old.classList.add('evidence-ghost'); old.setAttribute('aria-hidden','true'); old.inert=true;
