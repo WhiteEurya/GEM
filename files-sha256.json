@@ -272,12 +272,12 @@
     "sha256": "7983804f00992b085341dd3a14332dbf5ec88d9a8735877f5ff6471ecf976bea"
   },
   "method-modules.js": {
-    "bytes": 24692,
-    "sha256": "2c5865f122ec14c00f6f772ed6604adac07295598a546335e35513dbbf4197de"
+    "bytes": 25680,
+    "sha256": "f5902b0bd24bd51a264545ce14cd5c1169e10adcf528dbdd9dd09fd8a22012f8"
   },
   "method-modules.css": {
-    "bytes": 22038,
-    "sha256": "890e25efe3cd8f4e56be53a6bdf08e2365411c5d7f6b98a381189662fdf7d228"
+    "bytes": 24837,
+    "sha256": "67942d584fc303a9e9c016dbc3539a4dd0894aee269763bc31bc0950b8a3526d"
   },
   "skill-diagrams.js": {
     "bytes": 6857,
