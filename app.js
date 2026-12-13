@@ -80,12 +80,17 @@
   $('#authors').classList.toggle('is-pending', cfg.paper.authorsPending);
   cfg.paper.authors.forEach((author, index) => {
     if (index) $('#authors').append(document.createTextNode(', '));
+    const entry = element('span', 'author-entry');
     const name = element(author.url ? 'a' : 'span', '', author.name);
     if (author.url) name.href = author.url;
-    $('#authors').append(name);
-    if (author.affiliation) $('#authors').append(element('sup', '', author.affiliation));
+    entry.append(name);
+    if (author.affiliation) entry.append(element('sup', '', author.affiliation));
+    $('#authors').append(entry);
   });
-  $('#affiliations').textContent = cfg.paper.affiliations.join(' · ');
+  cfg.paper.affiliations.forEach((affiliation, index) => {
+    if (index) $('#affiliations').append(document.createTextNode(' · '));
+    $('#affiliations').append(element('span', 'affiliation-entry', affiliation));
+  });
   $('#affiliations').after(element('p', 'author-notes', '* Equal contribution · † Corresponding author'));
 
 

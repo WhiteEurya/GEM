@@ -334,7 +334,7 @@ window.GEM_CONFIG = {
     "manualResult": "Under challenging manual resets, success rises from 28.6% (10/35) for the Base Agent to 85.7% (30/35) for RoboGEM.",
     "galleryTitle": "Across garments, sizes, and configurations",
     "protocol": "Each garment has 10 Automatic Reset and 5 Manual Reset episodes. Automatic Reset lifts and releases the garment; Manual Reset adds challenging folds and self-occlusion. The action budget is 12 for small garments and 20 for medium and large garments.",
-    "successCriterion": "Success requires both sleeves extended and the body broadly spread, without substantial folds or severe self-occlusion. Minor wrinkles are allowed.",
+    "successCriterion": "Success requires both sleeves extended and the body broadly spread, without substantial folds, severe wrinkles, or severe self-occlusion. Minor local wrinkles are allowed.",
     "resultsCaption": "Unfolding success rate by garment. Bars compare the Base Agent and RoboGEM; labels give successful episodes out of 15 (10 automatic and 5 manual resets). G0 is the source garment; G1–G7 are unseen.",
     "footer": "RoboGEM · Project page"
   },
