@@ -606,16 +606,17 @@
     openingNodes.backdrop.style.opacity=String(1-easeInOut(progress(t,5200,6230)));
     if (openingGeometry) {
       const {x,y,width,target}=openingGeometry;
-      // Accelerate for 80% of the flight, then brake quickly to a stop.
-      const fp=progress(t,5200,6230), fa=.8, travel=fp<fa ? fp*fp/fa : 1-(1-fp)*(1-fp)/(1-fa);
+      // Accelerate for 60% of the flight time, then brake smoothly (cubic ease-out) to a stop.
+      const fp=progress(t,5200,6476), fa=.6, fk=1/(fa*fa+2*fa*(1-fa)/3), fc=2*fk*fa/(3*(1-fa)*(1-fa));
+      const travel=fp<fa ? fk*fp*fp : 1-fc*Math.pow(1-fp,3);
       const size=mix(width,target.width,travel);
       const left=mix(x,target.left,travel);
       const top=mix(y,target.top,travel)-Math.sin(travel*Math.PI)*Math.min(45,innerHeight*.06);
       openingFlight.style.width=`${size}px`;
       openingFlight.style.transform=`translate3d(${left}px,${top}px,0)`;
-      openingFlight.style.opacity=String(t>=5200 && t<6230 ? 1 : 0);
+      openingFlight.style.opacity=String(t>=5200 && t<6476 ? 1 : 0);
     }
-    openingNodes.heroGem.style.opacity=String(t>=6230 ? 1 : 0);
+    openingNodes.heroGem.style.opacity=String(t>=6476 ? 1 : 0);
     openingNodes.letters.forEach((node,i) => {
       const reveal=easeOut(progress(t,6600+i*90,7050+i*90));
       node.style.opacity=String(reveal); node.style.transform=`translateX(${(1-reveal)*-12}px)`;
