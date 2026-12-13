@@ -603,7 +603,7 @@
     openingNodes.ground.style.opacity=String(1-progress(t,3150,4650));
     openingNodes.stage.style.opacity=String(progress(t,0,300)*(1-progress(t,5200,5550)));
     openingNodes.caption.style.opacity=String(1-progress(t,4150,4650));
-    openingNodes.backdrop.style.opacity=String(1-easeInOut(progress(t,5550,6550)));
+    openingNodes.backdrop.style.opacity=String(1-easeInOut(progress(t,5200,6230)));
     if (openingGeometry) {
       const {x,y,width,target}=openingGeometry;
       // Accelerate for 80% of the flight, then brake quickly to a stop.
@@ -622,7 +622,7 @@
     });
     const titleReveal=easeOut(progress(t,6950,7550));
     openingNodes.title.style.opacity=String(titleReveal); openingNodes.title.style.transform=`translateY(${(1-titleReveal)*10}px)`;
-    const contentReveal=easeOut(progress(t,7500,8150));
+    const contentReveal=easeOut(progress(t,5500,6500));
     revealNodes.forEach(node => { node.style.opacity=String(contentReveal); node.style.transform=`translateY(${(1-contentReveal)*12}px)`; });
     openingNodes.progress.style.transform=`scaleX(${t/8200})`;
   }
