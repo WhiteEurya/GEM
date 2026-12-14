@@ -134,7 +134,7 @@ html[data-motion=off]{scroll-behavior:auto}html[data-motion=off] *,html[data-mot
   .framework-detail{padding:17px}
 }
 
-/* RoboGEM's facets are reused as a mark and as identifiers for the four skills. */
+/* SkillGEM's facets are reused as a mark and as identifiers for the four skills. */
 .gem-mark{display:block;width:100%;height:auto;overflow:visible}
 .gem-facet{transform-box:view-box;transform-origin:60px 56px}
 .gem-mark[data-tone=amber]{--gem-pale:#f6dda5;--gem-light:#ecc36c;--gem-mid:#d7a13a;--gem-table:#fff0ca;--gem-main:#b67d17;--gem-deep:#7d5412;--gem-outline-color:#c39c4b;--gem-seam:#fff0cd}
@@ -490,7 +490,9 @@ html[data-opening=pending] .site-header,html[data-opening=pending] main,html[dat
 @media(max-width:700px){.paper-acronym{font-size:clamp(34px,9vw,58px)}.hero-gem{width:clamp(46px,12vw,70px)}.paper-brand{gap:12px}}
 @media(max-width:420px){.header-inner nav{gap:10px}.header-inner nav a{font-size:11px}.brand{font-size:13px;gap:5px}}
 
-.paper-title .acronym-initial{text-decoration:underline;text-decoration-thickness:.065em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+.paper-title .title-term{white-space:nowrap}
+.paper-title .paper-subtitle{display:block;margin-top:.36em;font-size:.74em;line-height:1.26;font-weight:650;letter-spacing:-.026em;color:#415661;text-wrap:balance}
+@media(max-width:440px){.paper-title .paper-subtitle{font-size:.76em}.paper-acronym{font-size:clamp(31px,9.1vw,40px)}}
 
 @media(min-width:701px) and (max-width:760px){
   .hero-gem{width:72px}

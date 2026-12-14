@@ -17,7 +17,7 @@ window.GEM_CONFIG = {
     "manualTrials": 5
   },
   "skillAtlas": {
-    "title": "Skills discovered by RoboGEM",
+    "title": "Skills discovered by SkillGEM",
     "autoplay": true,
     "animationDuration": 6000,
     "items": [
@@ -113,8 +113,8 @@ window.GEM_CONFIG = {
     ]
   },
   "paper": {
-    "acronym": "RoboGEM",
-    "title": "Generalizable Skill Discovery for Robotic Cloth Manipulation Agents through Action–Effect Mining",
+    "acronym": "SkillGEM",
+    "title": "Agent Skill Discovery through Action–Effect Mining – A Case Study on Real-World Robot Garment Manipulation",
     "authors": [
       {
         "name": "Jieao Shi",
@@ -148,18 +148,18 @@ window.GEM_CONFIG = {
     ],
     "authorsPending": false,
     "links": {
-      "paper": "public/papers/RoboGEM.pdf",
+      "paper": "public/papers/SkillGEM.pdf",
       "arxiv": null,
-      "code": "https://github.com/WhiteEurya/GEM-skills",
+      "code": "https://github.com/WhiteEurya/SkillGEM",
       "supplementary": null
     },
-    "abstract": "Recent advances in vision-language agents have enabled strong zero-shot performance on semantically grounded robot manipulation tasks, such as long-horizon pick-and-place tasks. However, their effectiveness remains limited in more complex tasks like real-world garment unfolding, where severe self-occlusion and complex deformable dynamics lead to inefficient exploration and low success rates. The key to overcoming these challenges lies in equipping agents with a repertoire of effective, generalizable manipulation skills. We present RoboGEM, a framework that discovers and consolidates generalizable skills from an agent’s own zero-shot garment unfolding experience. Our key insight is to identify transitions with discrepancies between the agent’s stated intentions and observed outcomes, then consolidate them into reusable observation-conditioned manipulation skills after assessing their capability to solve previously encountered challenging observations. Real-world garment unfolding experiments demonstrate that RoboGEM largely improves task success rates and expands the range of challenging configurations the agent can resolve. With the skill library frozen after acquisition on a single source T-shirt, RoboGEM achieves a 93.3% unfolding success rate on seven unseen T-shirts, compared with 52.4% for the zero-shot base agent.",
+    "abstract": "Recent advances in vision-language agents have enabled strong zero-shot performance on semantically grounded robot manipulation tasks, such as long-horizon pick-and-place tasks. However, their effectiveness remains limited in more complex tasks like real-world garment unfolding, where severe self-occlusion and complex deformable dynamics lead to inefficient exploration and low success rates. The key to overcoming these challenges lies in equipping agents with a repertoire of effective, generalizable manipulation skills. We present SkillGEM, a framework that discovers and consolidates generalizable skills from an agent’s own zero-shot garment unfolding experience. Our key insight is to identify transitions with discrepancies between the agent’s stated intentions and observed outcomes, then consolidate them into reusable observation-conditioned manipulation skills after assessing their capability to solve previously encountered challenging observations. Real-world garment unfolding experiments demonstrate that SkillGEM largely improves task success rates and expands the range of challenging configurations the agent can resolve. With the skill library frozen after acquisition on a single source T-shirt, SkillGEM achieves a 93.3% unfolding success rate on seven unseen T-shirts, compared with 52.4% for the zero-shot base agent.",
     "bibtex": ""
   },
   "media": {
     "hero": {
-      "video": "public/videos/demo.mp4",
-      "poster": "public/images/demo-poster.jpg",
+      "video": "public/videos/demo.mp4?v=d811079fdc28",
+      "poster": "public/images/demo-poster.jpg?v=81251c0913b6",
       "autoplay": true
     },
     "method": "public/images/method-overview.webp",
@@ -306,7 +306,7 @@ window.GEM_CONFIG = {
         "poster": "public/images/G7-4K-poster.jpg"
       }
     ],
-    "results": "public/images/results-bars.svg",
+    "results": "public/images/results-bars.svg?v=493452421611",
     "methodAnimated": "public/images/method-animated.svg",
     "exploration": "public/images/method-exploration.webp",
     "effectMining": "public/images/method-effect-mining.webp"
@@ -314,21 +314,21 @@ window.GEM_CONFIG = {
   "copy": {
     "heroChartTitle": "Unseen-garment success",
     "heroChartScope": "on seven unseen T-shirts",
-    "heroCaption": "RoboGEM project demonstration",
+    "heroCaption": "SkillGEM project demonstration",
     "heroDetail": "2 min 22 sec",
-    "insight": "RoboGEM turns unexpected action effects into reusable manipulation skills, acquired on one T-shirt and transferred to seven unseen garments.",
+    "insight": "SkillGEM turns unexpected action effects into reusable manipulation skills, acquired on one T-shirt and transferred to seven unseen garments.",
     "methodTitle": "From unexpected effects to reusable skills",
-    "methodIntro": "RoboGEM compares the agent’s stated intention with what physically changed. It retains effects that could resolve recurring failures, then consolidates them into observation-conditioned skills.",
-    "methodCaption": "RoboGEM framework (Figure 3). Exploration and skill acquisition use a single source T-shirt. The skill library is frozen before deployment on unseen garments.",
+    "methodIntro": "SkillGEM compares the agent’s stated intention with what physically changed. It retains effects that could resolve recurring failures, then consolidates them into observation-conditioned skills.",
+    "methodCaption": "SkillGEM framework (Figure 3). Exploration and skill acquisition use a single source T-shirt. The skill library is frozen before deployment on unseen garments.",
     "experimentsTitle": "Real-world experiments",
     "experimentsIntro": "Skills acquired on G0 transfer to seven unseen T-shirts, without further skill acquisition or adaptation.",
     "resultsScope": "Unfolding success on seven unseen garments · 105 trials per method",
-    "manualResult": "Under challenging manual resets, success rises from 28.6% (10/35) for the Base Agent to 85.7% (30/35) for RoboGEM.",
+    "manualResult": "Under challenging manual resets, success rises from 28.6% (10/35) for the Base Agent to 85.7% (30/35) for SkillGEM.",
     "galleryTitle": "Across garments, sizes, and configurations",
     "protocol": "Each garment has 10 Automatic Reset and 5 Manual Reset episodes. Automatic Reset lifts and releases the garment; Manual Reset adds challenging folds and self-occlusion. The action budget is 12 for small garments and 20 for medium and large garments.",
     "successCriterion": "Success requires both sleeves extended and the body broadly spread, without substantial folds or severe wrinkles. Minor local wrinkles are permitted.",
-    "resultsCaption": "Unfolding success rate by garment. Bars compare the Base Agent and RoboGEM; labels give successful episodes out of 15 (10 automatic and 5 manual resets). G0 is the source garment; G1–G7 are unseen.",
-    "footer": "RoboGEM · Project page"
+    "resultsCaption": "Unfolding success rate by garment. Bars compare the Base Agent and SkillGEM; labels give successful episodes out of 15 (10 automatic and 5 manual resets). G0 is the source garment; G1–G7 are unseen.",
+    "footer": "SkillGEM · Project page"
   },
   "framework": {
     "autoplay": false,
@@ -440,7 +440,7 @@ window.GEM_CONFIG = {
       "Mining experience",
       "Uncovering unexpected effects",
       "Discovering reusable skills",
-      "RoboGEM"
+      "SkillGEM"
     ],
     "controls": {
       "pause": "Pause",
@@ -448,7 +448,7 @@ window.GEM_CONFIG = {
       "skip": "Skip intro",
       "replay": "Replay intro"
     },
-    "completeStatus": "Opening complete. RoboGEM paper title and project content are now available."
+    "completeStatus": "Opening complete. SkillGEM paper title and project content are now available."
   },
   "methodDetails": {
     "title": "Inside the method",
@@ -492,7 +492,7 @@ window.GEM_CONFIG = {
           "id": "sample",
           "letter": "b",
           "title": "Sample an action",
-          "body": "RoboGEM samples from a rank-biased distribution. The example selects the second-ranked action, “Pull the corner out,” instead of always choosing rank one.",
+          "body": "SkillGEM samples from a rank-biased distribution. The example selects the second-ranked action, “Pull the corner out,” instead of always choosing rank one.",
           "image": "public/images/exploration-sample.webp",
           "alt": "Figure 4b. Rank-biased sampling selects the second-ranked candidate, Pull the corner out.",
           "bounds": [
@@ -615,7 +615,7 @@ window.GEM_CONFIG = {
       "effectExample": "For example, (left sleeve, exposure, ↑) means that the left sleeve becomes more visible."
     },
     "transfer": {
-      "title": "Skills discovered by RoboGEM",
+      "title": "Skills discovered by SkillGEM",
       "intro": ""
     }
   }

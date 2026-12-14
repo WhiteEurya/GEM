@@ -58,24 +58,17 @@
   document.querySelector('link[rel="icon"]').href = cfg.identity.gemAsset;
   function readPath(path) { return path.split('.').reduce((value, key) => value?.[key], cfg); }
   document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = readPath(node.dataset.copy) ?? ''; });
-  // Mark the initials behind GEM without changing the title text or metadata.
   const paperTitle = document.querySelector('[data-copy="paper.title"]');
-  if (paperTitle) {
-    const fragments = cfg.paper.title.split(/(Generalizable|Effect|Mining)/g);
-    paperTitle.replaceChildren(...fragments.map(text => {
-      if (!['Generalizable', 'Effect', 'Mining'].includes(text)) return document.createTextNode(text);
-      const word = document.createElement('span');
-      const initial = document.createElement('span');
-      initial.className = 'acronym-initial';
-      initial.textContent = text[0];
-      word.append(initial, document.createTextNode(text.slice(1)));
-      return word;
-    }));
+  const [mainTitle, subtitle] = cfg.paper.title.split(' – ');
+  if (paperTitle && subtitle) {
+    const terms = mainTitle.split(/(Action–Effect)/).map(part =>
+      part === 'Action–Effect' ? element('span', 'title-term', part) : part);
+    paperTitle.replaceChildren(...terms, element('span', 'paper-subtitle', ' – ' + subtitle));
   }
 
   document.querySelectorAll('[data-media]').forEach(node => { node.src = cfg.media[node.dataset.media]; });
   window.GEMControls.init();
-  document.title = `${cfg.paper.acronym} — ${cfg.paper.title}`;
+  document.title = `${cfg.paper.acronym}: ${cfg.paper.title}`;
   $('.paper-acronym').replaceChildren(...Array.from(cfg.paper.acronym, letter => element('span', 'logo-letter', letter)));
   $('#authors').classList.toggle('is-pending', cfg.paper.authorsPending);
   cfg.paper.authors.forEach((author, index) => {
@@ -123,7 +116,7 @@
     const result = cfg.results[key];
     const row = element('div', `hero-bar ${key === 'base' ? 'baseline' : ''}`);
     const heading = element('div', 'hero-bar-heading');
-    heading.append(element('span', '', key === 'gem' ? 'RoboGEM' : 'Base Agent'), element('strong', '', `${result.rate.toFixed(1)}%`));
+    heading.append(element('span', '', key === 'gem' ? 'SkillGEM' : 'Base Agent'), element('strong', '', `${result.rate.toFixed(1)}%`));
     const track = element('div', 'hero-bar-track'); track.setAttribute('aria-hidden', 'true');
     const fill = element('span', 'hero-bar-fill'); fill.style.width = `${result.rate}%`;
     track.append(fill); row.append(heading, track); $('#hero-chart').append(row);
@@ -681,7 +674,7 @@
       backgroundNodes.forEach(node=>{ originalInert.set(node,node.inert); node.inert=true; });
       window.scrollTo({top:0,left:0,behavior:'instant'});
       document.documentElement.dataset.opening='active';
-      try { localStorage.setItem('robogem-opening-seen','1'); } catch (error) {}
+      try { localStorage.setItem('skillgem-opening-seen','1'); } catch (error) {}
       opening.hidden=false; measureOpening(); renderOpening();
       $('#opening-skip').focus({preventScroll:true}); clearTimeout(window.gemOpeningFallback);
       if (document.hidden) { suspendedOpening=true; updateOpeningControls(); }
@@ -724,7 +717,7 @@
   for (const key of ['gem', 'base']) {
     const result = cfg.results[key];
     const metric = element('div', `metric ${key === 'base' ? 'baseline' : ''}`);
-    metric.append(element('strong', '', `${result.rate.toFixed(1)}%`), element('span', 'metric-label', key === 'gem' ? 'RoboGEM' : 'Base Agent'), element('small', '', `${result.successes} / ${result.trials} successful episodes`));
+    metric.append(element('strong', '', `${result.rate.toFixed(1)}%`), element('span', 'metric-label', key === 'gem' ? 'SkillGEM' : 'Base Agent'), element('small', '', `${result.successes} / ${result.trials} successful episodes`));
     const track = element('div', 'metric-track'); track.setAttribute('aria-hidden', 'true');
     const fill = element('i'); fill.style.width = `${result.rate}%`; track.append(fill); metric.append(track); $('#metrics').append(metric);
   }
@@ -743,7 +736,7 @@
     info.append(element('p', 'role', `${garment.id} / ${garment.role}`), element('h3', '', garment.label), element('p', 'viewer-meta', `${garment.size}${garment.video ? '' : ' · Execution video pending'}`));
     for (const key of ['gem', 'base']) {
       const row = element('div', `selected-result ${key}`);
-      const text = element('span', '', key === 'gem' ? 'RoboGEM' : 'Base Agent');
+      const text = element('span', '', key === 'gem' ? 'SkillGEM' : 'Base Agent');
       text.append(element('small', '', `${garment.results[key].auto}/${cfg.evaluation.automaticTrials} auto · ${garment.results[key].manual}/${cfg.evaluation.manualTrials} manual`));
       row.append(text, element('strong', '', `${total(garment.results[key])}/${trialCount}`)); info.append(row);
     }
@@ -988,7 +981,7 @@
   selectSkill(0, false);
 
   const figureMetadata = {
-    method: { title: 'RoboGEM method overview', caption: cfg.copy.methodCaption },
+    method: { title: 'SkillGEM method overview', caption: cfg.copy.methodCaption },
     results: { title: 'Source and unseen garment results', caption: cfg.copy.resultsCaption },
     exploration: { title: 'Figure 4 · Diversity-oriented exploration', caption: 'Figure 4. Diversity-oriented exploration.' },
     effectMining: { title: 'Figure 5 · Not every surprise is a skill', caption: 'Figure 5. Failure-guided selection of surprising effects.' }
