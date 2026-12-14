@@ -8,8 +8,8 @@
     "sha256": "53f1b7b3a9fd76dc97d9210f51443ef8e8914c5ed3fa3a3bc9da4ea02d796e9e"
   },
   "config.js": {
-    "bytes": 29475,
-    "sha256": "d974c2654037898c593e6660c0df0a343e4c51cfa38a785605737b2bcda8618b"
+    "bytes": 29451,
+    "sha256": "1dd440a23dbc9a46dd98aa953f635579d61d316236cc31435effd65c4d7e50c2"
   },
   "framework-evidence.css": {
     "bytes": 19351,
@@ -352,12 +352,12 @@
     "sha256": "615d8ae6795c76cf7093958567587f031013288ac4daf303dff21ae942521b11"
   },
   "public/papers/RoboGEM.pdf": {
-    "bytes": 17309204,
-    "sha256": "32e1c2cc7df4f471a90ca6301a7a5e3204b2bdbf85dbc02a971b829f9a9f43c7"
+    "bytes": 17309312,
+    "sha256": "6740850193a5cb22d2009ec3848e0d4b775928f76c30fc6c12215f7c7a26276d"
   },
   "public/papers/SkillGEM.pdf": {
-    "bytes": 17309204,
-    "sha256": "32e1c2cc7df4f471a90ca6301a7a5e3204b2bdbf85dbc02a971b829f9a9f43c7"
+    "bytes": 17309312,
+    "sha256": "6740850193a5cb22d2009ec3848e0d4b775928f76c30fc6c12215f7c7a26276d"
   },
   "public/videos/G1_720p.mp4": {
     "bytes": 19436689,
