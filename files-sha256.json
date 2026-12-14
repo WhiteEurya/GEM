@@ -352,12 +352,12 @@
     "sha256": "615d8ae6795c76cf7093958567587f031013288ac4daf303dff21ae942521b11"
   },
   "public/papers/RoboGEM.pdf": {
-    "bytes": 17309312,
-    "sha256": "6740850193a5cb22d2009ec3848e0d4b775928f76c30fc6c12215f7c7a26276d"
+    "bytes": 17309352,
+    "sha256": "75acf3f394f4461c49b0a24cf4fe08deb928ccb0e6d2892f0cd1d05907949ef3"
   },
   "public/papers/SkillGEM.pdf": {
-    "bytes": 17309312,
-    "sha256": "6740850193a5cb22d2009ec3848e0d4b775928f76c30fc6c12215f7c7a26276d"
+    "bytes": 17309352,
+    "sha256": "75acf3f394f4461c49b0a24cf4fe08deb928ccb0e6d2892f0cd1d05907949ef3"
   },
   "public/videos/G1_720p.mp4": {
     "bytes": 19436689,
