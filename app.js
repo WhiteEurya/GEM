@@ -106,13 +106,16 @@
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       path.setAttribute('d', key === 'code' ? 'm6 5-4 5 4 5m8-10 4 5-4 5M12 3 8 17' : 'M5 2h7l4 4v12H5ZM12 2v5h4M8 11h5M8 14h5');
       icon.append(path); link.append(icon, document.createTextNode(resourceLabels[key]));
-      if (!url) link.append(element('small', '', 'Soon'));
     } else {
       link.append(document.createTextNode(resourceLabels[key]), element('span', '', url ? 'Open resource ↗' : 'Coming soon'));
     }
     return link;
   }
-  ['paper', 'arxiv', 'code'].forEach(key => $('#hero-resources').append(resource(key, true)));
+  const heroResources = $('#hero-resources');
+  const demoLink = heroResources.querySelector('.resource-primary');
+  for (const key of ['paper', 'code', 'arxiv']) {
+    if (cfg.paper.links[key]) heroResources.insertBefore(resource(key, true), demoLink);
+  }
   Object.keys(resourceLabels).forEach(key => $('#resource-list').append(resource(key)));
 
   // Both bars depict reported aggregate rates. Motion changes their presentation, never their values.
@@ -537,7 +540,7 @@
     status: $('#opening-status'), progress: $('#opening-progress'), heroGem: $('.hero-gem'),
     title: $('.paper-title'), letters: [...document.querySelectorAll('.logo-letter')]
   };
-  const revealNodes = [...document.querySelectorAll('.site-header,.hero-summary,.intro-replay,.hero-evidence,.hero-meta,.hero-demo,.hero>.insight,#abstract,#method,#experiments,#resources,body>.footer')];
+  const revealNodes = [...document.querySelectorAll('.site-header,.hero-summary,.hero-evidence,.hero-meta,.hero-demo,.hero>.insight,#abstract,#method,#experiments,#resources,body>.footer')];
   const backgroundNodes = [...document.querySelectorAll('body>.site-header,body>main,body>.footer,body>.skip-link')];
   const controlledNodes = [openingNodes.heroGem, openingNodes.title, ...openingNodes.letters, ...revealNodes];
   const originalStyles = new Map();
