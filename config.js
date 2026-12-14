@@ -312,7 +312,6 @@ window.GEM_CONFIG = {
     "effectMining": "public/images/method-effect-mining.webp"
   },
   "copy": {
-    "heroSummary": "Discovering reusable manipulation skills from the gap between intention and physical outcome.",
     "heroChartTitle": "Unseen-garment success",
     "heroChartScope": "on seven unseen T-shirts",
     "heroCaption": "RoboGEM project demonstration",

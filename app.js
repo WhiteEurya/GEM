@@ -112,9 +112,8 @@
     return link;
   }
   const heroResources = $('#hero-resources');
-  const demoLink = heroResources.querySelector('.resource-primary');
   for (const key of ['paper', 'code', 'arxiv']) {
-    if (cfg.paper.links[key]) heroResources.insertBefore(resource(key, true), demoLink);
+    heroResources.append(resource(key, true));
   }
   Object.keys(resourceLabels).forEach(key => $('#resource-list').append(resource(key)));
 
@@ -540,7 +539,7 @@
     status: $('#opening-status'), progress: $('#opening-progress'), heroGem: $('.hero-gem'),
     title: $('.paper-title'), letters: [...document.querySelectorAll('.logo-letter')]
   };
-  const revealNodes = [...document.querySelectorAll('.site-header,.hero-summary,.hero-evidence,.hero-meta,.hero-demo,.hero>.insight,#abstract,#method,#experiments,#resources,body>.footer')];
+  const revealNodes = [...document.querySelectorAll('.site-header,.hero-evidence,.hero-meta,.hero-demo,.hero>.insight,#abstract,#method,#experiments,#resources,body>.footer')];
   const backgroundNodes = [...document.querySelectorAll('body>.site-header,body>main,body>.footer,body>.skip-link')];
   const controlledNodes = [openingNodes.heroGem, openingNodes.title, ...openingNodes.letters, ...revealNodes];
   const originalStyles = new Map();
