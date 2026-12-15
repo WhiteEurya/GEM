@@ -1,8 +1,12 @@
 # SkillGEM
 
-**Agent Skill Discovery through Action–Effect Mining – A Case Study on Real-World Robot Garment Manipulation**
+**Agentic Skill Discovery through Action–Effect Mining – A Case Study on Real-World Robot Garment Manipulation**
 
-Jieao Shi, Yudi Lin, Chongkai Gao, Yoonchang Sung, Lin Shao
+Jieao Shi<sup>1,3,\*</sup> · Yudi Lin<sup>2,\*</sup> · Chongkai Gao<sup>1,\*</sup> · Yoonchang Sung<sup>2,†</sup> · Lin Shao<sup>1,3,†</sup>
+
+<sup>1</sup>National University of Singapore · <sup>2</sup>Nanyang Technological University · <sup>3</sup>RoboScience
+
+<sup>\*</sup>Equal contribution · <sup>†</sup>Corresponding authors
 
 [Project page](https://whiteeurya.github.io/SkillGEM/) · [Paper](https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf) · [Code and skills](https://github.com/WhiteEurya/SkillGEM)
 
