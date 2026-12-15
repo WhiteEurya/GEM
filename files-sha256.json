@@ -9,7 +9,7 @@
   },
   "config.js": {
     "bytes": 29824,
-    "sha256": "8bb592b262b3e1afc941693894e2132c889854583a0a712836b58299b8c6ba8a"
+    "sha256": "45142f26b63d7a7f4e250a0698bd0b19fa745bce4b25ba50ebf71e3fd536ff1e"
   },
   "framework-evidence.css": {
     "bytes": 19351,
@@ -388,8 +388,8 @@
     "sha256": "33274aa0c7b983bb33ddd8ce600959911b576e9151a3bed79f44810d74a27730"
   },
   "public/videos/demo.mp4": {
-    "bytes": 17410434,
-    "sha256": "afb9863cf452629e6ab2231bcd35498a8dc10561d660b45896b7733eb27d5fef"
+    "bytes": 17410444,
+    "sha256": "dafd822ebcdb80c5633fc28b66619512e4a123aec9092eddcb46046fa18bd14e"
   },
   "public/videos/framework/explore-r0059.mp4": {
     "bytes": 568109,
