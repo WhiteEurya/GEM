@@ -8,8 +8,8 @@
     "sha256": "0768edcc27408a73845f89d34fb4f7af187431a6dadd84ba41f5a4aa47094c48"
   },
   "config.js": {
-    "bytes": 29824,
-    "sha256": "45142f26b63d7a7f4e250a0698bd0b19fa745bce4b25ba50ebf71e3fd536ff1e"
+    "bytes": 29916,
+    "sha256": "120eecae283567953a6d94ad832b1e9b69dba291d335d9c2e00aed624f1673d4"
   },
   "framework-evidence.css": {
     "bytes": 19351,
@@ -108,8 +108,8 @@
     "sha256": "df7407143a087dd39c039b7023421d29fba021f37ff43c55a8d9aa494fca28d9"
   },
   "public/images/demo-poster.jpg": {
-    "bytes": 110338,
-    "sha256": "81251c0913b6260c755c395451ea784ba105c33f66a7ea1ccf740327ba6c4f6d"
+    "bytes": 111824,
+    "sha256": "e1071fc217f1daa3f2531b78339c74815254e7f2cb537245e37730d280d37e99"
   },
   "public/images/exploration-execute.webp": {
     "bytes": 49976,
@@ -388,8 +388,8 @@
     "sha256": "33274aa0c7b983bb33ddd8ce600959911b576e9151a3bed79f44810d74a27730"
   },
   "public/videos/demo.mp4": {
-    "bytes": 17410444,
-    "sha256": "dafd822ebcdb80c5633fc28b66619512e4a123aec9092eddcb46046fa18bd14e"
+    "bytes": 17371103,
+    "sha256": "9f26492402c628a2af98668da6227516d10d2ce13681ebc430609ef6f365be40"
   },
   "public/videos/framework/explore-r0059.mp4": {
     "bytes": 568109,
