@@ -8,6 +8,6 @@ Jieao Shi<sup>1,3,\*</sup> · Yudi Lin<sup>2,\*</sup> · Chongkai Gao<sup>1,\*</
 
 <sup>\*</sup>Equal contribution · <sup>†</sup>Corresponding authors
 
-[Project page](https://whiteeurya.github.io/SkillGEM/) · [Paper](https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf) · [Code and skills](https://github.com/WhiteEurya/SkillGEM)
+[Project page](https://whiteeurya.github.io/SkillGEM/) · [Paper](https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf) · [arXiv:2612.25417](https://arxiv.org/abs/2612.25417) · [Code and skills](https://github.com/WhiteEurya/SkillGEM)
 
 This repository keeps earlier project links working. The [website source](https://github.com/WhiteEurya/SkillGEM/tree/gh-pages) lives on the `gh-pages` branch of the SkillGEM repository.

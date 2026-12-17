@@ -1,15 +1,15 @@
 {
   "README.md": {
-    "bytes": 854,
-    "sha256": "07ca3b0ac800673c4a6bab5c6fd95092eb93ab6b88df85a4d7134c8e02c48e0d"
+    "bytes": 910,
+    "sha256": "ffcb95098b1978ef60f006436d933270455a9f6fafb18b2c60ec81c389bfe463"
   },
   "app.js": {
     "bytes": 66264,
     "sha256": "0768edcc27408a73845f89d34fb4f7af187431a6dadd84ba41f5a4aa47094c48"
   },
   "config.js": {
-    "bytes": 29916,
-    "sha256": "120eecae283567953a6d94ad832b1e9b69dba291d335d9c2e00aed624f1673d4"
+    "bytes": 30057,
+    "sha256": "872b15f44799eed8dafee3c4d3c95eadcd855fbd9c918cd8a51296eb58f8d7db"
   },
   "framework-evidence.css": {
     "bytes": 19351,
